@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logits — Problem Set &amp; Workspace</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/vendor/codemirror/codemirror.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       VIEW 1: PROBLEM BROWSER (Default Landing Screen)
+       ====================================================================== -->
+  <div id="browserView">
+    <header class="header">
+      <div class="brand-group">
+        <a class="brand" href="#" id="brandHome" aria-label="Logits home">
+          <span class="brand-mark">L</span>
+          <span>logits<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="topnav" aria-label="Main navigation">
+          <button class="nav-item active" id="problemsNav" aria-current="page">Problems</button>
+          <button class="nav-item" id="learningNav">Learning path</button>
+        </nav>
+      </div>
+      <div class="controls">
+        <div class="stats-card" title="Problems solved on this device">
+          <div class="progress-bar-bg"><div id="progressFill" class="progress-bar-fill"></div></div>
+          <span id="statsText" class="stats-text">0 / 0 Solved</span>
+        </div>
+        <span class="local-pill" title="Your code and progress are saved locally in this browser">
+          <i aria-hidden="true"></i><span>Saved locally</span>
+        </span>
+        <button type="button" class="icon-btn" id="themeToggleBrowser" title="Toggle dark/light theme" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="browser-container">
+      <div class="browser-hero">
+        <div>
+          <h1>Problem Set</h1>
+          <p>Select a problem to open the guided lesson, interactive playground, and Python workspace.</p>
+        </div>
+      </div>
+
+      <div class="list-toolbar">
+        <div class="list-actions">
+          <div class="search-box" id="searchBox">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search problems..." aria-label="Search problems">
+            <span class="search-hint">/</span>
+            <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          <div class="dropdown" id="sortDropdown">
+            <button type="button" class="icon-btn" id="sortToggle" title="Sort problems" aria-label="Sort problems">
+              <span class="indicator-dot"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>
+            </button>
+            <div class="dropdown-menu">
+              <div class="menu-item selected" data-sort="default">Default</div>
+              <div class="menu-item" data-sort="diff-asc">Level (Starter → Hard)</div>
+              <div class="menu-item" data-sort="diff-desc">Level (Hard → Starter)</div>
+              <div class="menu-item" data-sort="title-asc">Title (A → Z)</div>
+              <div class="menu-item" data-sort="title-desc">Title (Z → A)</div>
+            </div>
+          </div>
+
+          <div class="dropdown" id="filterDropdown">
+            <button type="button" class="icon-btn" id="filterToggle" title="Filter problems" aria-label="Filter problems">
+              <span class="indicator-dot"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
+            </button>
+            <div class="dropdown-menu">
+              <div class="menu-section">
+                <div class="menu-section-title">Level</div>
+                <label class="menu-check"><input type="checkbox" data-diff="starter" checked> Starter</label>
+                <label class="menu-check"><input type="checkbox" data-diff="easy" checked> Easy</label>
+                <label class="menu-check"><input type="checkbox" data-diff="medium" checked> Medium</label>
+                <label class="menu-check"><input type="checkbox" data-diff="hard" checked> Hard</label>
+              </div>
+              <div class="menu-section">
+                <div class="menu-section-title">Status</div>
+                <label class="menu-check"><input type="checkbox" data-status="solved" checked> Solved</label>
+                <label class="menu-check"><input type="checkbox" data-status="unsolved" checked> Unsolved</label>
+              </div>
+              <div class="menu-footer">
+                <button type="button" class="menu-btn" id="filterReset">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar-spacer"></div>
+
+        <div class="list-actions-right">
+          <span class="problems-count" id="problemsCount">0</span>
+          <button type="button" class="icon-btn pick-one" id="pickOneBtn" title="Pick a random problem" aria-label="Pick a random problem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="problemList" class="problem-list">
+        <div class="list-header" id="listHeader">
+          <span class="col-status"></span>
+          <span class="col-title">Problem</span>
+          <span class="col-meta">Time</span>
+          <span class="col-difficulty">Level</span>
+        </div>
+        <div id="problemRows"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       VIEW 2: SPLIT-PANE PROBLEM WORKSPACE (SyntaxFlow IDE Layout)
+       ====================================================================== -->
+  <div id="workspaceView" class="workspace-shell hidden">
+    <header class="toolbar">
+      <button type="button" class="btn" id="backToBrowser">← Problems</button>
+      <div class="toolbar-divider"></div>
+      <div class="toolbar-title-group">
+        <span id="toolbarTitle" class="toolbar-problem-title">Loading…</span>
+        <span id="levelLabel" class="difficulty-badge diff-starter">Starter</span>
+      </div>
+      <div class="toolbar-spacer"></div>
+      <button type="button" class="btn btn-accent" id="mapButton">? What do I need first?</button>
+      <div class="toolbar-divider"></div>
+      <button type="button" class="btn" id="runExamples">▶ Run Examples</button>
+      <button type="button" class="btn btn-primary" id="checkSolution">✓ Check Solution</button>
+      <button type="button" class="icon-btn" id="resetCode" title="Reset starter code" aria-label="Reset starter code">↺</button>
+      <button type="button" class="icon-btn" id="themeToggleWorkspace" title="Toggle dark/light theme" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+    </header>
+
+    <div class="main-workspace" id="mainWorkspace">
+      <!-- Left Pane: Problem / Lesson / Results Tabs -->
+      <section class="left-pane" id="leftPane" aria-label="Problem and lesson">
+        <div class="left-tabs" role="tablist">
+          <button type="button" class="left-tab active" data-tab="problem" role="tab" aria-selected="true">Problem</button>
+          <button type="button" class="left-tab" data-tab="lesson" role="tab" aria-selected="false">Lesson &amp; Playground</button>
+          <button type="button" class="left-tab" data-tab="results" role="tab" aria-selected="false">
+            Results <span id="resultsTabBadge" class="tab-badge hidden">0/0</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Problem Description -->
+        <div id="tabProblem" class="left-tab-body">
+          <h1 id="problemTitle" class="problem-title-h1">Loading problem…</h1>
+          <p id="problemSummary" class="problem-summary-p"></p>
+
+          <div class="section-label">Problem Statement</div>
+          <p id="problemStatement" class="statement-p"></p>
+
+          <div class="format-grid">
+            <div class="format-box">
+              <span>INPUT</span>
+              <p id="inputFormat"></p>
+            </div>
+            <div class="format-box">
+              <span>OUTPUT</span>
+              <p id="outputFormat"></p>
+            </div>
+          </div>
+
+          <div class="section-label">Examples</div>
+          <div id="examplesList" class="examples-list"></div>
+        </div>
+
+        <!-- Tab 2: Guided Lesson & Interactive Playground -->
+        <div id="tabLesson" class="left-tab-body hidden">
+          <div class="lesson-intro-card">
+            <h2 id="lessonHeading">Learn the pattern</h2>
+            <p id="lessonBody"></p>
+          </div>
+
+          <div class="section-label">Step-by-step pattern</div>
+          <div id="lessonSteps" class="lesson-steps"></div>
+
+          <div class="section-label">Interactive Playground</div>
+          <div id="playground" class="playground">
+            <div class="playground-top">
+              <div>
+                <h3>Watch the number change</h3>
+              </div>
+              <label class="number-input-wrap"><span>n =</span><input id="playNumber" type="number" min="0" max="999999" value="123"></label>
+            </div>
+            <div class="playground-controls">
+              <button type="button" id="traceButton" class="btn btn-accent">Show the steps</button>
+              <button type="button" id="resetTrace" class="btn">Reset</button>
+            </div>
+            <div id="traceOutput" class="trace-output">Choose a number and step through the loop.</div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Submission / Run Results -->
+        <div id="tabResults" class="left-tab-body hidden" aria-live="polite">
+          <div class="submissions-summary">
+            <div>
+              <div id="resultTitle" class="sub-status">Ready when you are</div>
+              <div id="resultHint" style="font-size:12px;color:var(--text-secondary);margin-top:4px;">Run examples or check your solution to see detailed feedback.</div>
+            </div>
+            <span id="resultCount" class="sub-metrics">No runs yet</span>
+          </div>
+          <div id="resultsCaseGrid" class="sub-case-grid"></div>
+          <div id="resultsDetailBox"></div>
+        </div>
+      </section>
+
+      <div class="resizer-v" id="resizerV" role="separator" aria-orientation="vertical"></div>
+
+      <!-- Right Pane: Editor (Top) + Test Case Console (Bottom) -->
+      <section class="right-pane" id="rightPane" aria-label="Python workspace">
+        <div class="top-pane" id="topPane">
+          <div class="editor-header">
+            <div class="file-tab">
+              <span class="python-badge">Py</span>
+              <span>solution.py</span>
+              <span class="unsaved-dot" title="Saved locally in browser"></span>
+            </div>
+            <div class="editor-meta">
+              <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> Run examples</span>
+              <span>Python 3 · WASI</span>
+            </div>
+          </div>
+          <div id="editorMount" class="editor-mount">
+            <textarea id="codeEditor" spellcheck="false" aria-label="Python code editor"></textarea>
+          </div>
+        </div>
+
+        <div class="resizer-h" id="resizerH" role="separator" aria-orientation="horizontal"></div>
+
+        <div class="bottom-pane" id="bottomPane">
+          <div class="testcase-header">
+            <span class="tc-tab">Test Cases</span>
+            <span id="bottomStatus" class="tc-count">Examples</span>
+          </div>
+          <div id="bottomCaseBar" class="case-list-bar"></div>
+          <div id="bottomCaseContent" class="case-content"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       VIEW 3: LEARNING PATH
+       ====================================================================== -->
+  <div id="learningView" class="hidden">
+    <header class="header">
+      <div class="brand-group">
+        <a class="brand" href="#" id="brandHomeLearning" aria-label="Logits home">
+          <span class="brand-mark">L</span>
+          <span>logits<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="topnav" aria-label="Main navigation">
+          <button class="nav-item" id="problemsNavFromLearning">Problems</button>
+          <button class="nav-item active" id="learningNavActive" aria-current="page">Learning path</button>
+        </nav>
+      </div>
+      <div class="controls">
+        <button type="button" class="icon-btn" id="themeToggleLearning" title="Toggle dark/light theme" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="learning-shell">
+      <div class="learning-intro">
+        <div class="section-label" style="margin-top:0;">YOUR LEARNING PATH</div>
+        <h1>Build your logic, one idea at a time.</h1>
+        <p>Short lessons and small experiments help you understand the tools behind each problem.</p>
+      </div>
+      <div class="path-section-head">
+        <div>
+          <div id="topicCount" class="section-label" style="margin:0;">FOUNDATIONS · 4 TOPICS</div>
+          <h2>Working with numbers</h2>
+        </div>
+        <span class="path-progress">0 of 4 explored</span>
+      </div>
+      <div id="topicCards" class="topic-cards"></div>
+      <button type="button" id="backToProblem" class="btn btn-accent">Go to the practice problem →</button>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       DIALOG: WHAT DO I NEED FIRST?
+       ====================================================================== -->
+  <dialog id="needsDialog" class="needs-dialog">
+    <div class="dialog-head">
+      <div>
+        <div class="section-label" style="margin:0;">A FRIENDLY ROADMAP</div>
+        <h2>What do I need first?</h2>
+      </div>
+      <button type="button" id="closeDialog" class="icon-btn" aria-label="Close">×</button>
+    </div>
+    <p class="dialog-intro">This problem uses a few small ideas. Explore whichever one would help you feel ready.</p>
+    <div class="flow-title">
+      <span>THE FLOW</span>
+      <button type="button" id="showHow" class="btn" aria-expanded="false" aria-controls="howPanel">Show me how it comes together ＋</button>
+    </div>
+    <div id="flowSteps" class="flow-steps"></div>
+    <div id="howPanel" class="how-panel hidden">
+      <h3>One way to solve it</h3>
+      <ol id="flowExplanation"></ol>
+    </div>
+    <div class="concept-heading">
+      <span>IDEAS TO EXPLORE</span>
+      <span class="optional-tag">optional</span>
+    </div>
+    <div id="conceptCards" class="concept-cards"></div>
+    <div id="digitQuiz" class="digit-quiz">
+      <div>
+        <b>Quick subproblem</b>
+        <p>How many digits are in <code>5072</code>?</p>
+      </div>
+      <div class="quiz-control">
+        <input id="digitAnswer" type="number" min="1" max="10" aria-label="Your digit count">
+        <button type="button" id="checkDigitAnswer" class="btn btn-accent">Check</button>
+      </div>
+      <p id="digitFeedback" class="quiz-feedback">Try it, or open the digit-count idea above.</p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/vendor/codemirror/codemirror.min.js"></script>
+  <script src="/vendor/codemirror/modes/python.min.js"></script>
+  <script src="/vendor/codemirror/addons/closebrackets.min.js"></script>
+  <script src="/vendor/codemirror/addons/matchbrackets.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
