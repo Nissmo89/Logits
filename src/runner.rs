@@ -53,18 +53,20 @@ fn prepare_runtime_once() -> Result<(), String> {
     let mut command = Command::new(wasmer);
     add_cache_args(&mut command);
     command
-        .args(["run", "-q", PYTHON_PACKAGE, "--", "-c", "pass"])
+        .args(["run", PYTHON_PACKAGE, "--", "-c", "print(1 + 1)"])
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::piped());
-    let output = command
-        .output()
-        .map_err(|error| format!("Could not prepare the local Python runtime: {error}"))?;
+    let output = command.output().map_err(|error| {
+        format!(
+            "Could not prepare the local Python runtime: {error}. Check Wasmer directly with `wasmer run {PYTHON_PACKAGE} -- -c \"print(1 + 1)\"`."
+        )
+    })?;
     if output.status.success() {
         Ok(())
     } else {
         Err(format!(
-            "Python runtime setup failed ({}): {}",
+            "Python runtime setup failed ({}): {}. Check Wasmer directly with `wasmer run {PYTHON_PACKAGE} -- -c \"print(1 + 1)\"`.",
             output.status,
             String::from_utf8_lossy(&output.stderr).trim()
         ))
