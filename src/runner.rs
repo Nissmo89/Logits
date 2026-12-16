@@ -161,8 +161,8 @@ fn add_cache_args(command: &mut Command) {
     if let Some(home) = std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME")) {
         let wasmer_dir = std::path::PathBuf::from(home).join(".wasmer");
         let cache_dir = wasmer_dir.join("cache");
-        command.arg("--wasmer-dir").arg(wasmer_dir);
-        command.arg("--cache-dir").arg(cache_dir);
+        command.env("WASMER_DIR", wasmer_dir);
+        command.env("WASMER_CACHE_DIR", cache_dir);
     }
 }
 
