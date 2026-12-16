@@ -16,7 +16,7 @@ Logits is a beginner-first coding practice app. It runs as a small local console
 - Wasmer CLI 7.x on `PATH`, in its standard Windows install folder, or `LOGITS_WASMER` pointing to the executable.
 - Network during first setup if the pinned Python WASI package `python/python@=3.13.18` is not already in Wasmer's local cache.
 
-Install Wasmer using the [official instructions](https://docs.wasmer.io/install/). Logits prepares Python when the app starts: it first checks the local cache offline, and only downloads the package if that check misses. The package and compiled artifacts stay in the user's `.wasmer` cache for later launches.
+Install Wasmer using the [official instructions](https://docs.wasmer.io/install/). Logits prepares Python when the app starts: it first checks Wasmer's default local cache offline, and only downloads the package if that check misses. The package and compiled artifacts stay in Wasmer's own cache for later launches.
 
 To prepare Python manually while online, run:
 

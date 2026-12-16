@@ -41,7 +41,6 @@ pub fn prepare_runtime() -> Result<(), String> {
 fn prepare_runtime_once() -> Result<(), String> {
     let wasmer = locate_wasmer()?;
     let mut command = Command::new(wasmer);
-    add_cache_args(&mut command);
     command.args(["run", "--offline", PYTHON_PACKAGE, "--", "-c", "pass"]);
     let status = command.status();
     if status.as_ref().is_ok_and(|status| status.success()) {
@@ -51,7 +50,6 @@ fn prepare_runtime_once() -> Result<(), String> {
     // A cache miss is the one allowed setup download. All learner runs are offline.
     let wasmer = locate_wasmer()?;
     let mut command = Command::new(wasmer);
-    add_cache_args(&mut command);
     command
         .args(["run", PYTHON_PACKAGE, "--", "-c", "print(1 + 1)"])
         .stdin(Stdio::null())
@@ -91,7 +89,6 @@ pub fn run_python_cases(code: &str, inputs: &[String]) -> Result<Vec<RunOutput>,
         .map_err(|error| format!("Could not save Python harness: {error}"))?;
 
     let mut command = Command::new(wasmer);
-    add_cache_args(&mut command);
     let mut child = command
         .args([
             "run",
@@ -157,15 +154,6 @@ pub fn run_python_cases(code: &str, inputs: &[String]) -> Result<Vec<RunOutput>,
             String::from_utf8_lossy(&stderr).trim()
         )
     })
-}
-
-fn add_cache_args(command: &mut Command) {
-    if let Some(home) = std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME")) {
-        let wasmer_dir = std::path::PathBuf::from(home).join(".wasmer");
-        let cache_dir = wasmer_dir.join("cache");
-        command.env("WASMER_DIR", wasmer_dir);
-        command.env("WASMER_CACHE_DIR", cache_dir);
-    }
 }
 
 fn read_thread<R: Read + Send + 'static>(
