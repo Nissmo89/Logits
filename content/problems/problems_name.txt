@@ -1,0 +1,109 @@
+NUMBER-BASED PROBLEMS
+1. Check Even or Odd
+2. Check Positive, Negative or Zero
+3. Find Largest of Two Numbers
+4. Find Largest of Three Numbers
+5. Check Leap Year
+6. Check Divisibility by 5 and 11
+7. Calculate Student Grade
+8. Simple Calculator
+9. Sum of First N Natural Numbers
+10. Sum of Even Numbers up to N
+11. Sum of Odd Numbers up to N
+12. Factorial of a Number
+13. Fibonacci Series
+14. Check Prime Number
+15. Print Prime Numbers in a Range
+16. Reverse a Number
+17. Check Palindrome Number
+18. Sum of Digits
+19. Product of Digits
+20. Count Digits in a Number
+21. Find First and Last Digit
+22. Swap Two Numbers Without Temporary Variable
+23. Find GCD of Two Numbers
+24. Find LCM of Two Numbers
+25. Calculate Power Without Using pow()
+
+NUMBER SYSTEMS AND MATHEMATICAL PROPERTIES
+26. Decimal to Binary Conversion
+27. Binary to Decimal Conversion
+28. Decimal to Octal Conversion
+29. Octal to Decimal Conversion
+30. Decimal to Hexadecimal Conversion
+31. Check Armstrong Number
+32. Check Perfect Number
+33. Check Strong Number
+34. Check Automorphic Number
+35. Check Harshad Number
+36. Check Neon Number
+37. Check Spy Number
+38. Check Duck Number
+39. Check Sunny Number
+40. Find Prime Factors of a Number
+41. Print Multiplication Table
+42. Sum of a Number Series
+43. Sum of Squares of First N Numbers
+44. Sum of Cubes of First N Numbers
+45. Calculate Simple Interest
+46. Calculate Compound Interest
+47. Calculate Area of a Circle
+48. Calculate Area of a Triangle
+49. Calculate Circumference of a Circle
+50. Celsius to Fahrenheit Conversion
+
+STRING-BASED PROBLEMS
+51. Reverse a String
+52. Check Palindrome String
+53. Count Vowels and Consonants
+54. Count Letters, Digits and Spaces
+55. Convert String to Uppercase
+56. Convert String to Lowercase
+57. Toggle Case of Characters
+58. Find Frequency of a Character
+59. Remove Spaces from a String
+60. Remove Vowels from a String
+61. Replace a Character in a String
+62. Concatenate Two Strings
+63. Compare Two Strings
+64. Find String Length Without len()
+65. Count Words in a String
+66. Reverse Words in a Sentence
+67. Count Occurrences of a Substring
+68. Check Anagram Strings
+69. Remove Duplicate Characters
+70. Sort Characters in a String
+71. Find ASCII Value of a Character
+72. Find the Longest Word in a Sentence
+73. Capitalize First Letter of Every Word
+74. Check Whether One String Is a Rotation of Another
+75. Convert Numeric String to Integer
+
+ARRAY-BASED PROBLEMS
+76. Sum of Array Elements
+77. Average of Array Elements
+78. Find Largest Element in an Array
+79. Find Smallest Element in an Array
+80. Find Second Largest Element
+81. Find Second Smallest Element
+82. Count Even and Odd Elements
+83. Linear Search
+84. Binary Search
+85. Reverse an Array
+86. Copy One Array into Another
+87. Merge Two Arrays
+88. Remove Duplicate Elements from an Array
+89. Find Frequency of Each Array Element
+90. Find Missing Number in an Array
+91. Find Duplicate Element in an Array
+92. Rotate Array Left
+93. Rotate Array Right
+94. Sort Array in Ascending Order
+95. Sort Array in Descending Order
+96. Separate Even and Odd Elements
+97. Find Pair with Given Sum
+98. Find Common Elements in Two Arrays
+
+PATTERNS AND MATRICES
+99. Print Star Pyramid Pattern
+100. Matrix Addition

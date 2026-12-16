@@ -1,0 +1,165 @@
+{
+  "id": "pig-latin",
+  "title": "Pig Latin",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "String manipulation"
+  ],
+  "summary": "Turn each word into Pig Latin by moving its first letter to the end and adding ay.",
+  "description": "You have two friends who are speaking Pig Latin to each other. Pig Latin uses the same words in the same order, except that for each word you take its first letter, move it to the end of the word, and then add \"ay\" to the end. For example, \"road\" becomes \"oadray\". Take a sentence in English and turn it into the same sentence in Pig Latin. The input has no punctuation or capitalization.",
+  "input_format": "One line containing a sentence in English, with words separated by single spaces. The sentence has no punctuation or capitalization.",
+  "output_format": "One line containing the same sentence in Pig Latin, with each word changed by moving its first letter to the end and adding \"ay\".",
+  "estimated_minutes": 10,
+  "hints": [
+    "Work on one word at a time inside a loop over sentence.split().",
+    "word[1:] gives a word without its first letter, and word[0] gives that first letter.",
+    "Collect each new word in a list, then print them joined by a single space."
+  ],
+  "method": {
+    "name": "pig_latin",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Move the first letter",
+    "heading": "Shift each word and add ay",
+    "body": "Pig Latin keeps the words in the same order. For each word, take everything after the first letter, then put the first letter back at the end, and finish with ay.",
+    "steps": [
+      {
+        "label": "Read the sentence",
+        "code": "sentence = input()",
+        "detail": "Read the whole line so the spaces between words are kept."
+      },
+      {
+        "label": "Split into words",
+        "code": "words = sentence.split()",
+        "detail": "split() with no arguments breaks the sentence at its spaces."
+      },
+      {
+        "label": "Keep the rest of a word",
+        "code": "word[1:]",
+        "detail": "This slice is the word without its first letter."
+      },
+      {
+        "label": "Add the first letter back",
+        "code": "word[0]",
+        "detail": "This is the single first character that moves to the end."
+      },
+      {
+        "label": "Build the new word",
+        "code": "word[1:] + word[0] + \"ay\"",
+        "detail": "Put the rest of the word first, then the moved letter, then ay."
+      },
+      {
+        "label": "Join and print",
+        "code": "print(\" \".join(pig_words))",
+        "detail": "Join the changed words with single spaces to rebuild the sentence."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "split-words",
+      "title": "Split a sentence into words",
+      "summary": "Use split() to turn a sentence into a list of words."
+    },
+    {
+      "id": "string-slicing",
+      "title": "Slice a string",
+      "summary": "Use word[1:] for everything after the first character and word[0] for the first character."
+    },
+    {
+      "id": "join-words",
+      "title": "Join words back together",
+      "summary": "Use \" \".join(...) to rebuild a sentence from a list of words."
+    }
+  ],
+  "flow": [
+    "Read the sentence as one line",
+    "Split it into words",
+    "Move each word's first letter to the end and add ay",
+    "Join the new words and print the sentence"
+  ],
+  "examples": [
+    {
+      "input": "nevermind youve got them\n",
+      "output": "evermindnay ouveyay otgay hemtay\n",
+      "explanation": "Each word moves its first letter to the end and adds ay, so nevermind becomes evermindnay."
+    },
+    {
+      "input": "road\n",
+      "output": "oadray\n",
+      "explanation": "The word road without its first letter is oad, then r and ay are added to make oadray."
+    },
+    {
+      "input": "hello world\n",
+      "output": "ellohay orldway\n",
+      "explanation": "hello becomes ellohay and world becomes orldway, keeping the same word order."
+    }
+  ],
+  "starter_code": "sentence = input()\nwords = sentence.split()\npig_words = []\n# TODO: for each word, move its first letter to the end, add \"ay\", and add the new word to pig_words\nprint(\" \".join(pig_words))\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "nevermind youve got them\n",
+      "expected": "evermindnay ouveyay otgay hemtay\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "road\n",
+      "expected": "oadray\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "hello world\n",
+      "expected": "ellohay orldway\n"
+    },
+    {
+      "name": "single_letter",
+      "visibility": "hidden",
+      "input": "a\n",
+      "expected": "aay\n"
+    },
+    {
+      "name": "single_letter_words",
+      "visibility": "hidden",
+      "input": "i am happy\n",
+      "expected": "iay maay appyhay\n"
+    },
+    {
+      "name": "multiple_words",
+      "visibility": "hidden",
+      "input": "pig latin is fun\n",
+      "expected": "igpay atinlay siay unfay\n"
+    },
+    {
+      "name": "two_letter_words",
+      "visibility": "hidden",
+      "input": "go to school\n",
+      "expected": "ogay otay choolsay\n"
+    },
+    {
+      "name": "code_coach",
+      "visibility": "hidden",
+      "input": "code coach\n",
+      "expected": "odecay oachcay\n"
+    },
+    {
+      "name": "empty",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

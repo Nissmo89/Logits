@@ -1,0 +1,192 @@
+{
+  "id": "word-rank",
+  "title": "Word Rank",
+  "difficulty": "Medium",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Permutations",
+    "Combinatorics"
+  ],
+  "summary": "Find the 1-based rank of a word among its distinct letter rearrangements sorted alphabetically.",
+  "description": "Given a word made of uppercase letters A-Z, consider all distinct words that can be made by rearranging its letters and sort them alphabetically. Output the rank of the given word in that sorted list. Ranks start at 1, so the alphabetically first rearrangement has rank 1. Rearrangements that differ only by swapping identical letters are the same word and are counted only once. For example, the distinct rearrangements of ABAB in order are AABB, ABAB, ABBA, BAAB, BABA, and BBAA, so ABAB has rank 2.",
+  "input_format": "One line containing a string of uppercase letters A-Z.",
+  "output_format": "One line containing an integer: the 1-based rank of the given word.",
+  "estimated_minutes": 25,
+  "hints": [
+    "The alphabetically smallest rearrangement always has rank 1.",
+    "Scan the word from left to right and think about blocks of words that would start with a smaller unused letter at the current position.",
+    "When letters repeat, divide by the factorials of the repeated counts so identical rearrangements are counted only once."
+  ],
+  "method": {
+    "name": "word_rank",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Count the words before it",
+    "heading": "Build the rank one position at a time",
+    "body": "The rank is 1 plus the number of distinct rearrangements that come alphabetically before the given word. Scan the word from left to right. At each position, every smaller unused letter would create a block of earlier words; count the distinct ways to arrange the letters that would remain after choosing that smaller letter. Repeated letters must not create duplicate words, so divide by the factorials of their remaining counts. Then use the actual letter and continue.",
+    "steps": [
+      {
+        "label": "Start with rank 1",
+        "code": "rank = 1",
+        "detail": "The first rearrangement in alphabetical order has rank 1. Add one for each distinct rearrangement counted before the word."
+      },
+      {
+        "label": "Count the letters",
+        "code": "counts[ch] = counts.get(ch, 0) + 1",
+        "detail": "Record how many copies of each letter the word contains so you know what is still unused."
+      },
+      {
+        "label": "Look for smaller letters",
+        "code": "for smaller in sorted(counts):",
+        "detail": "At the current position, check unused letters that are smaller than the letter in the word."
+      },
+      {
+        "label": "Count each block",
+        "code": "from math import factorial",
+        "detail": "Factorials count arrangements of the remaining letters; divide by factorials of repeated counts so identical letters are not counted as different words."
+      },
+      {
+        "label": "Use the actual letter",
+        "code": "counts[word[i]] -= 1",
+        "detail": "Remove the word's letter at this position before moving to the next position."
+      },
+      {
+        "label": "Print the rank",
+        "code": "print(rank)",
+        "detail": "When every position has been checked, rank is the word's 1-based place in sorted order."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "permutation-rank",
+      "title": "Permutation rank",
+      "summary": "Find a word's 1-based position among sorted rearrangements by counting smaller blocks."
+    },
+    {
+      "id": "count-frequency",
+      "title": "Count letter frequency",
+      "summary": "Track how many copies of each letter remain while scanning."
+    },
+    {
+      "id": "factorial-counting",
+      "title": "Count arrangements with repeats",
+      "summary": "Use factorials and divide by repeated-letter factorials to count distinct arrangements."
+    }
+  ],
+  "flow": [
+    "Read the word and count its letters",
+    "Scan from left to right keeping unused letters",
+    "For each smaller available letter, count distinct completions",
+    "Add those counts to the rank and use the actual letter",
+    "Print the final rank"
+  ],
+  "examples": [
+    {
+      "input": "ABAB\n",
+      "output": "2\n",
+      "explanation": "The distinct rearrangements begin AABB, ABAB, so ABAB is second."
+    },
+    {
+      "input": "BAC\n",
+      "output": "3\n",
+      "explanation": "The rearrangements in order are ABC, ACB, BAC, BCA, CAB, CBA, so BAC is third."
+    }
+  ],
+  "starter_code": "word = input().strip()\nrank = 1\n# TODO: Scan word from left to right and add the number of\n# distinct rearrangements that come before it.\nprint(rank)\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "ABAB\n",
+      "expected": "2\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "BAC\n",
+      "expected": "3\n"
+    },
+    {
+      "name": "single_letter",
+      "visibility": "hidden",
+      "input": "A\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "smallest_with_duplicates",
+      "visibility": "hidden",
+      "input": "AABB\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "largest_with_duplicates",
+      "visibility": "hidden",
+      "input": "BBAA\n",
+      "expected": "6\n"
+    },
+    {
+      "name": "all_same_letter",
+      "visibility": "hidden",
+      "input": "AAAA\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "reverse_distinct",
+      "visibility": "hidden",
+      "input": "CBA\n",
+      "expected": "6\n"
+    },
+    {
+      "name": "middle_duplicate",
+      "visibility": "hidden",
+      "input": "ABBA\n",
+      "expected": "3\n"
+    },
+    {
+      "name": "first_distinct",
+      "visibility": "hidden",
+      "input": "ABCD\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "last_distinct",
+      "visibility": "hidden",
+      "input": "DCBA\n",
+      "expected": "24\n"
+    },
+    {
+      "name": "repeated_pattern",
+      "visibility": "hidden",
+      "input": "ABABAB\n",
+      "expected": "6\n"
+    },
+    {
+      "name": "abcab_duplicates",
+      "visibility": "hidden",
+      "input": "ABCAB\n",
+      "expected": "8\n"
+    },
+    {
+      "name": "banana_duplicates",
+      "visibility": "hidden",
+      "input": "BANANA\n",
+      "expected": "35\n"
+    },
+    {
+      "name": "testing_word",
+      "visibility": "hidden",
+      "input": "TESTING\n",
+      "expected": "1894\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

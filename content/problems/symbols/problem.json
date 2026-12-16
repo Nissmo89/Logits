@@ -1,0 +1,152 @@
+{
+  "id": "symbols",
+  "title": "Symbols",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "Loops"
+  ],
+  "summary": "Remove all symbols from a line of text, keeping only letters, numbers, and spaces.",
+  "description": "Your keyboard randomly adds symbols while you type. Write a program that cleans up a line of text by removing every symbol. The cleaned text should contain only letters, numbers, and spaces. Keep the spaces that separate words, and do not replace a removed symbol with anything else.",
+  "input_format": "One line containing a string that may include letters, numbers, spaces, and symbols.",
+  "output_format": "One line containing the text with every symbol removed, keeping only letters, numbers, and spaces.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Read the text with input() so the spaces in the sentence are kept.",
+    "Look at one character at a time instead of trying to fix the whole line at once.",
+    "Keep a character if it is a letter or a number, or if it is a space. Skip symbols instead of replacing them."
+  ],
+  "method": {
+    "name": "symbols",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Keep the good characters",
+    "heading": "Filter the text character by character",
+    "body": "Your keyboard added random symbols to the text. Go through the text character by character and keep only the characters that belong in the cleaned sentence: letters, numbers, and the spaces between words. Skip every other character instead of replacing it with something else.",
+    "steps": [
+      {
+        "label": "Read the whole line",
+        "code": "text = input()",
+        "detail": "Read one line of text, including the spaces between words."
+      },
+      {
+        "label": "Check one character",
+        "code": "char.isalnum()",
+        "detail": "This is True for letters and numbers, and False for symbols."
+      },
+      {
+        "label": "Do not forget spaces",
+        "code": "char == \" \"",
+        "detail": "Spaces are not letters or numbers, but they should stay so words do not run together."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-line",
+      "title": "Read a line of text",
+      "summary": "Use input() to read a whole line, including spaces."
+    },
+    {
+      "id": "check-alphanumeric",
+      "title": "Check for letters and numbers",
+      "summary": "Use isalnum() to test whether a character is a letter or a number."
+    },
+    {
+      "id": "filter-characters",
+      "title": "Filter characters",
+      "summary": "Build a cleaned result by keeping only the characters you want."
+    }
+  ],
+  "flow": [
+    "Read one line of text",
+    "Check each character in turn",
+    "Keep letters, numbers, and spaces",
+    "Skip every symbol",
+    "Print the cleaned text"
+  ],
+  "examples": [
+    {
+      "input": "#l$e%ts go @an#d@@ g***et #l#unch$$$\n",
+      "output": "lets go and get lunch\n",
+      "explanation": "Removing #, $, %, @, and * leaves only the letters and the spaces between words."
+    },
+    {
+      "input": "C0d3 @is #fun!\n",
+      "output": "C0d3 is fun\n",
+      "explanation": "Numbers are kept, while @, #, and ! are removed."
+    }
+  ],
+  "starter_code": "text = input()\n# TODO: Print the text again with every symbol removed.\n# Keep only letters, numbers, and spaces.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "#l$e%ts go @an#d@@ g***et #l#unch$$$\n",
+      "expected": "lets go and get lunch\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "C0d3 @is #fun!\n",
+      "expected": "C0d3 is fun\n"
+    },
+    {
+      "name": "empty_line",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "\n"
+    },
+    {
+      "name": "only_symbols",
+      "visibility": "hidden",
+      "input": "$$$###@@@\n",
+      "expected": "\n"
+    },
+    {
+      "name": "no_symbols",
+      "visibility": "hidden",
+      "input": "Hello World 123\n",
+      "expected": "Hello World 123\n"
+    },
+    {
+      "name": "symbols_between_words_no_space",
+      "visibility": "hidden",
+      "input": "hello,world!again?\n",
+      "expected": "helloworldagain\n"
+    },
+    {
+      "name": "leading_and_trailing_symbols",
+      "visibility": "hidden",
+      "input": "!!!Hello World!!!\n",
+      "expected": "Hello World\n"
+    },
+    {
+      "name": "underscore_and_hyphen",
+      "visibility": "hidden",
+      "input": "hello_world-test\n",
+      "expected": "helloworldtest\n"
+    },
+    {
+      "name": "multiple_spaces_preserved",
+      "visibility": "hidden",
+      "input": "keep  double   spaces\n",
+      "expected": "keep  double   spaces\n"
+    },
+    {
+      "name": "mixed_case_and_numbers",
+      "visibility": "hidden",
+      "input": "A#b$C%1@2$3\n",
+      "expected": "ABC123\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

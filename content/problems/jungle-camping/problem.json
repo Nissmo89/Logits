@@ -1,0 +1,144 @@
+{
+  "id": "jungle-camping",
+  "title": "Jungle camping",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Conditionals"
+  ],
+  "summary": "Identify each animal from the sound it makes in the dark.",
+  "description": "You are camping alone in the jungle and hear animals in the dark nearby. Given the sounds they make, identify each animal. Lions say Grr, Tigers say Rawr, Snakes say Ssss, and Birds say Chirp. Print the animal names in the same order, separated by spaces. Animals can repeat.",
+  "input_format": "One line containing one or more animal sounds separated by spaces, such as Rawr Chirp Ssss. The line may be empty.",
+  "output_format": "One line containing the matching animal names separated by spaces, such as Tiger Bird Snake. Print nothing for empty input.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Split the input line into separate sounds first.",
+    "Check each sound one at a time against the four known noises.",
+    "Collect the animal names in order, then print them joined by spaces."
+  ],
+  "method": {
+    "name": "jungle_camping",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Match each sound to an animal",
+    "heading": "Check each sound in order",
+    "body": "Each sound belongs to exactly one animal. Split the line into sounds, check each sound against the four known noises, and collect the matching names in order.",
+    "steps": [
+      {
+        "label": "Read the sounds",
+        "code": "sounds = input().split()",
+        "detail": "Read one line and split it at the spaces so each sound becomes a separate item."
+      },
+      {
+        "label": "Check one sound",
+        "code": "if sound == \"Rawr\":",
+        "detail": "Compare each sound with the known noises. Rawr means the animal is a Tiger."
+      },
+      {
+        "label": "Collect the names",
+        "code": "animals.append(\"Tiger\")",
+        "detail": "Add the matching animal name to a list so you keep the original order."
+      },
+      {
+        "label": "Print the result",
+        "code": "print(\" \".join(animals))",
+        "detail": "Join the animal names with spaces and print them on one line."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "split-string",
+      "title": "Split a line into words",
+      "summary": "Use split() to turn a space-separated line into separate items."
+    },
+    {
+      "id": "if-elif-chain",
+      "title": "Choose between cases",
+      "summary": "Use if and elif to match a value against several possible cases."
+    },
+    {
+      "id": "join-output",
+      "title": "Build one output line",
+      "summary": "Join collected words with spaces to print them as one line."
+    }
+  ],
+  "flow": [
+    "Read one line of sounds and split it into separate words",
+    "Check each sound against Grr, Rawr, Ssss, and Chirp",
+    "Collect the matching animal name for each sound",
+    "Print the animal names separated by spaces"
+  ],
+  "examples": [
+    {
+      "input": "Rawr Chirp Ssss\n",
+      "output": "Tiger Bird Snake\n",
+      "explanation": "Rawr is a Tiger, Chirp is a Bird, and Ssss is a Snake."
+    },
+    {
+      "input": "Grr Grr Chirp\n",
+      "output": "Lion Lion Bird\n",
+      "explanation": "Each Grr is a Lion, and the same animal can appear more than once."
+    }
+  ],
+  "starter_code": "# Read the animal sounds from one line\nsounds = input().split()\n\n# TODO: Check each sound and print the matching animal name\n# Grr -> Lion, Rawr -> Tiger, Ssss -> Snake, Chirp -> Bird\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "Rawr Chirp Ssss\n",
+      "expected": "Tiger Bird Snake\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "Grr Grr Chirp\n",
+      "expected": "Lion Lion Bird\n"
+    },
+    {
+      "name": "single_lion",
+      "visibility": "hidden",
+      "input": "Grr\n",
+      "expected": "Lion\n"
+    },
+    {
+      "name": "all_animals",
+      "visibility": "hidden",
+      "input": "Grr Rawr Ssss Chirp\n",
+      "expected": "Lion Tiger Snake Bird\n"
+    },
+    {
+      "name": "repeats",
+      "visibility": "hidden",
+      "input": "Chirp Chirp Chirp\n",
+      "expected": "Bird Bird Bird\n"
+    },
+    {
+      "name": "reverse_order",
+      "visibility": "hidden",
+      "input": "Ssss Rawr Grr\n",
+      "expected": "Snake Tiger Lion\n"
+    },
+    {
+      "name": "long_sequence",
+      "visibility": "hidden",
+      "input": "Rawr Grr Chirp Ssss Rawr\n",
+      "expected": "Tiger Lion Bird Snake Tiger\n"
+    },
+    {
+      "name": "empty",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

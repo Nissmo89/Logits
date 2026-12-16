@@ -1,0 +1,161 @@
+{
+  "id": "find-largest-of-three-numbers",
+  "title": "Find largest of three numbers",
+  "difficulty": "Starter",
+  "category": "Number-Based",
+  "tags": [
+    "Numbers",
+    "Comparison",
+    "Conditionals"
+  ],
+  "summary": "Read three integers and print the largest value among them.",
+  "description": "Given three integers, find and print the largest value among them. The numbers may be positive, negative, or zero, and values may repeat. Print only the largest number.",
+  "input_format": "Three lines, each containing one integer.",
+  "output_format": "One line containing the largest of the three integers.",
+  "estimated_minutes": 5,
+  "hints": [
+    "Start by assuming the first number is the largest, then check the others one by one.",
+    "Update your answer only when you see a number that is greater than the current largest."
+  ],
+  "method": {
+    "name": "find_largest_of_three_numbers",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Compare numbers step by step",
+    "heading": "Keep track of the biggest value so far",
+    "body": "You do not need to sort the numbers. Read all three values, remember the biggest one you have seen so far, and replace it only when a larger number appears.",
+    "steps": [
+      {
+        "label": "Read the input",
+        "code": "a = int(input())\nb = int(input())\nc = int(input())",
+        "detail": "Read the three integers from separate input lines."
+      },
+      {
+        "label": "Start with the first number",
+        "code": "largest = a",
+        "detail": "Assume the first number is the largest until you find a bigger one."
+      },
+      {
+        "label": "Check the next numbers",
+        "code": "if b > largest:",
+        "detail": "Compare the second number with your current largest, then do the same check for the third number."
+      },
+      {
+        "label": "Update when needed",
+        "code": "largest = b",
+        "detail": "Inside the check, replace largest with the bigger number you just found."
+      },
+      {
+        "label": "Print the answer",
+        "code": "print(largest)",
+        "detail": "After checking all three numbers, print the final largest value."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-three-integers",
+      "title": "Read three integers",
+      "summary": "Read three input lines and convert each value to an integer."
+    },
+    {
+      "id": "compare-numbers",
+      "title": "Compare numbers",
+      "summary": "Use greater-than comparisons to decide which value is larger."
+    },
+    {
+      "id": "track-largest",
+      "title": "Track the largest so far",
+      "summary": "Keep a variable for the biggest value seen and update it when needed."
+    }
+  ],
+  "flow": [
+    "Read three integers from separate lines",
+    "Assume the first number is the largest",
+    "Compare the second and third numbers and update the largest when a bigger value appears",
+    "Print the largest number"
+  ],
+  "examples": [
+    {
+      "input": "3\n9\n5\n",
+      "output": "9\n",
+      "explanation": "9 is greater than both 3 and 5, so the largest number is 9."
+    },
+    {
+      "input": "12\n4\n7\n",
+      "output": "12\n",
+      "explanation": "12 is greater than both 4 and 7, so the largest number is 12."
+    }
+  ],
+  "starter_code": "a = int(input())\nb = int(input())\nc = int(input())\n\n# TODO: keep track of the largest value and print it\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "3\n9\n5\n",
+      "expected": "9\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "12\n4\n7\n",
+      "expected": "12\n"
+    },
+    {
+      "name": "largest_first",
+      "visibility": "hidden",
+      "input": "20\n5\n11\n",
+      "expected": "20\n"
+    },
+    {
+      "name": "largest_last",
+      "visibility": "hidden",
+      "input": "2\n8\n15\n",
+      "expected": "15\n"
+    },
+    {
+      "name": "all_equal",
+      "visibility": "hidden",
+      "input": "7\n7\n7\n",
+      "expected": "7\n"
+    },
+    {
+      "name": "all_negative",
+      "visibility": "hidden",
+      "input": "-5\n-2\n-9\n",
+      "expected": "-2\n"
+    },
+    {
+      "name": "with_zero",
+      "visibility": "hidden",
+      "input": "0\n-3\n-1\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "duplicate_largest",
+      "visibility": "hidden",
+      "input": "10\n10\n4\n",
+      "expected": "10\n"
+    },
+    {
+      "name": "large_numbers",
+      "visibility": "hidden",
+      "input": "1000000\n999999\n1000001\n",
+      "expected": "1000001\n"
+    },
+    {
+      "name": "negative_and_positive",
+      "visibility": "hidden",
+      "input": "-10\n25\n-5\n",
+      "expected": "25\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

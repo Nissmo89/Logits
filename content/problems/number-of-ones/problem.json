@@ -1,0 +1,168 @@
+{
+  "id": "number-of-ones",
+  "title": "Number of Ones",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Binary",
+    "Numbers"
+  ],
+  "summary": "Count the ones in the binary representation of a given integer.",
+  "description": "Given a non-negative integer, count how many ones appear in its binary representation and print that count. For example, 9 in binary is 1001, so the answer is 2. The binary representation of 0 is 0, so the answer for 0 is 0.",
+  "input_format": "One line containing a single non-negative integer.",
+  "output_format": "One line containing a single integer: the count of ones in the binary representation of the input.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Think about what the binary representation looks like: it contains only the digits 0 and 1.",
+    "Python has a built-in way to get the binary form of an integer as text.",
+    "After you have the binary text, count how many times the character '1' appears."
+  ],
+  "method": {
+    "name": "number_of_ones",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Binary uses only 0 and 1",
+    "heading": "Convert, then count the ones",
+    "body": "Every non-negative integer can be written in binary using only the digits 0 and 1. Your task is to look at that binary form and count how many of its digits are 1. For 9, the binary form is 1001, so the count is 2.",
+    "steps": [
+      {
+        "label": "Read the number",
+        "code": "n = int(input())",
+        "detail": "Read the single integer from the first line."
+      },
+      {
+        "label": "Get the binary form",
+        "code": "binary = bin(n)",
+        "detail": "bin(n) returns the binary representation as text, for example bin(9) gives '0b1001'. The leading 0b does not affect the count of ones."
+      },
+      {
+        "label": "Count the ones",
+        "code": "count = binary.count(\"1\")",
+        "detail": "Count how many '1' characters appear in the binary text."
+      },
+      {
+        "label": "Print the result",
+        "code": "print(count)",
+        "detail": "Print the count as a single integer."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "binary-representation",
+      "title": "Binary representation",
+      "summary": "Write a number using only 0 and 1, as computers do."
+    },
+    {
+      "id": "count-ones",
+      "title": "Count ones",
+      "summary": "Count how many times the digit 1 appears in a binary number."
+    }
+  ],
+  "flow": [
+    "Read the integer",
+    "Convert it to binary",
+    "Count the 1 digits",
+    "Print the count"
+  ],
+  "examples": [
+    {
+      "input": "9\n",
+      "output": "2\n",
+      "explanation": "The binary representation of 9 is 1001, which includes 2 ones."
+    },
+    {
+      "input": "7\n",
+      "output": "3\n",
+      "explanation": "The binary representation of 7 is 111, which includes 3 ones."
+    },
+    {
+      "input": "0\n",
+      "output": "0\n",
+      "explanation": "The binary representation of 0 is 0, which includes 0 ones."
+    }
+  ],
+  "starter_code": "n = int(input())\n# TODO: Count the ones in the binary representation of n and print the count.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "9\n",
+      "expected": "2\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "7\n",
+      "expected": "3\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "hidden_one",
+      "visibility": "hidden",
+      "input": "1\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "hidden_two",
+      "visibility": "hidden",
+      "input": "2\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "hidden_eight",
+      "visibility": "hidden",
+      "input": "8\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "hidden_fifteen",
+      "visibility": "hidden",
+      "input": "15\n",
+      "expected": "4\n"
+    },
+    {
+      "name": "hidden_twenty_one",
+      "visibility": "hidden",
+      "input": "21\n",
+      "expected": "3\n"
+    },
+    {
+      "name": "hidden_hundred",
+      "visibility": "hidden",
+      "input": "100\n",
+      "expected": "3\n"
+    },
+    {
+      "name": "hidden_255",
+      "visibility": "hidden",
+      "input": "255\n",
+      "expected": "8\n"
+    },
+    {
+      "name": "hidden_1023",
+      "visibility": "hidden",
+      "input": "1023\n",
+      "expected": "10\n"
+    },
+    {
+      "name": "hidden_1024",
+      "visibility": "hidden",
+      "input": "1024\n",
+      "expected": "1\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

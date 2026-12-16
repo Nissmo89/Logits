@@ -2,7 +2,7 @@
   var THEME_KEY = 'logits-theme';
 
   function getTheme() {
-    try { return localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) { return 'dark'; }
+    try { return localStorage.getItem(THEME_KEY) || 'light'; } catch (e) { return 'light'; }
   }
 
   function apply(theme) {

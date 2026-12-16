@@ -1,0 +1,156 @@
+{
+  "id": "name-buddy",
+  "title": "Name buddy",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Lists"
+  ],
+  "summary": "Check if any group member's name starts with the same letter as yours.",
+  "description": "Your group members' names are given on the first line, separated by spaces. Your own name is given on the second line. Check whether any group member's name starts with the same first letter as your name. If at least one group member matches, print Compare notes. Otherwise, print No such luck.",
+  "input_format": "First line: group members' names separated by spaces. Second line: your name.",
+  "output_format": "Print Compare notes if a group member shares your first letter, otherwise print No such luck.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Use split() on the first line to turn the group names into a list.",
+    "Only the first character of each name matters, which you can get with name[0].",
+    "Keep track of whether you find a match while checking each group member."
+  ],
+  "method": {
+    "name": "name_buddy",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Compare first letters",
+    "heading": "Only the first letter matters",
+    "body": "You do not need to compare whole names. Take the first letter of your name and compare it with the first letter of each group member's name. If any pair matches, you have a name buddy and should print Compare notes. If no pair matches, print No such luck.",
+    "steps": [
+      {
+        "label": "Read the group",
+        "code": "group_names = input().split()",
+        "detail": "Read the first line and split it into a list of names."
+      },
+      {
+        "label": "Read your name",
+        "code": "my_name = input()",
+        "detail": "Read the second line, which contains your name."
+      },
+      {
+        "label": "Get your first letter",
+        "code": "my_first_letter = my_name[0]",
+        "detail": "The first character of your name is the letter to look for."
+      },
+      {
+        "label": "Check each name",
+        "code": "for name in group_names:",
+        "detail": "Look at each group member one at a time and compare first letters."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "split-string",
+      "title": "Split a string",
+      "summary": "Use split() to turn a line of space-separated names into a list."
+    },
+    {
+      "id": "first-character",
+      "title": "First character",
+      "summary": "Use index 0 to get the first letter of a name."
+    },
+    {
+      "id": "check-condition",
+      "title": "Check a condition",
+      "summary": "Print one message when a match is found and another when it is not."
+    }
+  ],
+  "flow": [
+    "Read the group names from the first line",
+    "Read your name from the second line",
+    "Compare your first letter with each group member's first letter",
+    "Print Compare notes for a match or No such luck otherwise"
+  ],
+  "examples": [
+    {
+      "input": "Becky Joan Fred Trey\nBrad\n",
+      "output": "Compare notes\n",
+      "explanation": "Brad and Becky both start with B, so there is a name buddy."
+    },
+    {
+      "input": "Maya Liam Noah\nOlivia\n",
+      "output": "No such luck\n",
+      "explanation": "Olivia starts with O, but Maya, Liam, and Noah start with M, L, and N, so there is no match."
+    }
+  ],
+  "starter_code": "# Read the group names and your name, then check for a matching first letter.\n\ngroup_names = input().split()\nmy_name = input()\n\n# TODO: Print \"Compare notes\" if any group name starts with the same letter as my_name, otherwise print \"No such luck\".\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "Becky Joan Fred Trey\nBrad\n",
+      "expected": "Compare notes\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "Maya Liam Noah\nOlivia\n",
+      "expected": "No such luck\n"
+    },
+    {
+      "name": "single_match",
+      "visibility": "hidden",
+      "input": "Alice\nAnna\n",
+      "expected": "Compare notes\n"
+    },
+    {
+      "name": "single_no_match",
+      "visibility": "hidden",
+      "input": "Alice\nBob\n",
+      "expected": "No such luck\n"
+    },
+    {
+      "name": "match_at_end",
+      "visibility": "hidden",
+      "input": "Joan Fred Trey\nTom\n",
+      "expected": "Compare notes\n"
+    },
+    {
+      "name": "match_in_middle",
+      "visibility": "hidden",
+      "input": "Joan Fred Trey\nFrank\n",
+      "expected": "Compare notes\n"
+    },
+    {
+      "name": "no_match_multiple",
+      "visibility": "hidden",
+      "input": "Joan Fred Trey\nAlice\n",
+      "expected": "No such luck\n"
+    },
+    {
+      "name": "empty_group",
+      "visibility": "hidden",
+      "input": "\nBrad\n",
+      "expected": "No such luck\n"
+    },
+    {
+      "name": "single_letter_your_name",
+      "visibility": "hidden",
+      "input": "Becky Joan\nB\n",
+      "expected": "Compare notes\n"
+    },
+    {
+      "name": "single_letter_group_name",
+      "visibility": "hidden",
+      "input": "B Joan\nBrad\n",
+      "expected": "Compare notes\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

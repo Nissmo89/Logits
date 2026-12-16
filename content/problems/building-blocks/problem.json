@@ -1,0 +1,146 @@
+{
+  "id": "building-blocks",
+  "title": "Building Blocks",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math",
+    "Modulo",
+    "Arithmetic"
+  ],
+  "summary": "Add up the blocks left over after sharing each color evenly among 15 students.",
+  "description": "You have building blocks in four colors: blue, red, green, and yellow. You want to share each color evenly among 15 students, so no student gets more blocks of a color than anyone else. For each color, some blocks may be left over after sharing. Read the number of blocks of each color and print the total number of leftover blocks across all four colors.",
+  "input_format": "Four lines, each containing one integer. The lines are the numbers of blue, red, green, and yellow blocks, in that order.",
+  "output_format": "One line containing one integer: the total number of leftover blocks after sharing each color evenly among 15 students.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Sharing evenly among 15 students means each color is divided into groups of 15.",
+    "The leftover for one color is what remains after dividing its count by 15.",
+    "Add the four leftovers together to get the final answer."
+  ],
+  "method": {
+    "name": "building_blocks",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Leftovers after equal sharing",
+    "heading": "Find each color's remainder",
+    "body": "Each color is shared equally among 15 students. The blocks that cannot be shared evenly are the remainder for that color. Add the four remainders together to get the total left over.",
+    "steps": [
+      {
+        "label": "Read the blue blocks",
+        "code": "blue = int(input())",
+        "detail": "Read the first integer, which is the number of blue blocks."
+      },
+      {
+        "label": "Read the other colors",
+        "code": "yellow = int(input())",
+        "detail": "Read red, green, and yellow on the next three lines, in that order."
+      },
+      {
+        "label": "Find one leftover",
+        "code": "blue % 15",
+        "detail": "The % operator gives the remainder. For blue blocks, this is what is left after making groups of 15."
+      },
+      {
+        "label": "Add all leftovers",
+        "code": "total += blue % 15",
+        "detail": "Find the remainder for each color and add the four remainders to a running total, then print that total."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "modulo-remainder",
+      "title": "Remainder with modulo",
+      "summary": "Use % to find what is left after dividing by a number."
+    },
+    {
+      "id": "read-multiple-lines",
+      "title": "Read several lines",
+      "summary": "Read each input line in order with int(input())."
+    }
+  ],
+  "flow": [
+    "Read the four color counts",
+    "Find each remainder when divided by 15",
+    "Add the remainders",
+    "Print the total"
+  ],
+  "examples": [
+    {
+      "input": "150\n20\n300\n53\n",
+      "output": "13\n",
+      "explanation": "150 and 300 divide evenly by 15. 20 leaves 5 and 53 leaves 8, so the total leftover is 5 + 8 = 13."
+    },
+    {
+      "input": "16\n17\n18\n19\n",
+      "output": "10\n",
+      "explanation": "The remainders are 1, 2, 3, and 4, which add up to 10."
+    }
+  ],
+  "starter_code": "blue = int(input())\nred = int(input())\ngreen = int(input())\nyellow = int(input())\n\n# TODO: Find each color's leftover after sharing among 15 students\n# TODO: Add the leftovers and print the total\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "150\n20\n300\n53\n",
+      "expected": "13\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "16\n17\n18\n19\n",
+      "expected": "10\n"
+    },
+    {
+      "name": "all_zero",
+      "visibility": "hidden",
+      "input": "0\n0\n0\n0\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "exact_multiples",
+      "visibility": "hidden",
+      "input": "15\n30\n45\n60\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "single_color_leftover",
+      "visibility": "hidden",
+      "input": "0\n0\n0\n14\n",
+      "expected": "14\n"
+    },
+    {
+      "name": "just_over_multiple",
+      "visibility": "hidden",
+      "input": "16\n31\n46\n61\n",
+      "expected": "4\n"
+    },
+    {
+      "name": "large_equal_counts",
+      "visibility": "hidden",
+      "input": "100\n100\n100\n100\n",
+      "expected": "40\n"
+    },
+    {
+      "name": "mixed_counts",
+      "visibility": "hidden",
+      "input": "7\n22\n38\n53\n",
+      "expected": "30\n"
+    },
+    {
+      "name": "max_remainders",
+      "visibility": "hidden",
+      "input": "14\n29\n44\n59\n",
+      "expected": "56\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

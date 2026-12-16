@@ -241,9 +241,18 @@ fn safe_id(id: &str) -> bool {
 }
 
 fn load_problem(content: &Path, id: &str) -> Result<serde_json::Value, String> {
-    let path = content.join("problems").join(format!("{id}.json"));
+    let path = problem_path(content, id);
     let data = fs::read_to_string(&path).map_err(|_| format!("Problem '{id}' was not found."))?;
     serde_json::from_str(&data).map_err(|error| format!("Could not read problem '{id}': {error}"))
+}
+
+fn problem_path(content: &Path, id: &str) -> PathBuf {
+    let folder_path = content.join("problems").join(id).join("problem.json");
+    if folder_path.is_file() {
+        folder_path
+    } else {
+        content.join("problems").join(format!("{id}.json"))
+    }
 }
 
 fn load_problem_list(content: &Path) -> Result<Vec<serde_json::Value>, String> {
@@ -252,16 +261,27 @@ fn load_problem_list(content: &Path) -> Result<Vec<serde_json::Value>, String> {
         .map_err(|error| format!("Could not read the problem folder: {error}"))?;
     for entry in entries.flatten() {
         let path = entry.path();
-        if path
-            .extension()
-            .is_some_and(|extension| extension == "json")
-        {
-            if let Ok(data) = fs::read_to_string(path) {
+        let problem_file = if path.is_dir() {
+            let candidate = path.join("problem.json");
+            candidate.is_file().then_some(candidate)
+        } else if path.extension().is_some_and(|extension| extension == "json") {
+            Some(path)
+        } else {
+            None
+        };
+
+        if let Some(problem_file) = problem_file {
+            if let Ok(data) = fs::read_to_string(problem_file) {
                 if let Ok(problem) = serde_json::from_str::<serde_json::Value>(&data) {
+                    let level = problem
+                        .get("level")
+                        .cloned()
+                        .or_else(|| problem.get("difficulty").cloned())
+                        .unwrap_or(serde_json::Value::Null);
                     results.push(serde_json::json!({
                         "id": problem["id"],
                         "title": problem["title"],
-                        "level": problem["level"]
+                        "level": level
                     }));
                 }
             }
@@ -395,6 +415,9 @@ fn respond_json(request: Request, status: StatusCode, value: serde_json::Value) 
         .with_status_code(status)
         .with_header(
             Header::from_bytes("Content-Type", "application/json; charset=utf-8").unwrap(),
+        )
+        .with_header(
+            Header::from_bytes("Cache-Control", "no-store, no-cache, must-revalidate").unwrap(),
         );
     let _ = request.respond(response);
 }

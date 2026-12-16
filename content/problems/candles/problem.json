@@ -1,0 +1,132 @@
+{
+  "id": "candles",
+  "title": "Candles",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math",
+    "Arithmetic"
+  ],
+  "summary": "Calculate how many candles to order for you and your friends.",
+  "description": "It is almost Hanukkah and you are ordering candles online. Each friend who joins your order needs 9 candles, and you need 9 candles for yourself as well. Given the number of friends joining your order, print the total number of candles you need to order.",
+  "input_format": "One line containing an integer: the number of friends joining your order.",
+  "output_format": "One line containing an integer: the total number of candles to order.",
+  "estimated_minutes": 5,
+  "hints": [
+    "Remember to count yourself as well as your friends.",
+    "Each person needs 9 candles, so multiply the total number of people by 9."
+  ],
+  "method": {
+    "name": "candles",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Count everyone, then multiply",
+    "heading": "Add yourself before you multiply",
+    "body": "Each person needs 9 candles. First find how many people need candles in total, including you, then multiply that count by 9.",
+    "steps": [
+      {
+        "label": "Read friends",
+        "code": "friends = int(input())",
+        "detail": "Read the number of friends as an integer."
+      },
+      {
+        "label": "Count everyone",
+        "code": "people = friends + 1",
+        "detail": "Add 1 for yourself, because you also need candles."
+      },
+      {
+        "label": "Calculate candles",
+        "code": "candles = 9 * people",
+        "detail": "Multiply the number of people by 9 candles per person."
+      },
+      {
+        "label": "Print result",
+        "code": "print(candles)",
+        "detail": "Print the total number of candles to order."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-integer-input",
+      "title": "Read integer input",
+      "summary": "Use int(input()) to read a whole number from one line."
+    },
+    {
+      "id": "arithmetic-with-variables",
+      "title": "Arithmetic with variables",
+      "summary": "Add and multiply values stored in variables to calculate a result."
+    }
+  ],
+  "flow": [
+    "Read the number of friends",
+    "Add yourself to get the total number of people",
+    "Multiply by 9 candles per person",
+    "Print the total"
+  ],
+  "examples": [
+    {
+      "input": "4\n",
+      "output": "45\n",
+      "explanation": "Four friends plus you makes 5 people. 5 * 9 = 45 candles."
+    },
+    {
+      "input": "0\n",
+      "output": "9\n",
+      "explanation": "No friends are joining, so only you need candles: 1 * 9 = 9."
+    }
+  ],
+  "starter_code": "friends = int(input())\n# TODO: Work out the total candles for everyone and print it\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "4\n",
+      "expected": "45\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "0\n",
+      "expected": "9\n"
+    },
+    {
+      "name": "one_friend",
+      "visibility": "hidden",
+      "input": "1\n",
+      "expected": "18\n"
+    },
+    {
+      "name": "two_friends",
+      "visibility": "hidden",
+      "input": "2\n",
+      "expected": "27\n"
+    },
+    {
+      "name": "ten_friends",
+      "visibility": "hidden",
+      "input": "10\n",
+      "expected": "99\n"
+    },
+    {
+      "name": "twenty_friends",
+      "visibility": "hidden",
+      "input": "20\n",
+      "expected": "189\n"
+    },
+    {
+      "name": "hundred_friends",
+      "visibility": "hidden",
+      "input": "100\n",
+      "expected": "909\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

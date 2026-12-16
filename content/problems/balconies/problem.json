@@ -1,0 +1,155 @@
+{
+  "id": "balconies",
+  "title": "Balconies",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math",
+    "Conditionals"
+  ],
+  "summary": "Compare the areas of two rectangular balconies and print the larger one.",
+  "description": "You are comparing two apartments. Each balcony is a rectangle, and you are given its length and width. Calculate the area of each balcony and print which apartment has the larger balcony. If both areas are equal, print Apartment A.",
+  "input_format": "Two lines. The first line contains the length and width of apartment A's balcony separated by a comma. The second line contains the length and width of apartment B's balcony separated by a comma.",
+  "output_format": "One line containing Apartment A if apartment A's balcony area is greater than or equal to apartment B's, or Apartment B if apartment B's area is larger.",
+  "estimated_minutes": 10,
+  "hints": [
+    "The area of a rectangle is length multiplied by width.",
+    "Calculate the area for apartment A and the area for apartment B before comparing them.",
+    "If the two areas are equal, print Apartment A."
+  ],
+  "method": {
+    "name": "balconies",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Area of a rectangle",
+    "heading": "Multiply length by width",
+    "body": "A rectangle's area is its length times its width. Read both balconies, work out each area, then compare the two results to decide what to print.",
+    "steps": [
+      {
+        "label": "Read A",
+        "code": "length_a, width_a = map(int, input().split(\",\"))",
+        "detail": "Read the first line and split it into apartment A's length and width."
+      },
+      {
+        "label": "Read B",
+        "code": "length_b, width_b = map(int, input().split(\",\"))",
+        "detail": "Read the second line the same way for apartment B."
+      },
+      {
+        "label": "Area A",
+        "code": "area_a = length_a * width_a",
+        "detail": "Multiply apartment A's length by its width."
+      },
+      {
+        "label": "Area B",
+        "code": "area_b = length_b * width_b",
+        "detail": "Multiply apartment B's length by its width."
+      },
+      {
+        "label": "Compare",
+        "code": "if area_a < area_b:",
+        "detail": "Print Apartment B only when B's area is larger; otherwise print Apartment A."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "rectangle-area",
+      "title": "Rectangle area",
+      "summary": "Find a rectangle's area by multiplying its length by its width."
+    },
+    {
+      "id": "compare-values",
+      "title": "Compare values",
+      "summary": "Use a comparison to choose between two possible outputs."
+    },
+    {
+      "id": "read-comma-separated-input",
+      "title": "Read comma-separated input",
+      "summary": "Split one input line on commas to read two integers from it."
+    }
+  ],
+  "flow": [
+    "Read apartment A's measurements",
+    "Read apartment B's measurements",
+    "Calculate both areas",
+    "Compare the areas and print the result"
+  ],
+  "examples": [
+    {
+      "input": "5,5\n2,10\n",
+      "output": "Apartment A\n",
+      "explanation": "Apartment A has area 25 and apartment B has area 20, so apartment A is larger."
+    },
+    {
+      "input": "3,4\n5,5\n",
+      "output": "Apartment B\n",
+      "explanation": "Apartment A has area 12 and apartment B has area 25, so apartment B is larger."
+    }
+  ],
+  "starter_code": "# Read the measurements for both balconies\n# Each line is length,width separated by a comma\nlength_a, width_a = map(int, input().split(\",\"))\nlength_b, width_b = map(int, input().split(\",\"))\n\n# TODO: calculate each area and print the larger balcony\n# Print \"Apartment A\" or \"Apartment B\"\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "5,5\n2,10\n",
+      "expected": "Apartment A\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "3,4\n5,5\n",
+      "expected": "Apartment B\n"
+    },
+    {
+      "name": "a_larger_clear",
+      "visibility": "hidden",
+      "input": "10,10\n1,1\n",
+      "expected": "Apartment A\n"
+    },
+    {
+      "name": "b_larger_clear",
+      "visibility": "hidden",
+      "input": "2,3\n4,5\n",
+      "expected": "Apartment B\n"
+    },
+    {
+      "name": "equal_swapped",
+      "visibility": "hidden",
+      "input": "4,5\n5,4\n",
+      "expected": "Apartment A\n"
+    },
+    {
+      "name": "zero_vs_positive",
+      "visibility": "hidden",
+      "input": "0,10\n1,1\n",
+      "expected": "Apartment B\n"
+    },
+    {
+      "name": "both_zero",
+      "visibility": "hidden",
+      "input": "0,5\n5,0\n",
+      "expected": "Apartment A\n"
+    },
+    {
+      "name": "large_values",
+      "visibility": "hidden",
+      "input": "100,200\n150,100\n",
+      "expected": "Apartment A\n"
+    },
+    {
+      "name": "close_call",
+      "visibility": "hidden",
+      "input": "1,99\n10,10\n",
+      "expected": "Apartment B\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

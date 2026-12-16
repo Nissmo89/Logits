@@ -1,0 +1,185 @@
+{
+  "id": "hofstadter-s-q-sequence",
+  "title": "Hofstadter's Q-sequence",
+  "difficulty": "Medium",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Sequence",
+    "Lists",
+    "Recurrence"
+  ],
+  "summary": "Find Q(n) by building the self-referential sequence up to n.",
+  "description": "Given a positive integer n, find its value in Hofstadter's Q-sequence. The first two values are Q(1) = 1 and Q(2) = 1. For every n above 2, Q(n) = Q(n - Q(n - 1)) + Q(n - Q(n - 2)). Print Q(n) for the given n.",
+  "input_format": "One line containing a positive integer n.",
+  "output_format": "One line containing the positive integer Q(n).",
+  "estimated_minutes": 20,
+  "hints": [
+    "Keep every Q-value you compute in a list so you can look up earlier values quickly.",
+    "Work forwards from Q(3) upward; each new value depends only on values before it.",
+    "For position i, subtract Q(i - 1) from i to get one index, and subtract Q(i - 2) from i to get the other."
+  ],
+  "method": {
+    "name": "hofstadter_s_q_sequence",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Build the sequence in order",
+    "heading": "Earlier values tell you where to look",
+    "body": "You do not need recursion to find Q(n). Compute the values one by one from the start, keep them in a list, and use the formula to pick which earlier values to add. By the time you reach n, its value is ready.",
+    "steps": [
+      {
+        "label": "Read n",
+        "code": "n = int(input())",
+        "detail": "Read the positive integer whose Q-value is needed."
+      },
+      {
+        "label": "Start the list",
+        "code": "q = [0, 1, 1]",
+        "detail": "Put a placeholder at index 0, then Q(1) = 1 and Q(2) = 1 at indexes 1 and 2, so q[i] means Q(i)."
+      },
+      {
+        "label": "Go in order",
+        "code": "for i in range(3, n + 1):",
+        "detail": "Compute Q(3), Q(4), and so on up to Q(n). Earlier values are ready when you need them."
+      },
+      {
+        "label": "Apply the formula",
+        "code": "next_value = q[i - q[i - 1]] + q[i - q[i - 2]]",
+        "detail": "Subtract the two previous Q-values from i, look up those positions, and add the values you find."
+      },
+      {
+        "label": "Store the value",
+        "code": "q.append(next_value)",
+        "detail": "Save the new value at the end of the list so later positions can use it."
+      },
+      {
+        "label": "Print the answer",
+        "code": "print(q[n])",
+        "detail": "After the loop, the value at index n is Q(n)."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "build-sequence-in-order",
+      "title": "Build a sequence in order",
+      "summary": "Compute values from the first unknown position upward, storing each result for later use."
+    },
+    {
+      "id": "use-values-as-indexes",
+      "title": "Use values as indexes",
+      "summary": "Use a previously computed Q-value to decide how far back in the list to look."
+    }
+  ],
+  "flow": [
+    "Read n",
+    "Start with Q(1) = 1 and Q(2) = 1",
+    "Build Q(3) through Q(n) in order",
+    "Print Q(n)"
+  ],
+  "examples": [
+    {
+      "input": "5\n",
+      "output": "3\n",
+      "explanation": "Q(5) = Q(5 - Q(4)) + Q(5 - Q(3)) = Q(2) + Q(3) = 1 + 2 = 3, using Q(3) = 2 and Q(4) = 3."
+    },
+    {
+      "input": "1\n",
+      "output": "1\n",
+      "explanation": "The first value is given directly: Q(1) = 1."
+    },
+    {
+      "input": "10\n",
+      "output": "6\n",
+      "explanation": "Building the sequence in order gives Q(10) = 6."
+    }
+  ],
+  "starter_code": "n = int(input())\n\n# Build the Q-sequence in order, starting with Q(1) = 1 and Q(2) = 1.\n# TODO: compute values up to n and print Q(n).\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "5\n",
+      "expected": "3\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "1\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "10\n",
+      "expected": "6\n"
+    },
+    {
+      "name": "base_two",
+      "visibility": "hidden",
+      "input": "2\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "third_value",
+      "visibility": "hidden",
+      "input": "3\n",
+      "expected": "2\n"
+    },
+    {
+      "name": "fourth_value",
+      "visibility": "hidden",
+      "input": "4\n",
+      "expected": "3\n"
+    },
+    {
+      "name": "sixth_value",
+      "visibility": "hidden",
+      "input": "6\n",
+      "expected": "4\n"
+    },
+    {
+      "name": "seventh_value",
+      "visibility": "hidden",
+      "input": "7\n",
+      "expected": "5\n"
+    },
+    {
+      "name": "twelfth_value",
+      "visibility": "hidden",
+      "input": "12\n",
+      "expected": "8\n"
+    },
+    {
+      "name": "fifteenth_value",
+      "visibility": "hidden",
+      "input": "15\n",
+      "expected": "10\n"
+    },
+    {
+      "name": "sixteenth_value",
+      "visibility": "hidden",
+      "input": "16\n",
+      "expected": "9\n"
+    },
+    {
+      "name": "twentieth_value",
+      "visibility": "hidden",
+      "input": "20\n",
+      "expected": "12\n"
+    },
+    {
+      "name": "twenty_fourth_value",
+      "visibility": "hidden",
+      "input": "24\n",
+      "expected": "16\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "id": "carrot-cake",
+  "title": "Carrot Cake",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math",
+    "Remainder"
+  ],
+  "summary": "Check if leftover carrots after packing boxes evenly are enough for a cake.",
+  "description": "You are packing carrots evenly into boxes. After packing, any carrots that are left over are yours to keep. You need 7 leftover carrots to make a cake. Given the starting number of carrots and the number of boxes, determine whether you have enough leftover carrots. If you do, print Cake Time. If you do not, print how many more carrots you need to buy.",
+  "input_format": "Two lines, each containing one integer. The first line is the number of carrots you start with. The second line is the number of boxes.",
+  "output_format": "Print Cake Time if the leftover is at least 7. Otherwise print I need to buy X more, where X is the number of additional carrots needed.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Packing evenly leaves a remainder. Think about what the % operator gives you.",
+    "You need 7 leftover carrots. How many more would you need if the leftover is smaller than 7?",
+    "If the leftover is 7 or more, you already have enough for the cake."
+  ],
+  "method": {
+    "name": "carrot_cake",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Leftovers after even packing",
+    "heading": "Find what is left over",
+    "body": "When carrots are packed evenly into boxes, the carrots that cannot be packed form the leftover. The remainder from division tells you that leftover amount. Compare it with the 7 carrots needed for the cake.",
+    "steps": [
+      {
+        "label": "Read the carrots",
+        "code": "carrots = int(input())",
+        "detail": "Read the starting number of carrots from the first line."
+      },
+      {
+        "label": "Read the boxes",
+        "code": "boxes = int(input())",
+        "detail": "Read the number of boxes from the second line."
+      },
+      {
+        "label": "Find the leftover",
+        "code": "leftover = carrots % boxes",
+        "detail": "The % operator gives the remainder after packing evenly, which is your leftover."
+      },
+      {
+        "label": "Work out what is missing",
+        "code": "missing = 7 - leftover",
+        "detail": "You need 7 leftover carrots, so subtract the leftover from 7."
+      },
+      {
+        "label": "Print the result",
+        "code": "print('Cake Time')",
+        "detail": "If nothing is missing, print Cake Time. Otherwise print how many more carrots you need to buy."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "modulo-remainder",
+      "title": "Find a remainder",
+      "summary": "Use % to find what is left after dividing evenly."
+    },
+    {
+      "id": "compare-and-print",
+      "title": "Compare and print",
+      "summary": "Compare a value with a target and print the matching message."
+    }
+  ],
+  "flow": [
+    "Read the carrots and the boxes",
+    "Find the leftover carrots with %",
+    "Compare the leftover with 7",
+    "Print Cake Time or the amount still needed"
+  ],
+  "examples": [
+    {
+      "input": "100\n10\n",
+      "output": "I need to buy 7 more\n",
+      "explanation": "100 packed into 10 boxes leaves 0 leftover, so all 7 carrots for the cake are still needed."
+    },
+    {
+      "input": "17\n10\n",
+      "output": "Cake Time\n",
+      "explanation": "17 packed into 10 boxes leaves 7 leftover, which is exactly enough for the cake."
+    },
+    {
+      "input": "23\n5\n",
+      "output": "I need to buy 4 more\n",
+      "explanation": "23 packed into 5 boxes leaves 3 leftover, so 4 more carrots are needed to reach 7."
+    }
+  ],
+  "starter_code": "carrots = int(input())\nboxes = int(input())\n\n# TODO: Find the leftover carrots after packing evenly.\n# You need 7 leftover carrots for the cake.\n# Print \"Cake Time\" or \"I need to buy X more\".\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "100\n10\n",
+      "expected": "I need to buy 7 more\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "17\n10\n",
+      "expected": "Cake Time\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "23\n5\n",
+      "expected": "I need to buy 4 more\n"
+    },
+    {
+      "name": "more_than_enough_leftover",
+      "visibility": "hidden",
+      "input": "29\n10\n",
+      "expected": "Cake Time\n"
+    },
+    {
+      "name": "zero_carrots",
+      "visibility": "hidden",
+      "input": "0\n5\n",
+      "expected": "I need to buy 7 more\n"
+    },
+    {
+      "name": "one_box",
+      "visibility": "hidden",
+      "input": "6\n1\n",
+      "expected": "I need to buy 7 more\n"
+    },
+    {
+      "name": "fewer_carrots_than_boxes",
+      "visibility": "hidden",
+      "input": "3\n10\n",
+      "expected": "I need to buy 4 more\n"
+    },
+    {
+      "name": "need_one_more",
+      "visibility": "hidden",
+      "input": "16\n10\n",
+      "expected": "I need to buy 1 more\n"
+    },
+    {
+      "name": "large_numbers",
+      "visibility": "hidden",
+      "input": "1000\n7\n",
+      "expected": "I need to buy 1 more\n"
+    },
+    {
+      "name": "exactly_divisible",
+      "visibility": "hidden",
+      "input": "14\n7\n",
+      "expected": "I need to buy 7 more\n"
+    },
+    {
+      "name": "leftover_above_seven",
+      "visibility": "hidden",
+      "input": "18\n10\n",
+      "expected": "Cake Time\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

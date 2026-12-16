@@ -1,0 +1,7 @@
+[submodule "resource/exercism-problem-specifications"]
+	path = resource/exercism-problem-specifications
+	url = https://github.com/exercism/problem-specifications.git
+
+[submodule "resource/sololearn"]
+	path = resource/sololearn
+	url = https://github.com/antjacquemin/sololearn.git

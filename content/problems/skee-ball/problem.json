@@ -1,0 +1,144 @@
+{
+  "id": "skee-ball",
+  "title": "Skee-Ball",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Integer division",
+    "Conditionals"
+  ],
+  "summary": "Check whether your Skee-Ball score earns enough tickets to buy the squirt gun.",
+  "description": "You are playing Skee-Ball at an arcade. You earn 1 ticket for every 12 points you score. Given your score and the price of a squirt gun in tickets, decide whether you have earned enough tickets to buy it.",
+  "input_format": "Two lines, each containing one integer. The first line is your score in points. The second line is the cost of the squirt gun in tickets.",
+  "output_format": "Print Buy it! if you have enough tickets to buy the squirt gun. Otherwise, print Try again.",
+  "estimated_minutes": 10,
+  "hints": [
+    "You earn 1 ticket for every full 12 points, so leftover points do not count.",
+    "Think about which operator gives whole tickets from points.",
+    "You can buy the gun when your tickets are greater than or equal to the cost."
+  ],
+  "method": {
+    "name": "skee_ball",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Turn points into tickets",
+    "heading": "Divide by 12 to count whole tickets",
+    "body": "You only earn a ticket for each full group of 12 points. Leftover points do not earn a ticket. After you work out your tickets, compare them with the price of the squirt gun.",
+    "steps": [
+      {
+        "label": "Read the score",
+        "code": "score = int(input())",
+        "detail": "The first line is the number of points you scored."
+      },
+      {
+        "label": "Read the cost",
+        "code": "cost = int(input())",
+        "detail": "The second line is the price of the squirt gun in tickets."
+      },
+      {
+        "label": "Count your tickets",
+        "code": "tickets = score // 12",
+        "detail": "Integer division by 12 counts only full groups of 12 points."
+      },
+      {
+        "label": "Compare with the price",
+        "code": "tickets >= cost",
+        "detail": "If your tickets are at least the cost, print Buy it!. Otherwise, print Try again."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "integer-division",
+      "title": "Integer division",
+      "summary": "Use // to count whole groups and ignore any remainder."
+    },
+    {
+      "id": "conditionals",
+      "title": "Conditionals",
+      "summary": "Choose different output based on whether a comparison is true."
+    },
+    {
+      "id": "read-integer-input",
+      "title": "Read integer input",
+      "summary": "Read one integer per line with int(input())."
+    }
+  ],
+  "flow": [
+    "Read the score and the ticket cost",
+    "Convert points to tickets at 1 ticket per 12 points",
+    "Compare your tickets with the cost",
+    "Print Buy it! or Try again"
+  ],
+  "examples": [
+    {
+      "input": "500\n40\n",
+      "output": "Buy it!\n",
+      "explanation": "500 points earn 41 tickets, which is enough to cover the 40-ticket price."
+    },
+    {
+      "input": "100\n10\n",
+      "output": "Try again\n",
+      "explanation": "100 points earn 8 tickets, which is less than the 10-ticket price."
+    }
+  ],
+  "starter_code": "score = int(input())\ncost = int(input())\n\n# TODO: Work out how many tickets you earned\n# TODO: Print \"Buy it!\" if you have enough tickets, otherwise print \"Try again\"\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "500\n40\n",
+      "expected": "Buy it!\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "100\n10\n",
+      "expected": "Try again\n"
+    },
+    {
+      "name": "exact_tickets",
+      "visibility": "hidden",
+      "input": "480\n40\n",
+      "expected": "Buy it!\n"
+    },
+    {
+      "name": "just_below_exact",
+      "visibility": "hidden",
+      "input": "479\n40\n",
+      "expected": "Try again\n"
+    },
+    {
+      "name": "zero_score",
+      "visibility": "hidden",
+      "input": "0\n1\n",
+      "expected": "Try again\n"
+    },
+    {
+      "name": "below_one_ticket",
+      "visibility": "hidden",
+      "input": "11\n1\n",
+      "expected": "Try again\n"
+    },
+    {
+      "name": "exactly_one_ticket",
+      "visibility": "hidden",
+      "input": "12\n1\n",
+      "expected": "Buy it!\n"
+    },
+    {
+      "name": "large_exact",
+      "visibility": "hidden",
+      "input": "1200\n100\n",
+      "expected": "Buy it!\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

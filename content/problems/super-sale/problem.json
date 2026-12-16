@@ -1,0 +1,162 @@
+{
+  "id": "super-sale",
+  "title": "Super sale",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Lists",
+    "Math",
+    "Floats"
+  ],
+  "summary": "Find how much you save when only the most expensive item is full price and everything else is 30% off.",
+  "description": "Your favorite store is having a sale. You pay full price for the most expensive item in your purchase, and you get 30% off every other item. Sales tax is 7%, so you also save tax on the discounted amount. After calculating the total saving including tax, leave any amount below one dollar as a tip to the seller; if the saving is already a whole number of dollars, there is no tip to leave. Given the prices of the items you want to buy, print the total saving as a whole number of dollars.",
+  "input_format": "One line containing prices separated by commas, with no dollar signs, for example: 100.25,80.99,40.00",
+  "output_format": "One integer on its own line: the total saving in whole dollars after tax, with any amount below one dollar removed.",
+  "estimated_minutes": 15,
+  "hints": [
+    "Only one copy of the most expensive price stays at full price, even when prices tie.",
+    "The tax saving is 7% of the discount amount, so multiply the discount by 1.07.",
+    "int(...) drops the fractional part, which is the amount left as a tip."
+  ],
+  "method": {
+    "name": "super_sale",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Discount everything but the priciest item",
+    "heading": "Full price for one item, 30% off the rest",
+    "body": "Start by separating the most expensive item from the rest of the purchase. The saving comes only from the other items: take 30% of their total, remember that the 7% tax on that saved amount is also saved, and then keep only the whole dollars.",
+    "steps": [
+      {
+        "label": "Read the prices",
+        "code": "prices = list(map(float, input().split(\",\")))",
+        "detail": "The input is one comma-separated line, so split on commas and convert each piece to a float."
+      },
+      {
+        "label": "Find the most expensive item",
+        "code": "most_expensive = max(prices)",
+        "detail": "This one item is paid at full price. If two items tie for most expensive, only one of them is the full-price item."
+      },
+      {
+        "label": "Total the discounted items",
+        "code": "others_total = sum(prices) - most_expensive",
+        "detail": "Subtracting a single most-expensive price from the full total leaves the prices that get 30% off."
+      },
+      {
+        "label": "Calculate the saving before tax",
+        "code": "discount = others_total * 0.30",
+        "detail": "You save 30% of the discounted items. Because you also do not pay 7% tax on that saved amount, the saving grows by a factor of 1.07."
+      },
+      {
+        "label": "Print whole dollars",
+        "code": "print(int(saving_with_tax))",
+        "detail": "Leaving any amount below one dollar as a tip means printing only the whole-dollar part of the saving after tax."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "split-input",
+      "title": "Split comma-separated input",
+      "summary": "Split one input line on commas and convert each piece to a number."
+    },
+    {
+      "id": "find-maximum",
+      "title": "Find the maximum",
+      "summary": "Use max() to identify the most expensive item."
+    },
+    {
+      "id": "percentages",
+      "title": "Percentages and tax",
+      "summary": "Apply a 30% discount and then increase the saving by 7% tax."
+    },
+    {
+      "id": "whole-dollars",
+      "title": "Keep whole dollars",
+      "summary": "Convert a float to int to drop any amount below one dollar."
+    }
+  ],
+  "flow": [
+    "Read the comma-separated prices",
+    "Find the single most expensive item",
+    "Add up all the other prices",
+    "Take 30% of that total and add 7% tax to the saving",
+    "Print the whole-dollar part of the saving"
+  ],
+  "examples": [
+    {
+      "input": "100.25,80.99,40.00\n",
+      "output": "38\n",
+      "explanation": "The 100.25 item is full price. The other items total 120.99, so 30% off is 36.297. With 7% tax saved as well, the saving is 38.83779, and dropping the amount below one dollar leaves 38."
+    },
+    {
+      "input": "20.00,10.00\n",
+      "output": "3\n",
+      "explanation": "Only the 10.00 item is discounted. Saving 30% of 10.00 is 3.00, or 3.21 including the 7% tax, so the whole-dollar saving is 3."
+    }
+  ],
+  "starter_code": "prices = list(map(float, input().split(\",\")))\n# TODO: Work out the saving and print it as a whole number of dollars.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "100.25,80.99,40.00\n",
+      "expected": "38\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "20.00,10.00\n",
+      "expected": "3\n"
+    },
+    {
+      "name": "single_item",
+      "visibility": "hidden",
+      "input": "99.99\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "most_expensive_not_first",
+      "visibility": "hidden",
+      "input": "40.00,100.25,80.99\n",
+      "expected": "38\n"
+    },
+    {
+      "name": "tied_most_expensive",
+      "visibility": "hidden",
+      "input": "30.00,30.00,30.00\n",
+      "expected": "19\n"
+    },
+    {
+      "name": "saving_below_one_dollar",
+      "visibility": "hidden",
+      "input": "5.00,1.00\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "several_items",
+      "visibility": "hidden",
+      "input": "200.00,100.00,50.00,25.00\n",
+      "expected": "56\n"
+    },
+    {
+      "name": "tax_increases_saving",
+      "visibility": "hidden",
+      "input": "150.00,103.00\n",
+      "expected": "33\n"
+    },
+    {
+      "name": "larger_purchase",
+      "visibility": "hidden",
+      "input": "500.00,200.00,200.00\n",
+      "expected": "128\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "id": "digits-of-pi",
+  "title": "Digits of Pi",
+  "difficulty": "Hard",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math",
+    "Pi",
+    "Decimal"
+  ],
+  "summary": "Find the nth digit after the decimal point in pi.",
+  "description": "Pi is the ratio of a circle's circumference to its diameter. Its decimal digits never end and never repeat in a simple pattern. Given an integer N, find the Nth digit after the decimal point in pi. For example, pi begins 3.141592653589793..., so the 1st decimal digit is 1, the 2nd is 4, and the 12th is 9. N satisfies 0 < N < 1000. Print only that single digit.",
+  "input_format": "One line containing a single integer N, where 0 < N < 1000.",
+  "output_format": "One line containing a single integer digit (0-9), the Nth decimal digit of pi.",
+  "estimated_minutes": 30,
+  "hints": [
+    "Digits are counted after the decimal point, starting with 1 for the digit 1 in 3.1415...",
+    "Ordinary float pi only gives about 15 correct decimal digits, so you need higher precision for larger N.",
+    "Try Decimal with getcontext().prec set a little larger than N, and a series for arctan such as Machin's formula.",
+    "Add a few extra guard digits so rounding does not change the digit you need."
+  ],
+  "method": {
+    "name": "digits_of_pi",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Precision matters",
+    "heading": "Count digits after the point, with extra precision",
+    "body": "Pi cannot be stored exactly in a normal float, which only gives about 15 correct decimal digits. To answer for N up to 999, compute pi with Decimal at a precision a little larger than N, using a series for arctan (for example Machin's formula). Then read the digit after the decimal point at position N, remembering that Python strings are 0-indexed while the problem is 1-indexed.",
+    "steps": [
+      {
+        "label": "Read N",
+        "code": "n = int(input())",
+        "detail": "Read the single integer N. The answer is the digit in position N after the decimal point."
+      },
+      {
+        "label": "Set precision",
+        "code": "getcontext().prec = n + 10",
+        "detail": "Import Decimal and getcontext from decimal, then ask for n + 10 digits of precision so guard digits protect the final digit you need."
+      },
+      {
+        "label": "Sum an arctan series",
+        "code": "term = x",
+        "detail": "For arctan(x), add x, then subtract x**3/3, add x**5/5, and so on, alternating signs until terms are tiny at your chosen precision. Machin's formula pi = 16*arctan(1/5) - 4*arctan(1/239) then gives pi."
+      },
+      {
+        "label": "Extract the fractional digits",
+        "code": "digits = str(pi).split('.')[1]",
+        "detail": "Convert pi to a string and take the part after the decimal point. Position 1 in the problem is index 0 in this string."
+      },
+      {
+        "label": "Print the digit",
+        "code": "print(digits[n - 1])",
+        "detail": "Index n - 1 gives the nth decimal digit. Print that single character."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "decimal-precision",
+      "title": "Decimal precision",
+      "summary": "Use Decimal with a precision larger than the number of digits you need."
+    },
+    {
+      "id": "one-based-indexing",
+      "title": "One-based indexing",
+      "summary": "Convert a 1-based position in a problem to a 0-based Python index."
+    },
+    {
+      "id": "arctan-series",
+      "title": "Arctan series",
+      "summary": "Approximate arctan with alternating series terms until they become negligible."
+    },
+    {
+      "id": "pi-digits",
+      "title": "Digits of pi",
+      "summary": "Pi is irrational, so its decimal digits must be generated rather than read from a float."
+    }
+  ],
+  "flow": [
+    "Read N",
+    "Set Decimal precision to N plus guard digits",
+    "Compute pi to that precision with an arctan series",
+    "Take the fractional part as a string",
+    "Print the digit at index N-1"
+  ],
+  "examples": [
+    {
+      "input": "12\n",
+      "output": "9\n",
+      "explanation": "The 12th decimal digit of pi is 9: 3.141592653589..."
+    },
+    {
+      "input": "1\n",
+      "output": "1\n",
+      "explanation": "The first digit after the decimal point in pi is 1."
+    },
+    {
+      "input": "100\n",
+      "output": "9\n",
+      "explanation": "Counting 100 digits after the decimal point in pi ends with ...3421170679, so the 100th digit is 9."
+    }
+  ],
+  "starter_code": "n = int(input())\n# TODO: compute pi to enough precision and print the nth decimal digit\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "12\n",
+      "expected": "9\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "1\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "100\n",
+      "expected": "9\n"
+    },
+    {
+      "name": "hidden_second_digit",
+      "visibility": "hidden",
+      "input": "2\n",
+      "expected": "4\n"
+    },
+    {
+      "name": "hidden_fifth_digit",
+      "visibility": "hidden",
+      "input": "5\n",
+      "expected": "9\n"
+    },
+    {
+      "name": "hidden_tenth_digit",
+      "visibility": "hidden",
+      "input": "10\n",
+      "expected": "5\n"
+    },
+    {
+      "name": "hidden_fifteenth_digit",
+      "visibility": "hidden",
+      "input": "15\n",
+      "expected": "3\n"
+    },
+    {
+      "name": "hidden_twentieth_digit",
+      "visibility": "hidden",
+      "input": "20\n",
+      "expected": "6\n"
+    },
+    {
+      "name": "hidden_zero_digit",
+      "visibility": "hidden",
+      "input": "32\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "hidden_fiftieth_digit",
+      "visibility": "hidden",
+      "input": "50\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "hidden_101st_digit",
+      "visibility": "hidden",
+      "input": "101\n",
+      "expected": "8\n"
+    },
+    {
+      "name": "hidden_200th_digit",
+      "visibility": "hidden",
+      "input": "200\n",
+      "expected": "6\n"
+    },
+    {
+      "name": "hidden_500th_digit",
+      "visibility": "hidden",
+      "input": "500\n",
+      "expected": "2\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

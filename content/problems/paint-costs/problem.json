@@ -1,0 +1,143 @@
+{
+  "id": "paint-costs",
+  "title": "Paint Costs",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math"
+  ],
+  "summary": "Calculate the total paint project cost including tax and rounding up.",
+  "description": "You are getting ready to paint a piece of art. The canvas and brushes cost 40.00, and each color of paint costs an additional 5.00. The store charges 10% tax. Given the number of colors you want to buy, calculate the total cost and round it up to the nearest whole number.",
+  "input_format": "One line containing an integer: the number of colors of paint you want to purchase.",
+  "output_format": "One line containing the total cost rounded up to the nearest whole number.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Start with 40 for the canvas and brushes, then add 5 for each color.",
+    "Tax is 10% of the amount before tax, so multiply that amount by 1.1 to add the tax.",
+    "Use math.ceil to round the final amount up to the nearest whole number."
+  ],
+  "method": {
+    "name": "paint_costs",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Start with the fixed cost",
+    "heading": "Add the paint, then add tax",
+    "body": "First work out the cost before tax by adding the fixed 40.00 for the canvas and brushes to 5.00 for each color. Then add 10% tax to that subtotal and round the final amount up to a whole number.",
+    "steps": [
+      {
+        "label": "Read colors",
+        "code": "colors = int(input())",
+        "detail": "Read the number of colors as an integer."
+      },
+      {
+        "label": "Calculate subtotal",
+        "code": "subtotal = 40 + 5 * colors",
+        "detail": "Add the fixed cost to the cost of all the colors."
+      },
+      {
+        "label": "Add tax",
+        "code": "total = subtotal * 1.1",
+        "detail": "Multiplying by 1.1 adds 10% tax to the subtotal."
+      },
+      {
+        "label": "Round up and print",
+        "code": "print(ceil(total))",
+        "detail": "Use ceil from the math module to round up to the nearest whole number."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-integer-input",
+      "title": "Read integer input",
+      "summary": "Read one integer value with int(input())."
+    },
+    {
+      "id": "percentage-tax",
+      "title": "Add percentage tax",
+      "summary": "Multiply a subtotal by 1.1 to add 10% tax."
+    },
+    {
+      "id": "round-up-ceil",
+      "title": "Round up with ceil",
+      "summary": "Use math.ceil to round a number up to the next whole number."
+    }
+  ],
+  "flow": [
+    "Read the number of colors",
+    "Calculate the cost before tax",
+    "Add 10% tax",
+    "Round up and print the total"
+  ],
+  "examples": [
+    {
+      "input": "10\n",
+      "output": "99\n",
+      "explanation": "10 colors cost 50.00, plus 40.00 for the canvas and brushes is 90.00. Adding 10% tax (9.00) gives 99."
+    },
+    {
+      "input": "1\n",
+      "output": "50\n",
+      "explanation": "1 color costs 5.00, plus 40.00 is 45.00. Adding 10% tax gives 49.50, which rounds up to 50."
+    }
+  ],
+  "starter_code": "# Read the number of colors\ncolors = int(input())\n\n# TODO: Calculate the cost before tax, add 10% tax, round up, and print the result\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "10\n",
+      "expected": "99\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "1\n",
+      "expected": "50\n"
+    },
+    {
+      "name": "zero_colors",
+      "visibility": "hidden",
+      "input": "0\n",
+      "expected": "44\n"
+    },
+    {
+      "name": "two_colors",
+      "visibility": "hidden",
+      "input": "2\n",
+      "expected": "55\n"
+    },
+    {
+      "name": "three_colors",
+      "visibility": "hidden",
+      "input": "3\n",
+      "expected": "61\n"
+    },
+    {
+      "name": "five_colors",
+      "visibility": "hidden",
+      "input": "5\n",
+      "expected": "72\n"
+    },
+    {
+      "name": "twenty_colors",
+      "visibility": "hidden",
+      "input": "20\n",
+      "expected": "154\n"
+    },
+    {
+      "name": "large_order",
+      "visibility": "hidden",
+      "input": "100\n",
+      "expected": "594\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

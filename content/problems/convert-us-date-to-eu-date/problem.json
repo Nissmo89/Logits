@@ -1,0 +1,220 @@
+{
+  "id": "convert-us-date-to-eu-date",
+  "title": "Convert US date to EU date",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Date",
+    "Dictionary"
+  ],
+  "summary": "Convert a US date in numeric or month-name form to EU day/month/year order.",
+  "description": "Convert a date from US format to EU format. The input is either a numeric date in month/day/year form, such as 11/19/2019 or 7/26/2019, or a month-name date in Month D, YYYY form, such as November 19, 2019. Print the same date as day/month/year, such as 19/11/2019. Do not add leading zeros to the day or month in the output.",
+  "input_format": "One line containing a US date: either MM/DD/YYYY with a 1- or 2-digit month and day, or Month D, YYYY with a full month name such as November, a 1- or 2-digit day, a comma, and a 4-digit year.",
+  "output_format": "One line containing the EU date as D/M/YYYY with no leading zeros, for example 26/7/2019 for 7/26/2019.",
+  "estimated_minutes": 15,
+  "hints": [
+    "If the line contains '/', split on '/' to get month, day, and year.",
+    "If it uses a month name, remove the comma first, then split on spaces.",
+    "Make a dictionary from month names to numbers 1 to 12, and convert day and year with int() so leading zeros disappear."
+  ],
+  "method": {
+    "name": "convert_us_date_to_eu_date",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Swap day and month",
+    "heading": "Read the date, then reorder its parts",
+    "body": "US dates put the month first. EU dates put the day first. Read the whole line, work out the month number and the day, then print day/month/year with no leading zeros.",
+    "steps": [
+      {
+        "label": "Read the line",
+        "code": "date = input()",
+        "detail": "Read the full date as one line because the month-name format contains spaces."
+      },
+      {
+        "label": "Check the format",
+        "code": "if \"/\" in date:",
+        "detail": "Numeric dates contain slashes. Other dates use a month name."
+      },
+      {
+        "label": "Split a numeric date",
+        "code": "parts = date.split(\"/\")",
+        "detail": "For 7/26/2019 this gives the month, day, and year parts."
+      },
+      {
+        "label": "Handle a month name",
+        "code": "clean = date.replace(\",\", \"\")",
+        "detail": "Removing the comma makes November 19, 2019 easy to split into words."
+      },
+      {
+        "label": "Map the month name",
+        "code": "month = months[words[0]]",
+        "detail": "Use a dictionary that maps January to 1, February to 2, and so on."
+      },
+      {
+        "label": "Print in EU order",
+        "code": "print(f\"{day}/{month}/{year}\")",
+        "detail": "Print day first, then month, then year. Using int values removes leading zeros."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "split-string",
+      "title": "Split a string",
+      "summary": "Split a line on '/' or spaces to get the separate date parts."
+    },
+    {
+      "id": "month-name-map",
+      "title": "Map month names to numbers",
+      "summary": "Use a dictionary to turn January, February, and other month names into 1 to 12."
+    },
+    {
+      "id": "reorder-date-parts",
+      "title": "Reorder date parts",
+      "summary": "Take month, day, and year from a US date and print them as day/month/year."
+    }
+  ],
+  "flow": [
+    "Read one line containing the US date",
+    "Decide whether it uses slashes or a month name",
+    "Find the day, month number, and year",
+    "Print day/month/year with no leading zeros"
+  ],
+  "examples": [
+    {
+      "input": "7/26/2019\n",
+      "output": "26/7/2019\n",
+      "explanation": "The numeric US date has month 7 and day 26, so the EU date puts 26 first."
+    },
+    {
+      "input": "11/19/2019\n",
+      "output": "19/11/2019\n",
+      "explanation": "Swap the month and day parts to get day/month/year."
+    },
+    {
+      "input": "November 19, 2019\n",
+      "output": "19/11/2019\n",
+      "explanation": "November is month 11, so the EU date is 19/11/2019."
+    }
+  ],
+  "starter_code": "# Read one US date and print it in EU format.\ndate = input()\n\n# TODO: Convert MM/DD/YYYY or Month D, YYYY to DD/MM/YYYY.\n# Print the result with no leading zeros.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "7/26/2019\n",
+      "expected": "26/7/2019\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "11/19/2019\n",
+      "expected": "19/11/2019\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "November 19, 2019\n",
+      "expected": "19/11/2019\n"
+    },
+    {
+      "name": "january_5",
+      "visibility": "hidden",
+      "input": "January 5, 2020\n",
+      "expected": "5/1/2020\n"
+    },
+    {
+      "name": "december_31_numeric",
+      "visibility": "hidden",
+      "input": "12/31/1999\n",
+      "expected": "31/12/1999\n"
+    },
+    {
+      "name": "leading_zeros",
+      "visibility": "hidden",
+      "input": "02/03/2021\n",
+      "expected": "3/2/2021\n"
+    },
+    {
+      "name": "leap_day",
+      "visibility": "hidden",
+      "input": "February 29, 2020\n",
+      "expected": "29/2/2020\n"
+    },
+    {
+      "name": "march_1",
+      "visibility": "hidden",
+      "input": "March 1, 2022\n",
+      "expected": "1/3/2022\n"
+    },
+    {
+      "name": "october_numeric_single_day",
+      "visibility": "hidden",
+      "input": "10/9/2018\n",
+      "expected": "9/10/2018\n"
+    },
+    {
+      "name": "december_25_name",
+      "visibility": "hidden",
+      "input": "December 25, 2023\n",
+      "expected": "25/12/2023\n"
+    },
+    {
+      "name": "june_15",
+      "visibility": "hidden",
+      "input": "June 15, 2015\n",
+      "expected": "15/6/2015\n"
+    },
+    {
+      "name": "january_1_numeric",
+      "visibility": "hidden",
+      "input": "1/1/2000\n",
+      "expected": "1/1/2000\n"
+    },
+    {
+      "name": "april_30",
+      "visibility": "hidden",
+      "input": "April 30, 2021\n",
+      "expected": "30/4/2021\n"
+    },
+    {
+      "name": "may_9",
+      "visibility": "hidden",
+      "input": "May 9, 2019\n",
+      "expected": "9/5/2019\n"
+    },
+    {
+      "name": "july_4",
+      "visibility": "hidden",
+      "input": "July 4, 2018\n",
+      "expected": "4/7/2018\n"
+    },
+    {
+      "name": "august_22",
+      "visibility": "hidden",
+      "input": "August 22, 2024\n",
+      "expected": "22/8/2024\n"
+    },
+    {
+      "name": "september_8",
+      "visibility": "hidden",
+      "input": "September 8, 2017\n",
+      "expected": "8/9/2017\n"
+    },
+    {
+      "name": "october_31_name",
+      "visibility": "hidden",
+      "input": "October 31, 2016\n",
+      "expected": "31/10/2016\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

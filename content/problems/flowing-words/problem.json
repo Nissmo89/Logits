@@ -1,0 +1,179 @@
+{
+  "id": "flowing-words",
+  "title": "Flowing words",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Loops"
+  ],
+  "summary": "Check whether each word starts with the last letter of the previous word.",
+  "description": "Given a sentence on one line, decide whether it flows. A sentence flows when the first letter of each word is the same as the last letter of the previous word. Casing does not matter, so 'A' and 'a' are considered the same letter. Print true if the sentence flows and false otherwise. A sentence with fewer than two words flows, because there is no pair of words that can mismatch.",
+  "input_format": "One line containing a sentence made of words separated by spaces. The line may be empty.",
+  "output_format": "One line containing true if the sentence flows, or false if it does not. Use lowercase letters.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Split the sentence into separate words before checking anything.",
+    "For a word, word[0] is its first letter and word[-1] is its last letter.",
+    "Make the casing the same before comparing letters, so uppercase and lowercase can match."
+  ],
+  "method": {
+    "name": "flowing_words",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Compare neighbouring words",
+    "heading": "Check the join between each pair",
+    "body": "A sentence flows when every neighbouring pair of words joins smoothly: the last letter of one word matches the first letter of the next word. Ignore casing while comparing. If there are fewer than two words, there is no pair that can mismatch, so the sentence flows.",
+    "steps": [
+      {
+        "label": "Read",
+        "code": "sentence = input()",
+        "detail": "Read the whole sentence from one line."
+      },
+      {
+        "label": "Split",
+        "code": "words = sentence.lower().split()",
+        "detail": "Lowercase the sentence so casing does not matter, then split it into words."
+      },
+      {
+        "label": "Compare",
+        "code": "words[i][-1] == words[i + 1][0]",
+        "detail": "For each neighbouring pair, the last letter of the first word should equal the first letter of the next word. Keep track of whether every pair matches."
+      },
+      {
+        "label": "Print",
+        "code": "print('true' if flows else 'false')",
+        "detail": "Print lowercase true if every pair matched, otherwise print lowercase false."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "split-string",
+      "title": "Split a string",
+      "summary": "Break a sentence into a list of words."
+    },
+    {
+      "id": "lowercase-text",
+      "title": "Ignore casing",
+      "summary": "Convert text to lowercase before comparing letters."
+    },
+    {
+      "id": "compare-neighbours",
+      "title": "Compare neighbouring items",
+      "summary": "Check each pair of adjacent words in a list."
+    }
+  ],
+  "flow": [
+    "Read the sentence",
+    "Split it into words and ignore casing",
+    "Compare each neighbouring pair of words",
+    "Print true if every pair matches, otherwise false"
+  ],
+  "examples": [
+    {
+      "input": "this string gets stuck\n",
+      "output": "true\n",
+      "explanation": "this ends with s and string starts with s, string ends with g and gets starts with g, and gets ends with s and stuck starts with s."
+    },
+    {
+      "input": "hello world\n",
+      "output": "false\n",
+      "explanation": "hello ends with o, but world starts with w, so the sentence does not flow."
+    },
+    {
+      "input": "Apple Elephant Tree\n",
+      "output": "true\n",
+      "explanation": "Casing does not matter: Apple ends with e and Elephant starts with E, and Elephant ends with t and Tree starts with T."
+    }
+  ],
+  "starter_code": "sentence = input()\nwords = sentence.lower().split()\n\n# TODO: Check if each word starts with the last letter of the previous word.\n# Print \"true\" if the sentence flows, otherwise print \"false\".\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "this string gets stuck\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "hello world\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "Apple Elephant Tree\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "single_word",
+      "visibility": "hidden",
+      "input": "hello\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "empty_sentence",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "two_words_match",
+      "visibility": "hidden",
+      "input": "cat tiger\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "two_words_no_match",
+      "visibility": "hidden",
+      "input": "cat dog\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "case_insensitive_match",
+      "visibility": "hidden",
+      "input": "Sun Night\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "case_insensitive_no_match",
+      "visibility": "hidden",
+      "input": "Sun Moon\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "long_chain_all_match",
+      "visibility": "hidden",
+      "input": "one egg goat tree elephant\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "long_chain_breaks_late",
+      "visibility": "hidden",
+      "input": "one egg goat apple\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "single_letter_words_match",
+      "visibility": "hidden",
+      "input": "a a a\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "single_letter_words_no_match",
+      "visibility": "hidden",
+      "input": "a b\n",
+      "expected": "false\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

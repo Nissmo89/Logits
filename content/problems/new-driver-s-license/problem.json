@@ -1,0 +1,186 @@
+{
+  "id": "new-driver-s-license",
+  "title": "New Driver's License",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Sorting",
+    "Lists",
+    "Strings"
+  ],
+  "summary": "Find your alphabetical position and calculate how many 20-minute groups pass before you finish.",
+  "description": "You arrive at the driver's license office at the same time as four other people. The office will see everyone in alphabetical order. Processing one license takes 20 minutes. All agents are available now, and each agent can see one customer at a time. Given your name, the number of available agents, and the other four names, determine how many minutes it will take for you to finish and leave with your new license.",
+  "input_format": "Line 1: your name as one word. Line 2: an integer for the number of available agents. Line 3: the other four names separated by spaces.",
+  "output_format": "One integer: the number of minutes it will take to get your license.",
+  "estimated_minutes": 15,
+  "hints": [
+    "Add your name to the list of other names before sorting.",
+    "After sorting, your position in the line decides which group you are in.",
+    "Customers are helped in groups with the same size as the number of agents. Each group takes 20 minutes.",
+    "If your position is exactly at the end of a group, you still finish in that group's time."
+  ],
+  "method": {
+    "name": "new_driver_s_license",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Put everyone in alphabetical order",
+    "heading": "Find your place in the line",
+    "body": "Everyone arrived at the same time, so nobody is ahead because they arrived earlier. The office calls people alphabetically, and the agents work at the same time. That means customers finish in groups: the first group after 20 minutes, the second group after 40 minutes, and so on. Your answer depends on which group your alphabetical position falls into.",
+    "steps": [
+      {
+        "label": "Read your name",
+        "code": "your_name = input()",
+        "detail": "The first line is your name."
+      },
+      {
+        "label": "Read the agents",
+        "code": "agents = int(input())",
+        "detail": "The second line tells how many people can be helped at the same time."
+      },
+      {
+        "label": "Read the other names",
+        "code": "other_names = input().split()",
+        "detail": "The third line contains the other four names separated by spaces."
+      },
+      {
+        "label": "Make one list",
+        "code": "everyone = other_names + [your_name]",
+        "detail": "Put your name together with the other names so everyone can be sorted together."
+      },
+      {
+        "label": "Sort the names",
+        "code": "everyone.sort()",
+        "detail": "Alphabetical order decides who is seen first."
+      },
+      {
+        "label": "Find your position",
+        "code": "position = everyone.index(your_name) + 1",
+        "detail": "index() starts counting at 0, so add 1 to get your place in line."
+      },
+      {
+        "label": "Think in groups",
+        "code": "first_group_size = agents",
+        "detail": "That many people finish in the first 20 minutes, the next group of that size finishes in 40 minutes, and so on. Your position tells you which group you are in."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "sort-list",
+      "title": "Sort a list",
+      "summary": "Use sort() to put names in alphabetical order."
+    },
+    {
+      "id": "find-position",
+      "title": "Find a position",
+      "summary": "Use index() to find where an item is in a list, remembering that lists start at 0."
+    },
+    {
+      "id": "grouping",
+      "title": "Group by size",
+      "summary": "Split positions into groups of a fixed size to work out how many rounds are needed."
+    }
+  ],
+  "flow": [
+    "Read your name, the number of agents, and the other names",
+    "Combine all five names and sort them alphabetically",
+    "Find your position in the sorted list",
+    "Work out which group, sized by the number of agents, you are in",
+    "Multiply the group number by 20 minutes"
+  ],
+  "examples": [
+    {
+      "input": "Eric\n2\nAdam Caroline Rebecca Frank\n",
+      "output": "40\n",
+      "explanation": "Sorted order is Adam, Caroline, Eric, Frank, Rebecca. You are third, so with 2 agents you are in the second group. That takes 2 times 20 minutes, which is 40."
+    },
+    {
+      "input": "Aaron\n3\nBob Carol Dave Eve\n",
+      "output": "20\n",
+      "explanation": "Sorted order is Aaron, Bob, Carol, Dave, Eve. You are first, so you are in the first group and finish after 20 minutes."
+    }
+  ],
+  "starter_code": "your_name = input()\nagents = int(input())\nother_names = input().split()\n\n# TODO: Combine and sort all names, find your position,\n# then calculate the minutes based on groups of `agents` people.\n# Each group takes 20 minutes.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "Eric\n2\nAdam Caroline Rebecca Frank\n",
+      "expected": "40\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "Aaron\n3\nBob Carol Dave Eve\n",
+      "expected": "20\n"
+    },
+    {
+      "name": "first_with_one_agent",
+      "visibility": "hidden",
+      "input": "Adam\n1\nBrian Carla David Eve\n",
+      "expected": "20\n"
+    },
+    {
+      "name": "second_with_one_agent",
+      "visibility": "hidden",
+      "input": "Brian\n1\nAdam Carla David Eve\n",
+      "expected": "40\n"
+    },
+    {
+      "name": "fourth_with_one_agent",
+      "visibility": "hidden",
+      "input": "David\n1\nAdam Brian Carla Eve\n",
+      "expected": "80\n"
+    },
+    {
+      "name": "last_with_one_agent",
+      "visibility": "hidden",
+      "input": "Zoe\n1\nAdam Brian Carla David\n",
+      "expected": "100\n"
+    },
+    {
+      "name": "second_in_first_group",
+      "visibility": "hidden",
+      "input": "Brian\n2\nAdam Carla David Eve\n",
+      "expected": "20\n"
+    },
+    {
+      "name": "fourth_with_two_agents",
+      "visibility": "hidden",
+      "input": "David\n2\nAdam Brian Carla Eve\n",
+      "expected": "40\n"
+    },
+    {
+      "name": "last_with_two_agents",
+      "visibility": "hidden",
+      "input": "Eve\n2\nAdam Brian Carla David\n",
+      "expected": "60\n"
+    },
+    {
+      "name": "last_with_three_agents",
+      "visibility": "hidden",
+      "input": "Eve\n3\nAdam Brian Carla David\n",
+      "expected": "40\n"
+    },
+    {
+      "name": "third_with_three_agents",
+      "visibility": "hidden",
+      "input": "Carla\n3\nAdam Brian David Eve\n",
+      "expected": "20\n"
+    },
+    {
+      "name": "last_with_five_agents",
+      "visibility": "hidden",
+      "input": "Zoe\n5\nAdam Brian Carla David\n",
+      "expected": "20\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

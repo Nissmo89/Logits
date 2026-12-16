@@ -1,0 +1,168 @@
+{
+  "id": "it-s-a-sign",
+  "title": "It's a Sign",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Palindrome"
+  ],
+  "summary": "Check four sign words and open the box if any word reads the same backwards.",
+  "description": "You work in a sign factory, and the machine has started printing all of the signs backwards. The signs are packed into boxes of four signs each, and every letter is capitalized. If at least one word in the box is a palindrome, meaning it reads the same forwards and backwards, that sign can be saved. Print Open if at least one of the four words is a palindrome. Otherwise, print Trash.",
+  "input_format": "Four lines, each containing one uppercase word with no spaces.",
+  "output_format": "Print Open if at least one word is a palindrome. Otherwise print Trash.",
+  "estimated_minutes": 10,
+  "hints": [
+    "A palindrome reads the same forwards and backwards, so compare a word with its reverse.",
+    "You only need one palindrome to open the box, so you can stop checking as soon as you find one.",
+    "If you finish checking all four words without finding a palindrome, print Trash."
+  ],
+  "method": {
+    "name": "its_a_sign",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Check each word backwards",
+    "heading": "Look for one palindrome",
+    "body": "Read the four words one line at a time. A word is a palindrome when reversing it gives the same word. If any word passes that check, the box can be opened. If none of the words pass, the whole box goes in the trash.",
+    "steps": [
+      {
+        "label": "Read the words",
+        "code": "word1 = input()",
+        "detail": "Read each of the four lines into its own variable."
+      },
+      {
+        "label": "Reverse a word",
+        "code": "reversed_word = word1[::-1]",
+        "detail": "Use [::-1] to build the word backwards."
+      },
+      {
+        "label": "Compare",
+        "code": "if word1 == reversed_word:",
+        "detail": "The word is a palindrome when it matches its reverse."
+      },
+      {
+        "label": "Print the result",
+        "code": "print(\"Open\")",
+        "detail": "Print Open when a palindrome is found, otherwise print Trash after checking all four words."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "palindrome-check",
+      "title": "Palindrome check",
+      "summary": "A palindrome is the same forwards and backwards, so compare a word with its reverse."
+    },
+    {
+      "id": "reverse-string",
+      "title": "Reverse a string",
+      "summary": "Use slicing with [::-1] to get a string in reverse order."
+    },
+    {
+      "id": "read-lines",
+      "title": "Read multiple lines",
+      "summary": "Call input() once for each line of input."
+    }
+  ],
+  "flow": [
+    "Read the four words, one per line",
+    "Reverse each word and compare it with the original",
+    "If any word matches its reverse, print Open",
+    "If no word matches, print Trash"
+  ],
+  "examples": [
+    {
+      "input": "CAT\nMONDAYS\nRACECAR\nTACOS\n",
+      "output": "Open\n",
+      "explanation": "RACECAR is a palindrome and is the same forwards and backwards, so the box should be opened."
+    },
+    {
+      "input": "DOG\nCAT\nBIRD\nFISH\n",
+      "output": "Trash\n",
+      "explanation": "None of the four words reads the same backwards, so the whole box goes in the trash."
+    }
+  ],
+  "starter_code": "word1 = input()\nword2 = input()\nword3 = input()\nword4 = input()\n\n# TODO: Print \"Open\" if any word is a palindrome, otherwise print \"Trash\".\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "CAT\nMONDAYS\nRACECAR\nTACOS\n",
+      "expected": "Open\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "DOG\nCAT\nBIRD\nFISH\n",
+      "expected": "Trash\n"
+    },
+    {
+      "name": "first_is_palindrome",
+      "visibility": "hidden",
+      "input": "LEVEL\nHELLO\nWORLD\nPYTHON\n",
+      "expected": "Open\n"
+    },
+    {
+      "name": "last_is_palindrome",
+      "visibility": "hidden",
+      "input": "HELLO\nWORLD\nPYTHON\nNOON\n",
+      "expected": "Open\n"
+    },
+    {
+      "name": "no_palindrome_near_miss",
+      "visibility": "hidden",
+      "input": "ABCA\nDEF\nGHIJ\nKLM\n",
+      "expected": "Trash\n"
+    },
+    {
+      "name": "single_letter_palindrome",
+      "visibility": "hidden",
+      "input": "X\nCAT\nDOG\nBIRD\n",
+      "expected": "Open\n"
+    },
+    {
+      "name": "even_length_palindrome",
+      "visibility": "hidden",
+      "input": "CAT\nABBA\nDOG\nFISH\n",
+      "expected": "Open\n"
+    },
+    {
+      "name": "all_palindromes",
+      "visibility": "hidden",
+      "input": "MADAM\nLEVEL\nNOON\nABBA\n",
+      "expected": "Open\n"
+    },
+    {
+      "name": "all_same_non_palindrome",
+      "visibility": "hidden",
+      "input": "CAT\nCAT\nCAT\nCAT\n",
+      "expected": "Trash\n"
+    },
+    {
+      "name": "two_letter_palindrome",
+      "visibility": "hidden",
+      "input": "AA\nBC\nDE\nFG\n",
+      "expected": "Open\n"
+    },
+    {
+      "name": "two_letter_non_palindromes",
+      "visibility": "hidden",
+      "input": "AB\nCD\nEF\nGH\n",
+      "expected": "Trash\n"
+    },
+    {
+      "name": "palindrome_at_end",
+      "visibility": "hidden",
+      "input": "HELLO\nWORLD\nSIGNS\nDEED\n",
+      "expected": "Open\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

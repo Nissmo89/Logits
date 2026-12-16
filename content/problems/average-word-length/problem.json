@@ -1,0 +1,194 @@
+{
+  "id": "average-word-length",
+  "title": "Average word length",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "Math"
+  ],
+  "summary": "Find the average word length in a sentence after removing punctuation, rounded up.",
+  "description": "You are writing an essay for an English class and need to know the average length of the words you use. Read one line of text, remove all punctuation, and calculate the average length of the remaining words. Print the average rounded up to the nearest whole number. Spaces do not count as part of any word.",
+  "input_format": "One line containing a string of one or more words separated by spaces. The line may contain punctuation.",
+  "output_format": "One line containing one integer: the average word length rounded up to the nearest whole number.",
+  "estimated_minutes": 15,
+  "hints": [
+    "Remove punctuation before you split the text into words, so punctuation does not count toward word length.",
+    "After cleaning the text, split() will give you the individual words without spaces.",
+    "Use math.ceil to round the average up to the nearest whole number instead of using round()."
+  ],
+  "method": {
+    "name": "average_word_length",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Clean the text first",
+    "heading": "Remove punctuation, then average the word lengths",
+    "body": "Punctuation such as commas and periods should not count toward word length. First clean the line by removing punctuation, then split it into words and use each word's length to find the average. Finally round that average up to the next whole number.",
+    "steps": [
+      {
+        "label": "Import punctuation",
+        "code": "from string import punctuation",
+        "detail": "The punctuation string contains characters like commas, periods, and apostrophes."
+      },
+      {
+        "label": "Import ceil",
+        "code": "from math import ceil",
+        "detail": "ceil rounds a decimal number up to the nearest whole number."
+      },
+      {
+        "label": "Read the text",
+        "code": "text = input()",
+        "detail": "Read one line containing the words to measure."
+      },
+      {
+        "label": "Remove punctuation",
+        "code": "cleaned = ''.join(ch for ch in text if ch not in punctuation)",
+        "detail": "Keep every character except punctuation, so punctuation does not add to word length."
+      },
+      {
+        "label": "Split into words",
+        "code": "words = cleaned.split()",
+        "detail": "Split the cleaned text on spaces to get each word on its own."
+      },
+      {
+        "label": "Add up lengths",
+        "code": "total = sum(len(word) for word in words)",
+        "detail": "len(word) gives one word's length, and sum adds those lengths together."
+      },
+      {
+        "label": "Round up and print",
+        "code": "print(ceil(total / len(words)))",
+        "detail": "Divide the total length by the number of words and round the result up."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-line",
+      "title": "Read a line of text",
+      "summary": "Use input() to read one full line, including spaces between words."
+    },
+    {
+      "id": "remove-punctuation",
+      "title": "Remove punctuation",
+      "summary": "Build a cleaned string without punctuation characters before counting words."
+    },
+    {
+      "id": "split-words",
+      "title": "Split into words",
+      "summary": "Use split() to separate cleaned text into individual words."
+    },
+    {
+      "id": "ceil-average",
+      "title": "Round up with ceil",
+      "summary": "Use math.ceil to round a decimal average up to the nearest whole number."
+    }
+  ],
+  "flow": [
+    "Read one line of text",
+    "Remove all punctuation",
+    "Split the cleaned text into words",
+    "Add up the word lengths and divide by the number of words",
+    "Round up and print the result"
+  ],
+  "examples": [
+    {
+      "input": "this phrase has multiple words\n",
+      "output": "6\n",
+      "explanation": "The words have lengths 4, 6, 3, 8, and 5. Their total is 26, the average is 5.2, and rounding up gives 6."
+    },
+    {
+      "input": "Hello, world!\n",
+      "output": "5\n",
+      "explanation": "After removing the comma and exclamation mark, Hello and world each have length 5, so the average is 5."
+    },
+    {
+      "input": "I love coding\n",
+      "output": "4\n",
+      "explanation": "The words have lengths 1, 4, and 6. The average is about 3.67, which rounds up to 4."
+    }
+  ],
+  "starter_code": "text = input()\n# TODO: Remove all punctuation, split the text into words,\n# then print the average word length rounded up to the nearest whole number.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "this phrase has multiple words\n",
+      "expected": "6\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "Hello, world!\n",
+      "expected": "5\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "I love coding\n",
+      "expected": "4\n"
+    },
+    {
+      "name": "single_word",
+      "visibility": "hidden",
+      "input": "hello\n",
+      "expected": "5\n"
+    },
+    {
+      "name": "exact_average",
+      "visibility": "hidden",
+      "input": "a bb ccc\n",
+      "expected": "2\n"
+    },
+    {
+      "name": "punctuation_heavy",
+      "visibility": "hidden",
+      "input": "Wow!!! Amazing...\n",
+      "expected": "5\n"
+    },
+    {
+      "name": "apostrophe_removed",
+      "visibility": "hidden",
+      "input": "don't stop believing\n",
+      "expected": "6\n"
+    },
+    {
+      "name": "extra_spaces",
+      "visibility": "hidden",
+      "input": "one  two   three\n",
+      "expected": "4\n"
+    },
+    {
+      "name": "rounds_up_small",
+      "visibility": "hidden",
+      "input": "a b cc\n",
+      "expected": "2\n"
+    },
+    {
+      "name": "hyphen_removed",
+      "visibility": "hidden",
+      "input": "well-known fact\n",
+      "expected": "7\n"
+    },
+    {
+      "name": "punctuation_sentence",
+      "visibility": "hidden",
+      "input": "Hi! This is great, really great.\n",
+      "expected": "4\n"
+    },
+    {
+      "name": "long_words",
+      "visibility": "hidden",
+      "input": "programming is fun\n",
+      "expected": "6\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

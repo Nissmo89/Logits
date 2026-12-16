@@ -1,0 +1,166 @@
+{
+  "id": "deja-vu",
+  "title": "Deja Vu",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "Set"
+  ],
+  "summary": "Check whether any letter appears more than once in a string.",
+  "description": "You accidentally type a bunch of random letters on your keyboard. Given a string of letters, decide whether any letter is repeated. If at least one letter appears more than once, print Deja Vu. If every letter appears only once, print Unique. Letters are compared exactly as they appear.",
+  "input_format": "One line containing a string of letter characters with no spaces.",
+  "output_format": "One line containing Deja Vu if any letter is repeated, or Unique if all letters are different.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Go through the string one letter at a time.",
+    "Keep track of the letters you have already seen.",
+    "If you meet a letter that is already in your seen letters, you have found a repeat."
+  ],
+  "method": {
+    "name": "deja_vu",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Spot repeated letters",
+    "heading": "Remember letters you have seen",
+    "body": "Go through the string one letter at a time. Keep a collection of letters you have already met. If the current letter is already in that collection, it is a repeat. If you finish the string without finding a repeat, all letters are unique.",
+    "steps": [
+      {
+        "label": "Read the string",
+        "code": "word = input()",
+        "detail": "Read the one line of letters typed by the user."
+      },
+      {
+        "label": "Start with nothing seen",
+        "code": "seen = set()",
+        "detail": "Create an empty set to remember letters you have already checked."
+      },
+      {
+        "label": "Check each letter",
+        "code": "for letter in word:",
+        "detail": "Visit every character in the string, one by one."
+      },
+      {
+        "label": "Look for a repeat",
+        "code": "if letter in seen:",
+        "detail": "If the current letter is already in seen, that letter has appeared before."
+      },
+      {
+        "label": "Remember new letters",
+        "code": "seen.add(letter)",
+        "detail": "Otherwise, add the current letter to seen so later letters can be compared with it."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "scan-string",
+      "title": "Scan a string",
+      "summary": "Move through the characters of a string one at a time."
+    },
+    {
+      "id": "track-seen-items",
+      "title": "Track seen items",
+      "summary": "Remember values already encountered so they can be checked later."
+    },
+    {
+      "id": "check-duplicates",
+      "title": "Check for duplicates",
+      "summary": "Compare each new item with items seen before to find repeats."
+    }
+  ],
+  "flow": [
+    "Read the string",
+    "Check each letter against letters already seen",
+    "Print Deja Vu if a repeat is found, otherwise print Unique"
+  ],
+  "examples": [
+    {
+      "input": "aaaaaaaghhhhjkll\n",
+      "output": "Deja Vu\n",
+      "explanation": "The letters a, h, and l each appear more than once."
+    },
+    {
+      "input": "abcdef\n",
+      "output": "Unique\n",
+      "explanation": "Every letter appears only once, so the string is unique."
+    }
+  ],
+  "starter_code": "word = input()\n# TODO: Check whether any letter in word is repeated.\n# Print \"Deja Vu\" if there is a repeat, otherwise print \"Unique\".\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "aaaaaaaghhhhjkll\n",
+      "expected": "Deja Vu\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "abcdef\n",
+      "expected": "Unique\n"
+    },
+    {
+      "name": "empty",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "Unique\n"
+    },
+    {
+      "name": "single_letter",
+      "visibility": "hidden",
+      "input": "a\n",
+      "expected": "Unique\n"
+    },
+    {
+      "name": "repeated_pair",
+      "visibility": "hidden",
+      "input": "aa\n",
+      "expected": "Deja Vu\n"
+    },
+    {
+      "name": "repeat_not_adjacent",
+      "visibility": "hidden",
+      "input": "abca\n",
+      "expected": "Deja Vu\n"
+    },
+    {
+      "name": "all_unique",
+      "visibility": "hidden",
+      "input": "qwerty\n",
+      "expected": "Unique\n"
+    },
+    {
+      "name": "repeat_at_end",
+      "visibility": "hidden",
+      "input": "abcdeabcde\n",
+      "expected": "Deja Vu\n"
+    },
+    {
+      "name": "uppercase_unique",
+      "visibility": "hidden",
+      "input": "AbC\n",
+      "expected": "Unique\n"
+    },
+    {
+      "name": "uppercase_repeat",
+      "visibility": "hidden",
+      "input": "AA\n",
+      "expected": "Deja Vu\n"
+    },
+    {
+      "name": "full_alphabet",
+      "visibility": "hidden",
+      "input": "abcdefghijklmnopqrstuvwxyz\n",
+      "expected": "Unique\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

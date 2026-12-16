@@ -1,0 +1,151 @@
+{
+  "id": "popsicles",
+  "title": "Popsicles",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math",
+    "Conditionals",
+    "Modulo"
+  ],
+  "summary": "Decide whether popsicles can be shared evenly among siblings.",
+  "description": "You have a box of popsicles and want to give them to a group of brothers and sisters. If the popsicles can be shared so that every sibling gets the same number, print 'give away'. If not, print 'eat them yourself' so you can keep them and eat them yourself later. The first input value is the number of siblings, and the second input value is the number of popsicles in the box.",
+  "input_format": "Two lines, each with one integer. The first line is the number of siblings. The second line is the number of popsicles in the box.",
+  "output_format": "One line with 'give away' if the popsicles can be shared evenly, or 'eat them yourself' if they cannot.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Think about what is left over after you try to share the popsicles as evenly as possible.",
+    "The % operator gives that leftover. What value would mean the sharing was exact?",
+    "Use an if statement to choose which message to print based on the leftover."
+  ],
+  "method": {
+    "name": "popsicles",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Look for a leftover",
+    "heading": "Check the remainder",
+    "body": "You can share popsicles evenly only when dividing the number of popsicles by the number of siblings leaves nothing left over. The remainder tells you whether the sharing is exact.",
+    "steps": [
+      {
+        "label": "Read siblings",
+        "code": "siblings = int(input())",
+        "detail": "Read the number of siblings from the first line."
+      },
+      {
+        "label": "Read popsicles",
+        "code": "popsicles = int(input())",
+        "detail": "Read the number of popsicles from the second line."
+      },
+      {
+        "label": "Find the leftover",
+        "code": "leftover = popsicles % siblings",
+        "detail": "The % operator gives the remainder after sharing as evenly as possible. A remainder of 0 means no popsicle is left over."
+      },
+      {
+        "label": "Decide what to print",
+        "code": "if leftover == 0:",
+        "detail": "If there is no leftover, print 'give away'. Otherwise, print 'eat them yourself'."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "modulo-remainder",
+      "title": "Remainder with %",
+      "summary": "Use % to find what is left after division."
+    },
+    {
+      "id": "if-else",
+      "title": "If-else statements",
+      "summary": "Print one message when a condition is true and another when it is false."
+    },
+    {
+      "id": "read-integer-input",
+      "title": "Read integer input",
+      "summary": "Read each integer line with int(input())."
+    }
+  ],
+  "flow": [
+    "Read the number of siblings",
+    "Read the number of popsicles",
+    "Check whether popsicles % siblings is 0",
+    "Print 'give away' if it is 0, otherwise print 'eat them yourself'"
+  ],
+  "examples": [
+    {
+      "input": "3\n9\n",
+      "output": "give away\n",
+      "explanation": "9 popsicles shared by 3 siblings gives each sibling 3, with nothing left over."
+    },
+    {
+      "input": "2\n5\n",
+      "output": "eat them yourself\n",
+      "explanation": "5 popsicles shared by 2 siblings cannot be split evenly, so one would be left over."
+    }
+  ],
+  "starter_code": "siblings = int(input())\npopsicles = int(input())\n# TODO: Check if the popsicles can be shared evenly and print the correct message.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "3\n9\n",
+      "expected": "give away\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "2\n5\n",
+      "expected": "eat them yourself\n"
+    },
+    {
+      "name": "single_sibling",
+      "visibility": "hidden",
+      "input": "1\n7\n",
+      "expected": "give away\n"
+    },
+    {
+      "name": "even_split_four",
+      "visibility": "hidden",
+      "input": "4\n8\n",
+      "expected": "give away\n"
+    },
+    {
+      "name": "uneven_split_four",
+      "visibility": "hidden",
+      "input": "4\n10\n",
+      "expected": "eat them yourself\n"
+    },
+    {
+      "name": "one_popsicle_two_siblings",
+      "visibility": "hidden",
+      "input": "2\n1\n",
+      "expected": "eat them yourself\n"
+    },
+    {
+      "name": "large_even_split",
+      "visibility": "hidden",
+      "input": "10\n100\n",
+      "expected": "give away\n"
+    },
+    {
+      "name": "large_uneven_split",
+      "visibility": "hidden",
+      "input": "6\n20\n",
+      "expected": "eat them yourself\n"
+    },
+    {
+      "name": "zero_popsicles",
+      "visibility": "hidden",
+      "input": "5\n0\n",
+      "expected": "give away\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "skills": {
+    "accessibility-audit": {
+      "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+      "computedHash": "a72b47ab39e596b2981e4378c3e75bd8394bcec907ca3c949136ead9d81c1ae6",
+      "skillPath": "skills/accessibility-audit/SKILL.md",
+      "source": "cuellarfr/design-skills",
+      "sourceType": "github"
+    },
+    "design-critique": {
+      "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+      "computedHash": "36add9ae8ae1353c2a99a7d50c5a9331425588d18e17a60d2fff7bf0e76306a0",
+      "skillPath": "skills/design-critique/SKILL.md",
+      "source": "cuellarfr/design-skills",
+      "sourceType": "github"
+    },
+    "design-elevation": {
+      "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+      "computedHash": "cc5441f08c1bf78dce5398e35a9bc28cedc5eca258b477fe937f59384f7b8d69",
+      "skillPath": "skills/design-elevation/SKILL.md",
+      "source": "cuellarfr/design-skills",
+      "sourceType": "github"
+    },
+    "design-ops": {
+      "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+      "computedHash": "d01e4fc15923c0e42c4e8271b84054246de5d27e0f32e3e65eb2595e814d8b7c",
+      "skillPath": "skills/design-ops/SKILL.md",
+      "source": "cuellarfr/design-skills",
+      "sourceType": "github"
+    },
+    "design-systems": {
+      "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+      "computedHash": "ebb5d611ce8f95e7e0a411a32288ae860330b10aaed6a0f858ba0b56d8d69566",
+      "skillPath": "skills/design-systems/SKILL.md",
+      "source": "cuellarfr/design-skills",
+      "sourceType": "github"
+    },
+    "interaction-design": {
+      "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+      "computedHash": "a518e42a88531faa7b76ed0d717b229521c738eddb3d878f32ce7dafe999d689",
+      "skillPath": "skills/interaction-design/SKILL.md",
+      "source": "cuellarfr/design-skills",
+      "sourceType": "github"
+    },
+    "journey-mapping": {
+      "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+      "computedHash": "7b187a52ea053ee47c93fc7a2b199d62e8638411868e036ac0f77df044290c61",
+      "skillPath": "skills/journey-mapping/SKILL.md",
+      "source": "cuellarfr/design-skills",
+      "sourceType": "github"
+    },
+    "ux-research": {
+      "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+      "computedHash": "e35a74cf2c2d17275864b24102306d6294069f5b73cf14b9df48bd012241f385",
+      "skillPath": "skills/ux-research/SKILL.md",
+      "source": "cuellarfr/design-skills",
+      "sourceType": "github"
+    },
+    "ux-strategy": {
+      "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+      "computedHash": "066c0dc9e0952e611b8c58292ec25d9e67417e79925cdb28af6c5bcd8ffe13af",
+      "skillPath": "skills/ux-strategy/SKILL.md",
+      "source": "cuellarfr/design-skills",
+      "sourceType": "github"
+    },
+    "ux-writing": {
+      "commit": "7e25e66e87f64f9d3dea22198f9e29937e7c48f5",
+      "computedHash": "fc3319d09ca26ccb0ee9fa4a230e9d1f3d5b9e3c6f753b4ba5f90ffef88b51d9",
+      "skillPath": "skills/ux-writing/SKILL.md",
+      "source": "cuellarfr/design-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

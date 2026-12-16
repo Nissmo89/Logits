@@ -1,0 +1,161 @@
+{
+  "id": "how-far",
+  "title": "How far",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "Counting"
+  ],
+  "summary": "Count the blocks between your house and the pond on a street string.",
+  "description": "You are walking from your house to a pond down your street. You are given one line representing the street, where H is your house, P is the pond, and each B is a block. H and P each appear exactly once, in either order. Count how many B characters lie between H and P and print that number. B characters before the first of H and P or after the second do not count.",
+  "input_format": "One line containing a string made only of the letters H, P, and B. H and P each appear exactly once.",
+  "output_format": "One integer: the number of B characters between H and P.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Find the positions of H and P in the string first.",
+    "Only B characters between those two positions count. Ignore B characters outside them.",
+    "H and P can appear in either order, so start counting after whichever one comes first."
+  ],
+  "method": {
+    "name": "how_far",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Count only between the markers",
+    "heading": "Ignore blocks outside the walk",
+    "body": "The street may have B characters before your house and after the pond. Those blocks are not between H and P, so they should not be counted. Find the two marker positions first, then count B characters only in the part of the string between them.",
+    "steps": [
+      {
+        "label": "Read the street",
+        "code": "street = input()",
+        "detail": "Read the single line made of H, P, and B characters."
+      },
+      {
+        "label": "Find the house",
+        "code": "house_pos = street.index(\"H\")",
+        "detail": "Use index to find where H is in the string."
+      },
+      {
+        "label": "Find the pond",
+        "code": "pond_pos = street.index(\"P\")",
+        "detail": "Use index in the same way to find where P is."
+      },
+      {
+        "label": "Set the start",
+        "code": "start = min(house_pos, pond_pos) + 1",
+        "detail": "Start just after whichever marker comes first. The end is the larger position, at the other marker."
+      },
+      {
+        "label": "Count the blocks",
+        "code": "blocks = street[start:end].count(\"B\")",
+        "detail": "Count the B characters in that middle part only, then print blocks as your answer."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "find-in-string",
+      "title": "Find a character in a string",
+      "summary": "Use index to locate H and P in the street string."
+    },
+    {
+      "id": "count-between-markers",
+      "title": "Count between two markers",
+      "summary": "Only count characters that lie between the first and second marker, ignoring characters outside them."
+    }
+  ],
+  "flow": [
+    "Read the street string",
+    "Find the positions of H and P",
+    "Count the B characters between those positions",
+    "Print the count"
+  ],
+  "examples": [
+    {
+      "input": "BBHBBBBPBBB\n",
+      "output": "4\n",
+      "explanation": "There are 4 B characters between H and P. The B characters before H and after P do not count."
+    },
+    {
+      "input": "HP\n",
+      "output": "0\n",
+      "explanation": "H and P are next to each other, so there are no blocks between them."
+    },
+    {
+      "input": "PBBH\n",
+      "output": "2\n",
+      "explanation": "The pond comes before the house here, and there are 2 B characters between P and H."
+    }
+  ],
+  "starter_code": "# Read the street as one line, then count the B characters between H and P.\nstreet = input()\n# TODO: Find H and P, count the B characters between them, and print the count.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "BBHBBBBPBBB\n",
+      "expected": "4\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "HP\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "PBBH\n",
+      "expected": "2\n"
+    },
+    {
+      "name": "adjacent_reversed",
+      "visibility": "hidden",
+      "input": "PH\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "one_block_between",
+      "visibility": "hidden",
+      "input": "HBP\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "pond_before_house",
+      "visibility": "hidden",
+      "input": "PBBBBBHBBB\n",
+      "expected": "5\n"
+    },
+    {
+      "name": "blocks_outside_only",
+      "visibility": "hidden",
+      "input": "BBBHPBBB\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "many_blocks_between",
+      "visibility": "hidden",
+      "input": "HBBBBBBBBP\n",
+      "expected": "8\n"
+    },
+    {
+      "name": "one_block_reversed",
+      "visibility": "hidden",
+      "input": "PBH\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "blocks_before_and_after_reversed",
+      "visibility": "hidden",
+      "input": "BBBBPBBBHB\n",
+      "expected": "3\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

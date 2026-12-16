@@ -1,0 +1,157 @@
+{
+  "id": "that-s-odd",
+  "title": "That's Odd",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Loops",
+    "Conditionals",
+    "Numbers"
+  ],
+  "summary": "Add up only the even numbers in a list and ignore the odd ones.",
+  "description": "Given a list of integers, find the sum of all even integers in the list. Ignore any odd numbers. The first input line gives the length of the list, N. The next N lines each contain one integer. Print the sum of the even numbers as a single integer. If there are no even numbers, print 0.",
+  "input_format": "First line: integer N. Next N lines: one integer on each line.",
+  "output_format": "One line containing a single integer: the sum of the even numbers.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Start total at 0 before reading any numbers.",
+    "Use % 2 to test whether a number is even.",
+    "Only add a number to total when the even check passes; odd numbers are ignored."
+  ],
+  "method": {
+    "name": "thats_odd",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Even numbers only",
+    "heading": "Add numbers that divide evenly by 2",
+    "body": "Read how many numbers there are, then read them one by one. Keep a running total and add a number to it only when it is even. Odd numbers are skipped.",
+    "steps": [
+      {
+        "label": "Read the count",
+        "code": "n = int(input())",
+        "detail": "The first line tells you how many numbers follow."
+      },
+      {
+        "label": "Start the total",
+        "code": "total = 0",
+        "detail": "Keep a running sum that starts at zero, so a list with no even numbers gives 0."
+      },
+      {
+        "label": "Check each number",
+        "code": "if number % 2 == 0:",
+        "detail": "A number is even when dividing it by 2 leaves no remainder. Read each number inside a loop that runs n times."
+      },
+      {
+        "label": "Add only evens",
+        "code": "total += number",
+        "detail": "Add the current number to the total only inside the even check, then print total after the loop."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "loop-n-times",
+      "title": "Loop a known number of times",
+      "summary": "Use range(n) to repeat reading and checking exactly n times."
+    },
+    {
+      "id": "check-even-with-modulo",
+      "title": "Check even with modulo",
+      "summary": "number % 2 == 0 is true exactly for even integers, including negative evens and zero."
+    },
+    {
+      "id": "accumulate-sum",
+      "title": "Accumulate a sum",
+      "summary": "Start total at 0 and add selected values as you scan."
+    }
+  ],
+  "flow": [
+    "Read N",
+    "Read each of the next N numbers",
+    "Add the number to total only if it is even",
+    "Print total"
+  ],
+  "examples": [
+    {
+      "input": "9\n1\n2\n3\n4\n5\n6\n7\n8\n9\n",
+      "output": "20\n",
+      "explanation": "The even numbers are 2, 4, 6, and 8, and 2 + 4 + 6 + 8 = 20."
+    },
+    {
+      "input": "5\n3\n4\n7\n10\n2\n",
+      "output": "16\n",
+      "explanation": "The even numbers are 4, 10, and 2, and 4 + 10 + 2 = 16. The odd numbers 3 and 7 are ignored."
+    }
+  ],
+  "starter_code": "n = int(input())\ntotal = 0\n\n# TODO: Loop n times, read a number each time,\n# and add it to total only if it is even.\n\nprint(total)\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "9\n1\n2\n3\n4\n5\n6\n7\n8\n9\n",
+      "expected": "20\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "5\n3\n4\n7\n10\n2\n",
+      "expected": "16\n"
+    },
+    {
+      "name": "empty_list",
+      "visibility": "hidden",
+      "input": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "all_odd",
+      "visibility": "hidden",
+      "input": "3\n1\n3\n5\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "all_even",
+      "visibility": "hidden",
+      "input": "4\n2\n4\n6\n8\n",
+      "expected": "20\n"
+    },
+    {
+      "name": "single_even",
+      "visibility": "hidden",
+      "input": "1\n42\n",
+      "expected": "42\n"
+    },
+    {
+      "name": "single_odd",
+      "visibility": "hidden",
+      "input": "1\n7\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "negative_evens",
+      "visibility": "hidden",
+      "input": "3\n-2\n-3\n-4\n",
+      "expected": "-6\n"
+    },
+    {
+      "name": "zero_and_even",
+      "visibility": "hidden",
+      "input": "3\n0\n5\n10\n",
+      "expected": "10\n"
+    },
+    {
+      "name": "duplicates",
+      "visibility": "hidden",
+      "input": "6\n2\n2\n3\n4\n4\n5\n",
+      "expected": "12\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

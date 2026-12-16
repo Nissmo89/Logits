@@ -1,0 +1,147 @@
+{
+  "id": "cheer-creator",
+  "title": "Cheer Creator",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Conditionals",
+    "Strings"
+  ],
+  "summary": "Print a cheer based on how many yards your team gained.",
+  "description": "You are cheering on your favorite team. Given the number of yards gained on a play, print the correct cheer. If the team gained over 10 yards, print High Five. If the team gained less than 1 yard, print shh. Otherwise, print Ra! once for every yard gained.",
+  "input_format": "One line containing a single integer representing the yards gained or lost.",
+  "output_format": "One line containing High Five, shh, or Ra! repeated once per yard gained.",
+  "estimated_minutes": 5,
+  "hints": [
+    "Check the over 10 yards case and the less than 1 yard case first.",
+    "In Python, \"Ra!\" * yards repeats the text once for each yard."
+  ],
+  "method": {
+    "name": "cheer_creator",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Choose the right cheer",
+    "heading": "Check the yards, then cheer",
+    "body": "One integer decides which cheer to print. A big gain gets a high five, no forward gain stays quiet, and a small gain repeats Ra! once per yard.",
+    "steps": [
+      {
+        "label": "Read",
+        "code": "yards = int(input())",
+        "detail": "Read the single integer for the yards gained or lost."
+      },
+      {
+        "label": "Big gain",
+        "code": "if yards > 10:",
+        "detail": "Check first whether the gain is over 10 yards."
+      },
+      {
+        "label": "No gain",
+        "code": "elif yards < 1:",
+        "detail": "Check whether the team did not move forward at least one yard."
+      },
+      {
+        "label": "Small gain",
+        "code": "print(\"Ra!\" * yards)",
+        "detail": "For a gain from 1 to 10 yards, repeat Ra! once per yard."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-integer-input",
+      "title": "Read integer input",
+      "summary": "Read one integer value with int(input())."
+    },
+    {
+      "id": "if-statements",
+      "title": "If statements",
+      "summary": "Choose different output depending on which condition is true."
+    },
+    {
+      "id": "string-repetition",
+      "title": "String repetition",
+      "summary": "Repeat a string a number of times with the multiplication operator."
+    }
+  ],
+  "flow": [
+    "Read the yards gained",
+    "Check if the gain is over 10 or less than 1",
+    "Print the matching cheer"
+  ],
+  "examples": [
+    {
+      "input": "3\n",
+      "output": "Ra!Ra!Ra!\n",
+      "explanation": "A gain of 3 yards prints Ra! three times."
+    },
+    {
+      "input": "11\n",
+      "output": "High Five\n",
+      "explanation": "A gain over 10 yards prints High Five."
+    },
+    {
+      "input": "0\n",
+      "output": "shh\n",
+      "explanation": "A gain less than 1 yard prints shh."
+    }
+  ],
+  "starter_code": "yards = int(input())\n\n# TODO: Print the correct cheer for the yards gained.\n# Over 10 yards: print High Five\n# Less than 1 yard: print shh\n# Otherwise: print Ra! once per yard\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "3\n",
+      "expected": "Ra!Ra!Ra!\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "11\n",
+      "expected": "High Five\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "0\n",
+      "expected": "shh\n"
+    },
+    {
+      "name": "one_yard",
+      "visibility": "hidden",
+      "input": "1\n",
+      "expected": "Ra!\n"
+    },
+    {
+      "name": "two_yards",
+      "visibility": "hidden",
+      "input": "2\n",
+      "expected": "Ra!Ra!\n"
+    },
+    {
+      "name": "ten_yards",
+      "visibility": "hidden",
+      "input": "10\n",
+      "expected": "Ra!Ra!Ra!Ra!Ra!Ra!Ra!Ra!Ra!Ra!\n"
+    },
+    {
+      "name": "negative_yards",
+      "visibility": "hidden",
+      "input": "-4\n",
+      "expected": "shh\n"
+    },
+    {
+      "name": "large_gain",
+      "visibility": "hidden",
+      "input": "25\n",
+      "expected": "High Five\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

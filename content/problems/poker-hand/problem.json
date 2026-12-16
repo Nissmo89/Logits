@@ -1,0 +1,253 @@
+{
+  "id": "poker-hand",
+  "title": "Poker hand",
+  "difficulty": "Medium",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Sorting",
+    "Conditionals"
+  ],
+  "summary": "Classify a five-card poker hand from High Card to Royal Flush.",
+  "description": "You are playing poker with friends and need to evaluate a hand of five cards.\n\nEach card is a value followed by a suit. Values are 2, 3, 4, 5, 6, 7, 8, 9, 10, J, Q, K, A. Suits are H for Hearts, D for Diamonds, C for Clubs, and S for Spades. For example, JD is the Jack of Diamonds and 10H is the ten of Hearts.\n\nPrint the rank of the hand. From lowest to highest, the ranks are:\nHigh Card: no pair and no straight or flush\nOne Pair: two cards of the same value\nTwo Pairs: two different pairs\nThree of a Kind: three cards of the same value\nStraight: five consecutive values, such as 5, 6, 7, 8, 9. The Ace may be low in A, 2, 3, 4, 5 or high in 10, J, Q, K, A.\nFlush: all five cards of the same suit\nFull House: three of a kind plus a pair\nFour of a Kind: four cards of the same value\nStraight Flush: five consecutive values all of the same suit\nRoyal Flush: 10, J, Q, K, A all of the same suit\n\nCards may appear in any order. Print exactly one rank name.",
+  "input_format": "One line containing five cards separated by spaces. Each card is a value followed by a suit, for example JS or 10H.",
+  "output_format": "One line containing exactly one rank name, such as Two Pairs.",
+  "estimated_minutes": 30,
+  "hints": [
+    "10 is two characters, so take the value with card[:-1] and the suit with card[-1].",
+    "Sort the numeric values. A straight is five values in a row, including the special Ace-low case A, 2, 3, 4, 5.",
+    "Check Royal Flush and Straight Flush before Flush and Straight, because the stronger hands also meet the weaker conditions."
+  ],
+  "method": {
+    "name": "poker_hand",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Turn cards into values and suits",
+    "heading": "Check the strongest hand first",
+    "body": "Turn each card into a number value and a suit letter. Then look at three things: how many cards share each value, whether all suits match, and whether the sorted values are consecutive. Those patterns tell you the rank, and the strongest matching pattern should be checked first.",
+    "steps": [
+      {
+        "label": "Read the cards",
+        "code": "cards = input().split()",
+        "detail": "Split the one input line into five card strings such as JS and 10H."
+      },
+      {
+        "label": "Separate value and suit",
+        "code": "value = card[:-1]",
+        "detail": "Everything except the last character is the value. This keeps 10 together as one value instead of splitting it into 1 and 0."
+      },
+      {
+        "label": "Get the suit",
+        "code": "suit = card[-1]",
+        "detail": "The last character is the suit: H, D, C, or S."
+      },
+      {
+        "label": "Convert face cards",
+        "code": "value_map = {'J': 11, 'Q': 12, 'K': 13, 'A': 14}",
+        "detail": "Map J, Q, K, A to 11, 12, 13, 14. Values 2 to 10 can be converted with int(value)."
+      },
+      {
+        "label": "Count matching values",
+        "code": "counts = sorted(Counter(values).values(), reverse=True)",
+        "detail": "Counting values with Counter from collections reveals pairs and larger groups, such as counts [3, 2] for a Full House."
+      },
+      {
+        "label": "Check for a flush",
+        "code": "is_flush = len({card[-1] for card in cards}) == 1",
+        "detail": "A flush needs all five suits to be the same, so the set of suits should contain only one suit."
+      },
+      {
+        "label": "Check for a straight",
+        "code": "sorted_values = sorted(values)",
+        "detail": "After sorting, a straight has five consecutive values. Also allow [2, 3, 4, 5, 14] for the Ace-low straight."
+      },
+      {
+        "label": "Check strongest first",
+        "code": "if is_royal_flush:",
+        "detail": "Check Royal Flush and Straight Flush before Flush or Straight, because they also satisfy the weaker conditions."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "parse-card",
+      "title": "Parse a card",
+      "summary": "Split a card string into its value and its suit, keeping 10 as one value."
+    },
+    {
+      "id": "count-frequency",
+      "title": "Count matching values",
+      "summary": "Count how many cards share each value to spot pairs, three of a kind, and similar patterns."
+    },
+    {
+      "id": "check-flush",
+      "title": "Check a flush",
+      "summary": "Check whether every card has the same suit."
+    },
+    {
+      "id": "check-straight",
+      "title": "Check a straight",
+      "summary": "Sort the values and check whether they are consecutive, including the Ace-low case."
+    }
+  ],
+  "flow": [
+    "Read five cards from one line",
+    "Convert each value to a number and keep its suit",
+    "Count matching values and check for flush and straight",
+    "Print the strongest matching rank"
+  ],
+  "examples": [
+    {
+      "input": "JS 2H JC AC 2D\n",
+      "output": "Two Pairs\n",
+      "explanation": "The hand has two Jacks and two 2s, so it is Two Pairs."
+    },
+    {
+      "input": "10H JH QH KH AH\n",
+      "output": "Royal Flush\n",
+      "explanation": "The cards are 10, J, Q, K, A, all of Hearts."
+    },
+    {
+      "input": "5H 6D 7C 8S 9H\n",
+      "output": "Straight\n",
+      "explanation": "The values 5 to 9 are consecutive, but the suits are mixed, so it is a Straight."
+    }
+  ],
+  "starter_code": "# Read the five cards from one line.\ncards = input().split()\n\n# TODO: Work out the rank and print it.\n# Card values are 2-10, J, Q, K, A and suits are H, D, C, S.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "JS 2H JC AC 2D\n",
+      "expected": "Two Pairs\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "10H JH QH KH AH\n",
+      "expected": "Royal Flush\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "5H 6D 7C 8S 9H\n",
+      "expected": "Straight\n"
+    },
+    {
+      "name": "high_card",
+      "visibility": "hidden",
+      "input": "2H 5D 9C JS KH\n",
+      "expected": "High Card\n"
+    },
+    {
+      "name": "one_pair",
+      "visibility": "hidden",
+      "input": "8H 8D 2C 5S KD\n",
+      "expected": "One Pair\n"
+    },
+    {
+      "name": "two_pairs",
+      "visibility": "hidden",
+      "input": "3H 3D 9C 9S AS\n",
+      "expected": "Two Pairs\n"
+    },
+    {
+      "name": "three_of_a_kind",
+      "visibility": "hidden",
+      "input": "7H 7D 7C 2S KD\n",
+      "expected": "Three of a Kind\n"
+    },
+    {
+      "name": "straight_mixed_suits",
+      "visibility": "hidden",
+      "input": "4H 5D 6C 7S 8H\n",
+      "expected": "Straight\n"
+    },
+    {
+      "name": "flush",
+      "visibility": "hidden",
+      "input": "2H 5H 9H JH KH\n",
+      "expected": "Flush\n"
+    },
+    {
+      "name": "full_house",
+      "visibility": "hidden",
+      "input": "QH QD QC 4S 4H\n",
+      "expected": "Full House\n"
+    },
+    {
+      "name": "four_of_a_kind",
+      "visibility": "hidden",
+      "input": "9H 9D 9C 9S 2H\n",
+      "expected": "Four of a Kind\n"
+    },
+    {
+      "name": "straight_flush",
+      "visibility": "hidden",
+      "input": "6S 7S 8S 9S 10S\n",
+      "expected": "Straight Flush\n"
+    },
+    {
+      "name": "royal_flush_diamonds",
+      "visibility": "hidden",
+      "input": "10D JD QD KD AD\n",
+      "expected": "Royal Flush\n"
+    },
+    {
+      "name": "ace_low_straight",
+      "visibility": "hidden",
+      "input": "AH 2D 3C 4S 5H\n",
+      "expected": "Straight\n"
+    },
+    {
+      "name": "ace_low_straight_flush",
+      "visibility": "hidden",
+      "input": "2H 3H 4H 5H AH\n",
+      "expected": "Straight Flush\n"
+    },
+    {
+      "name": "broadway_straight",
+      "visibility": "hidden",
+      "input": "10H JD QC KS AH\n",
+      "expected": "Straight\n"
+    },
+    {
+      "name": "high_card_ace",
+      "visibility": "hidden",
+      "input": "AH KD QC 9S 5H\n",
+      "expected": "High Card\n"
+    },
+    {
+      "name": "near_royal_flush",
+      "visibility": "hidden",
+      "input": "AH KH QH JH 9H\n",
+      "expected": "Flush\n"
+    },
+    {
+      "name": "unordered_royal_flush",
+      "visibility": "hidden",
+      "input": "AH KH QH JH 10H\n",
+      "expected": "Royal Flush\n"
+    },
+    {
+      "name": "unordered_straight",
+      "visibility": "hidden",
+      "input": "9H 5D 6C 7S 8H\n",
+      "expected": "Straight\n"
+    },
+    {
+      "name": "one_pair_kings",
+      "visibility": "hidden",
+      "input": "KH KD 2C 5S 9H\n",
+      "expected": "One Pair\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

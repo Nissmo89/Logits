@@ -1,0 +1,145 @@
+{
+  "id": "safety-deposit-boxes",
+  "title": "Safety deposit boxes",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "List",
+    "Index"
+  ],
+  "summary": "Find how long it takes to reach a target item when each box takes 5 minutes to drill.",
+  "description": "You drill into safety deposit boxes in order, one at a time, looking for a specific item. Each box takes 5 minutes to drill. Given the items in each box in order and the item you are looking for, calculate how many minutes it will take to reach that item. The item you are looking for is always in one of the boxes.",
+  "input_format": "First line: items in each box, separated by commas with no spaces after the commas. Second line: the item you are looking for. Item names may contain spaces and must match exactly.",
+  "output_format": "One integer: the total minutes taken to drill up to and including the box containing the item.",
+  "estimated_minutes": 10,
+  "hints": [
+    "The first line is one string. Splitting it on commas gives you the list of boxes in order.",
+    "The list position of your item tells you which box it is in. Remember positions start at 0.",
+    "Each box takes 5 minutes, so multiply the box number by 5."
+  ],
+  "method": {
+    "name": "safety_deposit_boxes",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Find the item's position",
+    "heading": "Count the boxes you drill",
+    "body": "You open the boxes in order until you reach the one with your item. If you know which box number it is in, you can multiply that number by 5 minutes to get the total time. The key ideas are splitting the first line into a list and finding where your item appears in that list.",
+    "steps": [
+      {
+        "label": "Read the boxes",
+        "code": "items = input().split(\",\")",
+        "detail": "Read the first line and split it on commas so you have a list of items in drill order."
+      },
+      {
+        "label": "Read your target",
+        "code": "item = input()",
+        "detail": "Read the second line. This is the exact item name you are looking for, and it may contain spaces."
+      },
+      {
+        "label": "Find its box number",
+        "code": "position = items.index(item)",
+        "detail": "index() gives the position in the list. Positions start at 0, so the first box is position 0."
+      },
+      {
+        "label": "Work out the time",
+        "code": "time_taken = (position + 1) * 5",
+        "detail": "Add 1 to turn the position into a box number, then multiply by 5 minutes per box and print the result."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "split-string",
+      "title": "Split a string",
+      "summary": "Split the first line on commas to get a list of items."
+    },
+    {
+      "id": "find-in-list",
+      "title": "Find an item in a list",
+      "summary": "Use the position of an item in a list to know how many boxes were opened."
+    },
+    {
+      "id": "index-and-count",
+      "title": "Convert an index to a count",
+      "summary": "List positions start at 0, so add 1 to get the number of boxes drilled."
+    }
+  ],
+  "flow": [
+    "Read the comma-separated items into a list",
+    "Read the item you are looking for",
+    "Find its position in the list",
+    "Multiply the box number by 5 minutes"
+  ],
+  "examples": [
+    {
+      "input": "gold,diamonds,documents,Declaration of Independence,keys\nDeclaration of Independence\n",
+      "output": "20\n",
+      "explanation": "The item is in the 4th box, so it takes 4 * 5 = 20 minutes."
+    },
+    {
+      "input": "passport,keys,gold\ngold\n",
+      "output": "15\n",
+      "explanation": "The item is in the 3rd box, so it takes 3 * 5 = 15 minutes."
+    }
+  ],
+  "starter_code": "# Read the items in each box and the item you are looking for.\nitems = input().split(\",\")\nitem = input()\n\n# Print how many minutes it takes to reach the item.\n# Each box takes 5 minutes.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "gold,diamonds,documents,Declaration of Independence,keys\nDeclaration of Independence\n",
+      "expected": "20\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "passport,keys,gold\ngold\n",
+      "expected": "15\n"
+    },
+    {
+      "name": "hidden_first_box",
+      "visibility": "hidden",
+      "input": "keys,gold,diamonds\nkeys\n",
+      "expected": "5\n"
+    },
+    {
+      "name": "hidden_last_box",
+      "visibility": "hidden",
+      "input": "keys,gold,diamonds\ndiamonds\n",
+      "expected": "15\n"
+    },
+    {
+      "name": "hidden_single_box",
+      "visibility": "hidden",
+      "input": "gold\ngold\n",
+      "expected": "5\n"
+    },
+    {
+      "name": "hidden_multi_word_item",
+      "visibility": "hidden",
+      "input": "silver necklace,old coins,passport,house keys\nhouse keys\n",
+      "expected": "20\n"
+    },
+    {
+      "name": "hidden_duplicate_first_match",
+      "visibility": "hidden",
+      "input": "gold,silver,gold,diamonds\ngold\n",
+      "expected": "5\n"
+    },
+    {
+      "name": "hidden_longer_list",
+      "visibility": "hidden",
+      "input": "red folder,blue folder,green folder,yellow folder,black folder,white folder\nwhite folder\n",
+      "expected": "30\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

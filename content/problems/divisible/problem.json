@@ -1,0 +1,156 @@
+{
+  "id": "divisible",
+  "title": "Divisible",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math",
+    "Modulo",
+    "Conditionals"
+  ],
+  "summary": "Check whether a number is divisible by every divisor in a list.",
+  "description": "Given an integer and a group of other integers, check whether the first number is divisible by every number in the group. Print 'divisible by all' if it is divisible by all of them, otherwise print 'not divisible by all'.",
+  "input_format": "Two lines: the first line contains one integer, the second line contains one or more integers separated by spaces.",
+  "output_format": "One line containing either 'divisible by all' or 'not divisible by all'.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Use % to find the remainder when the number is divided by a divisor.",
+    "The number must pass every divisor. One divisor with a non-zero remainder is enough to fail."
+  ],
+  "method": {
+    "name": "divisible",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Check every divisor",
+    "heading": "Use the remainder to test each divisor",
+    "body": "A number is divisible by another number when dividing them leaves no remainder. You need to test the given number against every divisor in the group, and only succeed if all of the tests pass.",
+    "steps": [
+      {
+        "label": "Read the number",
+        "code": "number = int(input())",
+        "detail": "Read the tested number from the first line."
+      },
+      {
+        "label": "Read the divisors",
+        "code": "divisors = list(map(int, input().split()))",
+        "detail": "Read the space-separated divisors from the second line."
+      },
+      {
+        "label": "Test one divisor",
+        "code": "number % divisor == 0",
+        "detail": "The remainder is 0 exactly when the number is divisible by that divisor."
+      },
+      {
+        "label": "Remember every test must pass",
+        "code": "all_divisible = True",
+        "detail": "Start by assuming all divisors work, then change the result if any divisor leaves a remainder."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "modulo-operator",
+      "title": "Modulo operator",
+      "summary": "Use % to get the remainder after division."
+    },
+    {
+      "id": "check-all-conditions",
+      "title": "Check all conditions",
+      "summary": "Keep testing values until one fails or all pass."
+    },
+    {
+      "id": "loop-over-list",
+      "title": "Loop over a list",
+      "summary": "Visit each item in a list one at a time."
+    }
+  ],
+  "flow": [
+    "Read the number",
+    "Read the divisors",
+    "Test each divisor with %",
+    "Print the final message"
+  ],
+  "examples": [
+    {
+      "input": "100\n2 5 10\n",
+      "output": "divisible by all\n",
+      "explanation": "100 is divisible by 2, 5, and 10."
+    },
+    {
+      "input": "100\n2 5 7\n",
+      "output": "not divisible by all\n",
+      "explanation": "100 is not divisible by 7, so it is not divisible by all of them."
+    }
+  ],
+  "starter_code": "number = int(input())\ndivisors = list(map(int, input().split()))\n\n# TODO: Check every divisor and print the result\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "100\n2 5 10\n",
+      "expected": "divisible by all\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "100\n2 5 7\n",
+      "expected": "not divisible by all\n"
+    },
+    {
+      "name": "single_divisor_pass",
+      "visibility": "hidden",
+      "input": "9\n3\n",
+      "expected": "divisible by all\n"
+    },
+    {
+      "name": "single_divisor_fail",
+      "visibility": "hidden",
+      "input": "9\n4\n",
+      "expected": "not divisible by all\n"
+    },
+    {
+      "name": "negative_number",
+      "visibility": "hidden",
+      "input": "-30\n2 3 5\n",
+      "expected": "divisible by all\n"
+    },
+    {
+      "name": "zero_number",
+      "visibility": "hidden",
+      "input": "0\n5 10\n",
+      "expected": "divisible by all\n"
+    },
+    {
+      "name": "divisible_by_one",
+      "visibility": "hidden",
+      "input": "7\n1\n",
+      "expected": "divisible by all\n"
+    },
+    {
+      "name": "fails_last_divisor",
+      "visibility": "hidden",
+      "input": "36\n2 3 4 9 5\n",
+      "expected": "not divisible by all\n"
+    },
+    {
+      "name": "fails_first_divisor",
+      "visibility": "hidden",
+      "input": "36\n5 2 3\n",
+      "expected": "not divisible by all\n"
+    },
+    {
+      "name": "large_number",
+      "visibility": "hidden",
+      "input": "1000\n8 125\n",
+      "expected": "divisible by all\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

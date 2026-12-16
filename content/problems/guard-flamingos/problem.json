@@ -1,0 +1,139 @@
+{
+  "id": "guard-flamingos",
+  "title": "Guard flamingos",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math",
+    "Perimeter"
+  ],
+  "summary": "Calculate how many flamingos are needed around a rectangular yard when placing one every 2 feet.",
+  "description": "You want to place a pink flamingo lawn ornament every 2 feet around the perimeter of your rectangular yard. Given the length and width of the yard in feet, determine how many flamingos you need to buy and print the total number.",
+  "input_format": "Two lines, each containing one integer. The first line is the length of the yard in feet and the second line is the width of the yard in feet.",
+  "output_format": "One line containing one integer: the total number of flamingos to purchase.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Think about the total distance around the yard first.",
+    "A rectangle has two lengths and two widths around its perimeter.",
+    "If one flamingo is placed every 2 feet, divide the total distance by 2."
+  ],
+  "method": {
+    "name": "guard_flamingos",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Distance around the yard",
+    "heading": "Count flamingos by spacing",
+    "body": "A rectangular yard has a length and a width on each side. First find the total distance around the yard, then work out how many groups of 2 feet fit along that distance.",
+    "steps": [
+      {
+        "label": "Read the length",
+        "code": "length = int(input())",
+        "detail": "Read the length in feet from the first line."
+      },
+      {
+        "label": "Read the width",
+        "code": "width = int(input())",
+        "detail": "Read the width in feet from the second line."
+      },
+      {
+        "label": "Find the perimeter",
+        "code": "perimeter = 2 * (length + width)",
+        "detail": "Add length and width together, then double the result to include both pairs of sides."
+      },
+      {
+        "label": "Divide by the spacing",
+        "code": "flamingos = perimeter // 2",
+        "detail": "One flamingo is placed every 2 feet, so divide the perimeter by 2 and print the result."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "rectangle-perimeter",
+      "title": "Rectangle perimeter",
+      "summary": "Find the distance around a rectangle by adding length and width and doubling the result."
+    },
+    {
+      "id": "divide-by-spacing",
+      "title": "Divide by spacing",
+      "summary": "Count items placed every few feet by dividing the total distance by the spacing."
+    }
+  ],
+  "flow": [
+    "Read the length and width",
+    "Calculate the perimeter of the yard",
+    "Divide the perimeter by 2",
+    "Print the number of flamingos"
+  ],
+  "examples": [
+    {
+      "input": "10\n10\n",
+      "output": "20\n",
+      "explanation": "The perimeter is 40 feet. Placing one flamingo every 2 feet gives 20 flamingos."
+    },
+    {
+      "input": "5\n7\n",
+      "output": "12\n",
+      "explanation": "The perimeter is 24 feet. Placing one flamingo every 2 feet gives 12 flamingos."
+    }
+  ],
+  "starter_code": "length = int(input())\nwidth = int(input())\n\n# TODO: Work out how many flamingos are needed and print the result.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "10\n10\n",
+      "expected": "20\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "5\n7\n",
+      "expected": "12\n"
+    },
+    {
+      "name": "hidden_unequal_sides",
+      "visibility": "hidden",
+      "input": "3\n4\n",
+      "expected": "7\n"
+    },
+    {
+      "name": "hidden_one_by_one",
+      "visibility": "hidden",
+      "input": "1\n1\n",
+      "expected": "2\n"
+    },
+    {
+      "name": "hidden_zero_length",
+      "visibility": "hidden",
+      "input": "0\n8\n",
+      "expected": "8\n"
+    },
+    {
+      "name": "hidden_zero_yard",
+      "visibility": "hidden",
+      "input": "0\n0\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "hidden_large_yard",
+      "visibility": "hidden",
+      "input": "100\n50\n",
+      "expected": "150\n"
+    },
+    {
+      "name": "hidden_square",
+      "visibility": "hidden",
+      "input": "25\n25\n",
+      "expected": "50\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

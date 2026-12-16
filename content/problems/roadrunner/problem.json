@@ -1,0 +1,166 @@
+{
+  "id": "roadrunner",
+  "title": "Roadrunner",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math",
+    "Conditionals"
+  ],
+  "summary": "Decide whether the roadrunner reaches safety before the coyote catches it.",
+  "description": "A coyote is chasing a roadrunner along a straight line. They start 50 feet apart, with the roadrunner ahead. You are given how far the roadrunner is from safety and how fast each animal is running. Determine whether the roadrunner reaches safety before the coyote can reach that same place. Print 'Meep Meep' if the roadrunner makes it to safety first, or 'Yum' if the coyote catches up.",
+  "input_format": "Three integers on separate lines: first the distance from the roadrunner to safety in feet, then the roadrunner's speed in feet per second, then the coyote's speed in feet per second.",
+  "output_format": "Print 'Meep Meep' if the roadrunner reaches safety first, otherwise print 'Yum'.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Time is distance divided by speed.",
+    "The coyote has 50 extra feet to cover because it starts 50 feet behind the roadrunner.",
+    "Compare the two times: the smaller time reaches safety first."
+  ],
+  "method": {
+    "name": "roadrunner",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Compare the times",
+    "heading": "Who reaches safety first?",
+    "body": "Both animals are heading toward the same safe place. The roadrunner only needs to cover the distance to safety, but the coyote starts 50 feet behind, so it needs to cover that distance plus 50 feet. Work out how long each one needs and compare the two times.",
+    "steps": [
+      {
+        "label": "Read the distance",
+        "code": "distance = int(input())",
+        "detail": "The first line is how far the roadrunner is from safety, in feet."
+      },
+      {
+        "label": "Read the roadrunner speed",
+        "code": "roadrunner_speed = int(input())",
+        "detail": "The second line is the roadrunner's speed in feet per second."
+      },
+      {
+        "label": "Read the coyote speed",
+        "code": "coyote_speed = int(input())",
+        "detail": "The third line is the coyote's speed in feet per second."
+      },
+      {
+        "label": "Find the roadrunner's time",
+        "code": "time_to_safety = distance / roadrunner_speed",
+        "detail": "Divide distance by speed to get the seconds the roadrunner needs to reach safety."
+      },
+      {
+        "label": "Find the coyote's time",
+        "code": "coyote_time = (distance + 50) / coyote_speed",
+        "detail": "The coyote must cover the distance plus the 50 feet gap to reach the same safe place."
+      },
+      {
+        "label": "Compare the times",
+        "code": "if time_to_safety < coyote_time:",
+        "detail": "If the roadrunner arrives sooner, print 'Meep Meep'. Otherwise, print 'Yum'."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-multiple-inputs",
+      "title": "Read multiple inputs",
+      "summary": "Read each integer from its own line with int(input())."
+    },
+    {
+      "id": "compare-times",
+      "title": "Compare travel times",
+      "summary": "Turn distance and speed into time, then compare which time is smaller."
+    },
+    {
+      "id": "conditional-output",
+      "title": "Choose output with a condition",
+      "summary": "Print one message when a condition is true and another when it is false."
+    }
+  ],
+  "flow": [
+    "Read the distance to safety and both speeds",
+    "Calculate how long the roadrunner needs to reach safety",
+    "Calculate how long the coyote needs to cover the distance plus 50 feet",
+    "Print 'Meep Meep' if the roadrunner arrives first, otherwise print 'Yum'"
+  ],
+  "examples": [
+    {
+      "input": "10\n5\n20\n",
+      "output": "Meep Meep\n",
+      "explanation": "The roadrunner needs 10 / 5 = 2 seconds. The coyote needs (10 + 50) / 20 = 3 seconds, so the roadrunner is safe."
+    },
+    {
+      "input": "20\n5\n20\n",
+      "output": "Yum\n",
+      "explanation": "The roadrunner needs 20 / 5 = 4 seconds. The coyote needs (20 + 50) / 20 = 3.5 seconds, so the coyote catches up."
+    }
+  ],
+  "starter_code": "# Read the three inputs, then decide who reaches safety first.\ndistance = int(input())\nroadrunner_speed = int(input())\ncoyote_speed = int(input())\n\n# TODO: Calculate both travel times and print the result.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "10\n5\n20\n",
+      "expected": "Meep Meep\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "20\n5\n20\n",
+      "expected": "Yum\n"
+    },
+    {
+      "name": "coyote_slower",
+      "visibility": "hidden",
+      "input": "100\n10\n5\n",
+      "expected": "Meep Meep\n"
+    },
+    {
+      "name": "coyote_much_faster",
+      "visibility": "hidden",
+      "input": "5\n1\n100\n",
+      "expected": "Yum\n"
+    },
+    {
+      "name": "equal_times",
+      "visibility": "hidden",
+      "input": "50\n10\n20\n",
+      "expected": "Yum\n"
+    },
+    {
+      "name": "zero_distance",
+      "visibility": "hidden",
+      "input": "0\n5\n10\n",
+      "expected": "Meep Meep\n"
+    },
+    {
+      "name": "close_race_meep",
+      "visibility": "hidden",
+      "input": "30\n10\n15\n",
+      "expected": "Meep Meep\n"
+    },
+    {
+      "name": "just_caught",
+      "visibility": "hidden",
+      "input": "30\n10\n27\n",
+      "expected": "Yum\n"
+    },
+    {
+      "name": "large_values",
+      "visibility": "hidden",
+      "input": "1000\n50\n60\n",
+      "expected": "Yum\n"
+    },
+    {
+      "name": "same_speed",
+      "visibility": "hidden",
+      "input": "40\n10\n10\n",
+      "expected": "Meep Meep\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

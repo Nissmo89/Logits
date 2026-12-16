@@ -1,0 +1,184 @@
+{
+  "id": "password-validation",
+  "title": "Password Validation",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Loops",
+    "Conditionals"
+  ],
+  "summary": "Check whether a password has enough digits, special characters, and length to be strong.",
+  "description": "Write a program that reads a password and decides whether it is strong. A password is strong only if it is at least 7 characters long, contains at least 2 numbers, and contains at least 2 special characters from this list: ! @ # $ % & *. Print Strong if all three conditions are met. Otherwise, print Weak.",
+  "input_format": "One line containing the password string to evaluate.",
+  "output_format": "One line containing Strong if the password meets all the requirements, or Weak if it does not.",
+  "estimated_minutes": 15,
+  "hints": [
+    "The special characters that count are only ! @ # $ % & and *.",
+    "Use two separate counters, one for digits and one for special characters.",
+    "All three rules must pass: length at least 7, at least 2 digits, and at least 2 special characters."
+  ],
+  "method": {
+    "name": "password_validation",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Check three rules",
+    "heading": "Count digits and special characters",
+    "body": "A strong password must pass three checks at the same time: it must be at least 7 characters long, contain at least 2 digits, and contain at least 2 special characters from the list ! @ # $ % & *. Counting each type of character as you scan the password makes the final check easy.",
+    "steps": [
+      {
+        "label": "Read the password",
+        "code": "password = input()",
+        "detail": "Read the single line containing the password."
+      },
+      {
+        "label": "Start the digit count",
+        "code": "numbers = 0",
+        "detail": "Start with no digits counted yet."
+      },
+      {
+        "label": "Start the special count",
+        "code": "symbols = 0",
+        "detail": "Start with no special characters counted yet."
+      },
+      {
+        "label": "Check each character",
+        "code": "for char in password:",
+        "detail": "Look at one character at a time."
+      },
+      {
+        "label": "Count digits",
+        "code": "if char.isdigit():",
+        "detail": "Add one to the digit count when the character is a digit."
+      },
+      {
+        "label": "Count special characters",
+        "code": "elif char in \"!@#$%&*\":",
+        "detail": "Add one to the special count only for the listed characters."
+      },
+      {
+        "label": "Decide the result",
+        "code": "print(\"Weak\")",
+        "detail": "Print Strong only when the length, digit count, and special count all meet their minimums. Otherwise, print Weak."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "scan-string",
+      "title": "Scan a string",
+      "summary": "Move through each character of a string once while keeping the needed state."
+    },
+    {
+      "id": "count-frequency",
+      "title": "Count matching characters",
+      "summary": "Keep separate counters for digits and for special characters."
+    },
+    {
+      "id": "length-check",
+      "title": "Check length",
+      "summary": "Use len(password) to compare the length with the required minimum."
+    }
+  ],
+  "flow": [
+    "Read the password",
+    "Count digits and listed special characters",
+    "Check length, digit count, and special count",
+    "Print Strong or Weak"
+  ],
+  "examples": [
+    {
+      "input": "Hello@$World19\n",
+      "output": "Strong\n",
+      "explanation": "The password is 14 characters long and has 2 digits and 2 special characters, so it is Strong."
+    },
+    {
+      "input": "password123\n",
+      "output": "Weak\n",
+      "explanation": "The password is long enough and has 3 digits, but it has no special characters, so it is Weak."
+    }
+  ],
+  "starter_code": "password = input()\n\n# Count the digits and special characters in the password.\n# Print \"Strong\" if the length is at least 7 and there are\n# at least 2 digits and at least 2 special characters.\n# Otherwise, print \"Weak\".\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "Hello@$World19\n",
+      "expected": "Strong\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "password123\n",
+      "expected": "Weak\n"
+    },
+    {
+      "name": "exact_minimum",
+      "visibility": "hidden",
+      "input": "Ab1@2#x\n",
+      "expected": "Strong\n"
+    },
+    {
+      "name": "too_short",
+      "visibility": "hidden",
+      "input": "A1@2#b\n",
+      "expected": "Weak\n"
+    },
+    {
+      "name": "one_digit",
+      "visibility": "hidden",
+      "input": "Hello@@World1\n",
+      "expected": "Weak\n"
+    },
+    {
+      "name": "one_special",
+      "visibility": "hidden",
+      "input": "Hello@World19\n",
+      "expected": "Weak\n"
+    },
+    {
+      "name": "unlisted_specials",
+      "visibility": "hidden",
+      "input": "Hello^^World19\n",
+      "expected": "Weak\n"
+    },
+    {
+      "name": "digits_and_specials_first",
+      "visibility": "hidden",
+      "input": "12@@abc\n",
+      "expected": "Strong\n"
+    },
+    {
+      "name": "empty",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "Weak\n"
+    },
+    {
+      "name": "no_digits_or_specials",
+      "visibility": "hidden",
+      "input": "HelloWorld\n",
+      "expected": "Weak\n"
+    },
+    {
+      "name": "many_digits_and_specials",
+      "visibility": "hidden",
+      "input": "12@@345\n",
+      "expected": "Strong\n"
+    },
+    {
+      "name": "length_six_many_counts",
+      "visibility": "hidden",
+      "input": "1@2#3$\n",
+      "expected": "Weak\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

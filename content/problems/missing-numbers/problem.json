@@ -1,0 +1,156 @@
+{
+  "id": "missing-numbers",
+  "title": "Missing numbers",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Array",
+    "Loops",
+    "Input"
+  ],
+  "summary": "Find the whole numbers missing between values in an ascending list.",
+  "description": "You are given a list of whole numbers in ascending order. Find every whole number that lies between the first and last values in the list but is not in the list. Print the missing numbers in ascending order separated by spaces. If no numbers are missing, print an empty line.",
+  "input_format": "The first line contains an integer N, the length of the list. Each of the next N lines contains one integer. The numbers are in ascending order.",
+  "output_format": "One line containing the missing numbers separated by spaces, or an empty line if there are no missing numbers.",
+  "estimated_minutes": 15,
+  "hints": [
+    "Only numbers between the first and last given numbers can be missing.",
+    "If two neighbouring numbers differ by more than 1, every number between them is missing.",
+    "Collect the missing numbers in a list, then join them with spaces to print the result."
+  ],
+  "method": {
+    "name": "missing_numbers",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Look between neighbouring numbers",
+    "heading": "Check the gap between each pair",
+    "body": "The list is already in ascending order, so a missing number can only lie between two consecutive values in the list. If those values differ by more than 1, every whole number strictly between them is missing. Collect those numbers in order and print them separated by spaces.",
+    "steps": [
+      {
+        "label": "Read the count",
+        "code": "n = int(input())",
+        "detail": "The first line tells how many numbers follow."
+      },
+      {
+        "label": "Read the numbers",
+        "code": "numbers.append(int(input()))",
+        "detail": "Read each of the next n lines and store the values in order."
+      },
+      {
+        "label": "Check each pair",
+        "code": "for i in range(n - 1):",
+        "detail": "Compare each number with the next number after it."
+      },
+      {
+        "label": "Collect the gap",
+        "code": "for value in range(numbers[i] + 1, numbers[i + 1]):",
+        "detail": "Every whole number strictly between a pair belongs in the missing list."
+      },
+      {
+        "label": "Print the result",
+        "code": "print(' '.join(map(str, missing)))",
+        "detail": "Print the missing numbers separated by spaces, or an empty line if there are none."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-input-lines",
+      "title": "Read lines of input",
+      "summary": "Read a count first, then read that many values, one per line."
+    },
+    {
+      "id": "scan-array",
+      "title": "Scan an array",
+      "summary": "Move through neighbouring values once while keeping the needed state."
+    },
+    {
+      "id": "range-between-values",
+      "title": "Range between values",
+      "summary": "Use range to list every whole number strictly between two values."
+    }
+  ],
+  "flow": [
+    "Read N and then N numbers",
+    "Compare each pair of neighbouring numbers",
+    "Collect every number between non-consecutive pairs",
+    "Print the missing numbers separated by spaces"
+  ],
+  "examples": [
+    {
+      "input": "5\n2\n4\n5\n7\n8\n",
+      "output": "3 6\n",
+      "explanation": "The numbers 3 and 6 lie between given values but are not in the list."
+    },
+    {
+      "input": "4\n10\n11\n13\n14\n",
+      "output": "12\n",
+      "explanation": "Only 12 is missing between 11 and 13."
+    }
+  ],
+  "starter_code": "n = int(input())\nnumbers = []\nfor _ in range(n):\n    numbers.append(int(input()))\n\n# TODO: find the missing numbers and print them separated by spaces\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "5\n2\n4\n5\n7\n8\n",
+      "expected": "3 6\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "4\n10\n11\n13\n14\n",
+      "expected": "12\n"
+    },
+    {
+      "name": "no_missing",
+      "visibility": "hidden",
+      "input": "3\n1\n2\n3\n",
+      "expected": "\n"
+    },
+    {
+      "name": "single_number",
+      "visibility": "hidden",
+      "input": "1\n42\n",
+      "expected": "\n"
+    },
+    {
+      "name": "empty_list",
+      "visibility": "hidden",
+      "input": "0\n",
+      "expected": "\n"
+    },
+    {
+      "name": "multiple_missing_in_one_gap",
+      "visibility": "hidden",
+      "input": "3\n1\n5\n6\n",
+      "expected": "2 3 4\n"
+    },
+    {
+      "name": "starts_at_zero",
+      "visibility": "hidden",
+      "input": "4\n0\n1\n4\n5\n",
+      "expected": "2 3\n"
+    },
+    {
+      "name": "large_gap",
+      "visibility": "hidden",
+      "input": "2\n10\n20\n",
+      "expected": "11 12 13 14 15 16 17 18 19\n"
+    },
+    {
+      "name": "consecutive_pair",
+      "visibility": "hidden",
+      "input": "2\n7\n8\n",
+      "expected": "\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "id": "no-numerals",
+  "title": "No numerals",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Dictionary"
+  ],
+  "summary": "Replace numbers from 0 to 10 in a phrase with their English words.",
+  "description": "Given a lowercase phrase, replace every word that is an integer from 0 to 10 with its English word. Leave all other words and numbers above 10 unchanged, and print the updated phrase.",
+  "input_format": "One line containing a lowercase phrase with words separated by spaces.",
+  "output_format": "One line containing the updated phrase with numbers 0 to 10 written as English words.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Split the phrase into separate words so you can check each word on its own.",
+    "A dictionary can map each numeral as text to its English word.",
+    "If a word is not in your dictionary, keep it exactly as it is."
+  ],
+  "method": {
+    "name": "no_numerals",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Work word by word",
+    "heading": "Check each word against a small dictionary",
+    "body": "Split the phrase into words. For each word, check whether it is a number from 0 to 10 written as text. Replace those words with their English names and keep every other word unchanged.",
+    "steps": [
+      {
+        "label": "Read",
+        "code": "phrase = input()",
+        "detail": "Read the whole phrase from one line."
+      },
+      {
+        "label": "Split",
+        "code": "words = phrase.split()",
+        "detail": "Break the phrase into separate words so each one can be checked."
+      },
+      {
+        "label": "Map numbers",
+        "code": "numbers = {\"0\": \"zero\", \"1\": \"one\"}",
+        "detail": "Start a dictionary that maps numeral text to its English word. Add entries up to 10."
+      },
+      {
+        "label": "Replace or keep",
+        "code": "if word in numbers:",
+        "detail": "If the word is in the dictionary, use its English word instead. Otherwise keep the original word."
+      },
+      {
+        "label": "Build output",
+        "code": "print(\" \".join(result))",
+        "detail": "Join the checked words with spaces and print them on one line."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "split-words",
+      "title": "Split words",
+      "summary": "Use split() to break a phrase into separate words."
+    },
+    {
+      "id": "dictionary-lookup",
+      "title": "Dictionary lookup",
+      "summary": "Map numeral text to its English word."
+    },
+    {
+      "id": "replace-tokens",
+      "title": "Replace tokens",
+      "summary": "Replace only matching words and keep all others exactly as they are."
+    }
+  ],
+  "flow": [
+    "Read the phrase",
+    "Split it into words",
+    "Replace words for 0 to 10 with English words",
+    "Keep other words unchanged",
+    "Print the joined phrase"
+  ],
+  "examples": [
+    {
+      "input": "i need 2 pumpkins and 3 apples\n",
+      "output": "i need two pumpkins and three apples\n",
+      "explanation": "2 becomes two and 3 becomes three, while other words stay the same."
+    },
+    {
+      "input": "i have 0 cats and 10 dogs\n",
+      "output": "i have zero cats and ten dogs\n",
+      "explanation": "0 becomes zero and 10 becomes ten."
+    }
+  ],
+  "starter_code": "phrase = input()\n\n# TODO: Replace each number from 0 to 10 with its English word.\n# Print the updated phrase on one line.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "i need 2 pumpkins and 3 apples\n",
+      "expected": "i need two pumpkins and three apples\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "i have 0 cats and 10 dogs\n",
+      "expected": "i have zero cats and ten dogs\n"
+    },
+    {
+      "name": "no_numbers",
+      "visibility": "hidden",
+      "input": "hello world today\n",
+      "expected": "hello world today\n"
+    },
+    {
+      "name": "above_ten_unchanged",
+      "visibility": "hidden",
+      "input": "i have 11 apples and 25 oranges\n",
+      "expected": "i have 11 apples and 25 oranges\n"
+    },
+    {
+      "name": "all_numbers_zero_to_ten",
+      "visibility": "hidden",
+      "input": "0 1 2 3 4 5 6 7 8 9 10\n",
+      "expected": "zero one two three four five six seven eight nine ten\n"
+    },
+    {
+      "name": "single_number",
+      "visibility": "hidden",
+      "input": "7\n",
+      "expected": "seven\n"
+    },
+    {
+      "name": "numbers_at_start_and_end",
+      "visibility": "hidden",
+      "input": "10 days and 9 nights\n",
+      "expected": "ten days and nine nights\n"
+    },
+    {
+      "name": "repeated_numbers",
+      "visibility": "hidden",
+      "input": "2 plus 2 equals 4\n",
+      "expected": "two plus two equals four\n"
+    },
+    {
+      "name": "empty_phrase",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

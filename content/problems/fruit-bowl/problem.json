@@ -1,0 +1,138 @@
+{
+  "id": "fruit-bowl",
+  "title": "Fruit Bowl",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math",
+    "Integer Division"
+  ],
+  "summary": "Work out how many whole apple pies can be made from a bowl that is half apples.",
+  "description": "A bowl contains an even number of pieces of fruit. Half of the pieces are apples and the other half are bananas. Each apple pie needs 3 apples. Given the total number of pieces of fruit in the bowl, print how many whole apple pies can be made. Apples left over after making whole pies do not count.",
+  "input_format": "One line containing an integer representing the total number of pieces of fruit in the bowl.",
+  "output_format": "One line containing an integer representing the number of whole apple pies that can be made.",
+  "estimated_minutes": 5,
+  "hints": [
+    "First work out how many apples are in the bowl. Only half of the fruit are apples.",
+    "Think about grouping the apples into sets of 3, because each pie needs 3 apples.",
+    "Only whole pies count, so any leftover apples do not make another pie."
+  ],
+  "method": {
+    "name": "fruit_bowl",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Half are apples",
+    "heading": "Find the apples, then group them by three",
+    "body": "Start with the total fruit and find the apples in the bowl. Then group those apples into sets of 3, because each pie needs 3 apples. Only complete groups count as pies.",
+    "steps": [
+      {
+        "label": "Read the total",
+        "code": "total_fruit = int(input())",
+        "detail": "Read the one integer that tells you how many pieces of fruit are in the bowl."
+      },
+      {
+        "label": "Find the apples",
+        "code": "apples = total_fruit // 2",
+        "detail": "Half of the fruit are apples. Integer division by 2 gives the number of apples."
+      },
+      {
+        "label": "Group apples into pies",
+        "code": "pies = apples // 3",
+        "detail": "Each pie uses 3 apples, so dividing by 3 and keeping the whole part gives the number of whole pies."
+      },
+      {
+        "label": "Print the answer",
+        "code": "print(pies)",
+        "detail": "Print the number of whole pies. Any leftover apples are ignored."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-integer-input",
+      "title": "Read an integer",
+      "summary": "Use int(input()) to read a single whole number from one line."
+    },
+    {
+      "id": "integer-division",
+      "title": "Integer division",
+      "summary": "Use // to divide and keep only the whole-number part, ignoring any remainder."
+    },
+    {
+      "id": "half-of-a-number",
+      "title": "Half of a number",
+      "summary": "Divide a total by 2 to find one of its two equal halves."
+    }
+  ],
+  "flow": [
+    "Read the total number of fruit",
+    "Find the apples by taking half",
+    "Group apples into sets of 3",
+    "Print the number of whole pies"
+  ],
+  "examples": [
+    {
+      "input": "26\n",
+      "output": "4\n",
+      "explanation": "26 pieces of fruit means 13 apples. 13 apples make 4 whole pies, with 1 apple left over."
+    },
+    {
+      "input": "12\n",
+      "output": "2\n",
+      "explanation": "12 pieces of fruit means 6 apples, which make exactly 2 whole pies."
+    }
+  ],
+  "starter_code": "total_fruit = int(input())\n\n# Half of the fruit are apples, and each pie needs 3 apples.\n# Work out the number of whole pies and print it.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "26\n",
+      "expected": "4\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "12\n",
+      "expected": "2\n"
+    },
+    {
+      "name": "zero_fruit",
+      "visibility": "hidden",
+      "input": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "too_few_apples",
+      "visibility": "hidden",
+      "input": "4\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "one_pie",
+      "visibility": "hidden",
+      "input": "6\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "leftover_apples",
+      "visibility": "hidden",
+      "input": "20\n",
+      "expected": "3\n"
+    },
+    {
+      "name": "large_bowl",
+      "visibility": "hidden",
+      "input": "100\n",
+      "expected": "16\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

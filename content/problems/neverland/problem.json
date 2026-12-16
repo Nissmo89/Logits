@@ -1,0 +1,143 @@
+{
+  "id": "neverland",
+  "title": "Neverland",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Arithmetic",
+    "String formatting"
+  ],
+  "summary": "Work out your twin's age and how much older they are than you.",
+  "description": "You and your twin arrived in Neverland at the same age. You stayed in Neverland, so you did not get any older, while your twin went home and kept getting older. Given your age when you arrived and how many years have passed since then, print a sentence stating your twin's current age and how many years older they are than you.",
+  "input_format": "Two integers on separate lines. The first is your age when you arrived in Neverland. The second is the number of years that have passed since your twin went back home.",
+  "output_format": "One line in the form: My twin is X years old and they are Y years older than me, where X is your twin's age now and Y is how many years older they are than you.",
+  "estimated_minutes": 5,
+  "hints": [
+    "Your age stays the same in Neverland, so only your twin's age grows.",
+    "Your twin's age is your starting age plus the years that have passed."
+  ],
+  "method": {
+    "name": "neverland",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Ages that grow at different rates",
+    "heading": "Only your twin keeps getting older",
+    "body": "You both started at the same age. In Neverland you stay that age, but your twin has lived through every year that has passed since leaving. So add the years passed to your starting age to find your twin's age. The difference between your ages is just the years that passed.",
+    "steps": [
+      {
+        "label": "Read your starting age",
+        "code": "age = int(input())",
+        "detail": "Read the first integer: your age when you arrived in Neverland."
+      },
+      {
+        "label": "Read the years passed",
+        "code": "years = int(input())",
+        "detail": "Read the second integer: how many years have passed since your twin went home."
+      },
+      {
+        "label": "Find your twin's age",
+        "code": "twin_age = age + years",
+        "detail": "Your twin started at the same age as you and then grew older for each year that passed."
+      },
+      {
+        "label": "Print the sentence",
+        "code": "print(f\"My twin is {twin_age} years old and they are {years} years older than me\")",
+        "detail": "Use an f-string to fill in your twin's age and the difference, which is the years that passed."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-two-integers",
+      "title": "Read two integers",
+      "summary": "Read one integer per line with int(input())."
+    },
+    {
+      "id": "add-values",
+      "title": "Add values",
+      "summary": "Add the years passed to the starting age to get a new age."
+    },
+    {
+      "id": "format-string",
+      "title": "Format a string",
+      "summary": "Use an f-string to place values inside a printed sentence."
+    }
+  ],
+  "flow": [
+    "Read your age when you arrived",
+    "Read the years that have passed",
+    "Add the years to get your twin's age",
+    "Print the sentence with the twin's age and the difference"
+  ],
+  "examples": [
+    {
+      "input": "10\n8\n",
+      "output": "My twin is 18 years old and they are 8 years older than me\n",
+      "explanation": "Your twin got 8 years older over the last 8 years while you stayed the same age the whole time."
+    },
+    {
+      "input": "5\n3\n",
+      "output": "My twin is 8 years old and they are 3 years older than me\n",
+      "explanation": "Starting from age 5, your twin is now 5 + 3 = 8, and the difference is 3 years."
+    }
+  ],
+  "starter_code": "# Read your age when you arrived and the years that have passed.\nage = int(input())\nyears = int(input())\n\n# TODO: Work out your twin's age and print the sentence.\n# Your twin's age is your starting age plus the years that passed.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "10\n8\n",
+      "expected": "My twin is 18 years old and they are 8 years older than me\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "5\n3\n",
+      "expected": "My twin is 8 years old and they are 3 years older than me\n"
+    },
+    {
+      "name": "zero_years_passed",
+      "visibility": "hidden",
+      "input": "7\n0\n",
+      "expected": "My twin is 7 years old and they are 0 years older than me\n"
+    },
+    {
+      "name": "zero_starting_age",
+      "visibility": "hidden",
+      "input": "0\n5\n",
+      "expected": "My twin is 5 years old and they are 5 years older than me\n"
+    },
+    {
+      "name": "one_year_passed",
+      "visibility": "hidden",
+      "input": "1\n1\n",
+      "expected": "My twin is 2 years old and they are 1 years older than me\n"
+    },
+    {
+      "name": "both_zero",
+      "visibility": "hidden",
+      "input": "0\n0\n",
+      "expected": "My twin is 0 years old and they are 0 years older than me\n"
+    },
+    {
+      "name": "larger_values",
+      "visibility": "hidden",
+      "input": "25\n40\n",
+      "expected": "My twin is 65 years old and they are 40 years older than me\n"
+    },
+    {
+      "name": "older_starting_age",
+      "visibility": "hidden",
+      "input": "30\n12\n",
+      "expected": "My twin is 42 years old and they are 12 years older than me\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "id": "credit-card-validator",
+  "title": "Credit card validator",
+  "difficulty": "Medium",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Loops"
+  ],
+  "summary": "Check a 16-digit card number with the Luhn test and print whether it is valid.",
+  "description": "Given a credit card number, decide if it is valid using the Luhn test. A valid card must also have exactly 16 digits.\n\nLuhn test:\n1. Reverse the number.\n2. Multiply every second digit by 2, starting with the second digit from the right in the original number.\n3. Subtract 9 from any doubled result that is greater than 9.\n4. Add all the resulting digits together.\n5. The sum modulo 10 should be equal to 0.\n\nPrint valid if the number has 16 digits and passes the Luhn test. Otherwise print not valid.",
+  "input_format": "One line containing the credit card number as a string of digits.",
+  "output_format": "One line containing valid if the card is valid, or not valid otherwise.",
+  "estimated_minutes": 20,
+  "hints": [
+    "Keep the card as a string so you can check its length and reverse it easily.",
+    "After reversing, double the digits at odd indexes (1, 3, 5, ...), not the first digit.",
+    "If a doubled digit is greater than 9, subtract 9 before adding it to the total."
+  ],
+  "method": {
+    "name": "credit_card_validator",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Work from the right",
+    "heading": "Apply the Luhn test step by step",
+    "body": "Read the card as text so its length is easy to check. Then reverse it, double every second digit, fix values over 9, and check the final sum modulo 10.",
+    "steps": [
+      {
+        "label": "Read the card",
+        "code": "card = input()",
+        "detail": "Keep the number as a string so leading zeros and the exact length are preserved."
+      },
+      {
+        "label": "Check the length",
+        "code": "if len(card) == 16:",
+        "detail": "Only cards with exactly 16 digits can be valid, even if they pass the Luhn test."
+      },
+      {
+        "label": "Reverse the digits",
+        "code": "reversed_card = card[::-1]",
+        "detail": "The Luhn test starts from the rightmost digit of the original number."
+      },
+      {
+        "label": "Double every second digit",
+        "code": "# double digits at odd indexes in reversed_card",
+        "detail": "In the reversed number, digits at indexes 1, 3, 5 and so on are doubled."
+      },
+      {
+        "label": "Check the sum",
+        "code": "total % 10 == 0",
+        "detail": "After subtracting 9 from doubled values over 9 and adding everything, the total modulo 10 must be 0."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "luhn-test",
+      "title": "Luhn test",
+      "summary": "Validate a number by doubling every second digit from the right and checking the digit sum modulo 10."
+    },
+    {
+      "id": "reverse-string",
+      "title": "Reverse a string",
+      "summary": "Use slicing to work through digits from right to left."
+    },
+    {
+      "id": "modulo-arithmetic",
+      "title": "Modulo arithmetic",
+      "summary": "Use modulo 10 to check whether a total ends in zero."
+    }
+  ],
+  "flow": [
+    "Read the card number as text",
+    "Check it has exactly 16 digits",
+    "Reverse it and double every second digit",
+    "Subtract 9 from doubled values over 9 and sum all digits",
+    "Print valid if the sum modulo 10 is 0, otherwise print not valid"
+  ],
+  "examples": [
+    {
+      "input": "4091131560563988\n",
+      "output": "valid\n",
+      "explanation": "The number has 16 digits and its Luhn sum is 70, and 70 modulo 10 is 0."
+    },
+    {
+      "input": "4091131560563989\n",
+      "output": "not valid\n",
+      "explanation": "Changing the last digit makes the Luhn sum 71, and 71 modulo 10 is not 0."
+    }
+  ],
+  "starter_code": "card = input()\n# TODO: check that card has 16 digits and passes the Luhn test\n# Print \"valid\" if it passes, otherwise print \"not valid\"\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "4091131560563988\n",
+      "expected": "valid\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "4091131560563989\n",
+      "expected": "not valid\n"
+    },
+    {
+      "name": "valid_visa",
+      "visibility": "hidden",
+      "input": "4111111111111111\n",
+      "expected": "valid\n"
+    },
+    {
+      "name": "valid_discover",
+      "visibility": "hidden",
+      "input": "6011111111111117\n",
+      "expected": "valid\n"
+    },
+    {
+      "name": "valid_mastercard",
+      "visibility": "hidden",
+      "input": "5555555555554444\n",
+      "expected": "valid\n"
+    },
+    {
+      "name": "invalid_luhn_one_digit_changed",
+      "visibility": "hidden",
+      "input": "4111111111111112\n",
+      "expected": "not valid\n"
+    },
+    {
+      "name": "invalid_luhn_sequential",
+      "visibility": "hidden",
+      "input": "1234567812345678\n",
+      "expected": "not valid\n"
+    },
+    {
+      "name": "too_short_15_digits",
+      "visibility": "hidden",
+      "input": "378282246310005\n",
+      "expected": "not valid\n"
+    },
+    {
+      "name": "too_long_17_digits",
+      "visibility": "hidden",
+      "input": "40911315605639881\n",
+      "expected": "not valid\n"
+    },
+    {
+      "name": "too_short_simple",
+      "visibility": "hidden",
+      "input": "1234\n",
+      "expected": "not valid\n"
+    },
+    {
+      "name": "empty",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "not valid\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

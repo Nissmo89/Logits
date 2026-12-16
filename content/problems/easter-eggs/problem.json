@@ -1,0 +1,162 @@
+{
+  "id": "easter-eggs",
+  "title": "Easter eggs",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Conditionals",
+    "Arithmetic",
+    "Input"
+  ],
+  "summary": "Compare the eggs in two baskets with the total hidden to decide whether to keep hunting.",
+  "description": "You and your friend are hunting for Easter eggs. You know the total number of eggs that were hidden, the number of eggs in your basket, and the number of eggs in your friend's basket. Add the eggs in the two baskets together. If that amount equals the total number hidden, print Candy Time. Otherwise, print Keep Hunting.",
+  "input_format": "Three lines, each containing one integer: the total number of eggs hidden, the number in your basket, and the number in your friend's basket.",
+  "output_format": "One line containing either Candy Time or Keep Hunting.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Add the eggs from both baskets before you compare anything.",
+    "Candy Time is printed only when the combined amount exactly matches the total hidden.",
+    "Use an if statement to choose between the two messages."
+  ],
+  "method": {
+    "name": "easter_eggs",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Add both baskets",
+    "heading": "Compare what you found with the total hidden",
+    "body": "Read the three integers in order. Add the two basket amounts together, then compare that sum with the total number of eggs that were hidden.",
+    "steps": [
+      {
+        "label": "Read the total",
+        "code": "total = int(input())",
+        "detail": "Read the first integer, which is the total number of eggs hidden."
+      },
+      {
+        "label": "Read your basket",
+        "code": "yours = int(input())",
+        "detail": "Read the second integer, which is the number of eggs in your basket."
+      },
+      {
+        "label": "Read your friend's basket",
+        "code": "friend = int(input())",
+        "detail": "Read the third integer, which is the number of eggs your friend found."
+      },
+      {
+        "label": "Add the baskets",
+        "code": "found = yours + friend",
+        "detail": "Add the two basket amounts to get how many eggs you found together."
+      },
+      {
+        "label": "Compare the amounts",
+        "code": "if found == total:",
+        "detail": "Check whether the amount found exactly matches the total hidden."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-integer-input",
+      "title": "Read integer input",
+      "summary": "Read one integer per line with int(input())."
+    },
+    {
+      "id": "add-values",
+      "title": "Add values",
+      "summary": "Combine two amounts with the plus operator."
+    },
+    {
+      "id": "compare-values",
+      "title": "Compare values",
+      "summary": "Use an equality check in an if statement to choose what to print."
+    }
+  ],
+  "flow": [
+    "Read the three values",
+    "Add the two basket amounts",
+    "Compare the sum with the total",
+    "Print the matching message"
+  ],
+  "examples": [
+    {
+      "input": "100\n40\n60\n",
+      "output": "Candy Time\n",
+      "explanation": "40 eggs plus 60 eggs equals the total of 100 eggs, so all eggs were found."
+    },
+    {
+      "input": "50\n20\n20\n",
+      "output": "Keep Hunting\n",
+      "explanation": "20 eggs plus 20 eggs is 40, which is less than the total of 50 eggs, so eggs are still missing."
+    }
+  ],
+  "starter_code": "total = int(input())\nyours = int(input())\nfriend = int(input())\n\n# TODO: Print \"Candy Time\" if all eggs were found, otherwise print \"Keep Hunting\".\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "100\n40\n60\n",
+      "expected": "Candy Time\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "50\n20\n20\n",
+      "expected": "Keep Hunting\n"
+    },
+    {
+      "name": "all_zero",
+      "visibility": "hidden",
+      "input": "0\n0\n0\n",
+      "expected": "Candy Time\n"
+    },
+    {
+      "name": "one_egg_found",
+      "visibility": "hidden",
+      "input": "1\n1\n0\n",
+      "expected": "Candy Time\n"
+    },
+    {
+      "name": "one_egg_missing",
+      "visibility": "hidden",
+      "input": "1\n0\n0\n",
+      "expected": "Keep Hunting\n"
+    },
+    {
+      "name": "only_yours_found_all",
+      "visibility": "hidden",
+      "input": "10\n10\n0\n",
+      "expected": "Candy Time\n"
+    },
+    {
+      "name": "only_friend_found_all",
+      "visibility": "hidden",
+      "input": "10\n0\n10\n",
+      "expected": "Candy Time\n"
+    },
+    {
+      "name": "none_found",
+      "visibility": "hidden",
+      "input": "20\n0\n0\n",
+      "expected": "Keep Hunting\n"
+    },
+    {
+      "name": "large_numbers_all_found",
+      "visibility": "hidden",
+      "input": "1000\n600\n400\n",
+      "expected": "Candy Time\n"
+    },
+    {
+      "name": "large_numbers_one_missing",
+      "visibility": "hidden",
+      "input": "1000\n600\n399\n",
+      "expected": "Keep Hunting\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

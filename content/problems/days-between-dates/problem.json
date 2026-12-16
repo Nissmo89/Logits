@@ -1,0 +1,162 @@
+{
+  "id": "days-between-dates",
+  "title": "Days between dates",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Dates",
+    "Datetime"
+  ],
+  "summary": "Calculate how many days pass between two dates.",
+  "description": "Given two dates, calculate exactly how many days have passed between them and print the result. Each date is written with a full month name, a day, and a year, for example August 15, 1979. The first date is the older date.",
+  "input_format": "Two lines. Each line is a date in the format Month DD, YYYY, for example August 15, 1979. The first date is the older date.",
+  "output_format": "One line containing the number of days between the two dates.",
+  "estimated_minutes": 15,
+  "hints": [
+    "The datetime module can turn a date string into a date value that you can calculate with.",
+    "In the format \"%B %d, %Y\", %B is the full month name, %d is the day, and %Y is the four-digit year.",
+    "Subtracting two dates gives a timedelta, whose .days value is the number of whole days between them."
+  ],
+  "method": {
+    "name": "days_between_dates",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Work with dates",
+    "heading": "Parse dates, then subtract them",
+    "body": "Python can read a date written as text and turn it into a real date value. Once both dates are date values, subtracting the older date from the newer date tells you how many days are between them.",
+    "steps": [
+      {
+        "label": "Read the dates",
+        "code": "first = input()",
+        "detail": "Read the first date line, then read the second date line the same way."
+      },
+      {
+        "label": "Parse the text",
+        "code": "date1 = datetime.strptime(first, \"%B %d, %Y\")",
+        "detail": "%B matches the full month name, %d matches the day, and %Y matches the year. Parse the second date the same way."
+      },
+      {
+        "label": "Subtract the dates",
+        "code": "difference = date2 - date1",
+        "detail": "Subtracting the older date from the newer date gives the time between them."
+      },
+      {
+        "label": "Print the days",
+        "code": "print(difference.days)",
+        "detail": "The .days value is the whole number of days to print."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "parse-date",
+      "title": "Parse a date",
+      "summary": "Turn a date string like August 15, 1979 into a date value you can calculate with."
+    },
+    {
+      "id": "date-difference",
+      "title": "Subtract dates",
+      "summary": "Subtract an older date from a newer date to get the time between them."
+    },
+    {
+      "id": "datetime-format",
+      "title": "Date format codes",
+      "summary": "Use codes such as %B, %d, and %Y to describe the month, day, and year parts of a date."
+    }
+  ],
+  "flow": [
+    "Read the two date lines",
+    "Parse each date into a date value",
+    "Subtract the first date from the second date",
+    "Print the number of days"
+  ],
+  "examples": [
+    {
+      "input": "August 15, 1979\nJune 15, 2018\n",
+      "output": "14184\n",
+      "explanation": "14184 days have passed between the two dates."
+    },
+    {
+      "input": "January 1, 2020\nJanuary 1, 2021\n",
+      "output": "366\n",
+      "explanation": "2020 is a leap year, so there are 366 days from January 1, 2020 to January 1, 2021."
+    }
+  ],
+  "starter_code": "from datetime import datetime\n\nfirst = input()\nsecond = input()\n\n# TODO: Parse both dates and print the number of days between them.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "August 15, 1979\nJune 15, 2018\n",
+      "expected": "14184\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "January 1, 2020\nJanuary 1, 2021\n",
+      "expected": "366\n"
+    },
+    {
+      "name": "same_day",
+      "visibility": "hidden",
+      "input": "March 10, 2021\nMarch 10, 2021\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "next_day",
+      "visibility": "hidden",
+      "input": "January 1, 2020\nJanuary 2, 2020\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "month_boundary",
+      "visibility": "hidden",
+      "input": "January 31, 2020\nFebruary 1, 2020\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "leap_february",
+      "visibility": "hidden",
+      "input": "February 28, 2020\nMarch 1, 2020\n",
+      "expected": "2\n"
+    },
+    {
+      "name": "non_leap_february",
+      "visibility": "hidden",
+      "input": "February 28, 2019\nMarch 1, 2019\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "year_boundary",
+      "visibility": "hidden",
+      "input": "December 31, 1999\nJanuary 1, 2000\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "non_leap_year",
+      "visibility": "hidden",
+      "input": "January 1, 2019\nJanuary 1, 2020\n",
+      "expected": "365\n"
+    },
+    {
+      "name": "single_digit_day",
+      "visibility": "hidden",
+      "input": "January 5, 2020\nJanuary 12, 2020\n",
+      "expected": "7\n"
+    },
+    {
+      "name": "century_non_leap",
+      "visibility": "hidden",
+      "input": "February 28, 1900\nMarch 1, 1900\n",
+      "expected": "1\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

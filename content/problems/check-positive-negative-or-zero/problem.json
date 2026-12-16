@@ -1,0 +1,155 @@
+{
+  "id": "check-positive-negative-or-zero",
+  "title": "Check positive, negative or zero",
+  "difficulty": "Starter",
+  "category": "Number-Based",
+  "tags": [
+    "Numbers",
+    "Conditionals"
+  ],
+  "summary": "Classify a single integer as positive, negative, or zero.",
+  "description": "Given a single integer, determine whether it is positive, negative, or zero. Print Positive if the number is greater than 0, Negative if it is less than 0, and Zero if it is equal to 0.",
+  "input_format": "One line containing a single integer. The integer may be positive, negative, or zero.",
+  "output_format": "One line containing exactly one word: Positive, Negative, or Zero.",
+  "estimated_minutes": 5,
+  "hints": [
+    "Compare the number with 0.",
+    "A number greater than 0 is positive, and a number less than 0 is negative.",
+    "What remains when a number is neither greater than nor less than 0?"
+  ],
+  "method": {
+    "name": "check_positive_negative_or_zero",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Compare with zero",
+    "heading": "Three cases cover every number",
+    "body": "Every integer falls into exactly one of three cases: it is greater than zero, less than zero, or equal to zero. Comparing the input with 0 tells you which case applies.",
+    "steps": [
+      {
+        "label": "Read the number",
+        "code": "n = int(input())",
+        "detail": "Read the single line from stdin and convert it to an integer."
+      },
+      {
+        "label": "Check for positive",
+        "code": "if n > 0:",
+        "detail": "A number greater than 0 belongs to the positive case."
+      },
+      {
+        "label": "Check for negative",
+        "code": "elif n < 0:",
+        "detail": "A number less than 0 belongs to the negative case."
+      },
+      {
+        "label": "Handle zero",
+        "code": "else:",
+        "detail": "If neither comparison above is true, the number must be exactly 0."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-integer-input",
+      "title": "Read integer input",
+      "summary": "Read one line from stdin and convert it to an integer."
+    },
+    {
+      "id": "compare-with-zero",
+      "title": "Compare with zero",
+      "summary": "Use greater-than and less-than comparisons to classify a number."
+    },
+    {
+      "id": "conditional-branching",
+      "title": "Conditional branching",
+      "summary": "Choose different output for each mutually exclusive case."
+    }
+  ],
+  "flow": [
+    "Read the single integer",
+    "Check whether it is greater than zero",
+    "Otherwise check whether it is less than zero",
+    "Otherwise print Zero"
+  ],
+  "examples": [
+    {
+      "input": "5\n",
+      "output": "Positive\n",
+      "explanation": "5 is greater than 0, so it is positive."
+    },
+    {
+      "input": "-3\n",
+      "output": "Negative\n",
+      "explanation": "-3 is less than 0, so it is negative."
+    },
+    {
+      "input": "0\n",
+      "output": "Zero\n",
+      "explanation": "0 is neither greater than nor less than 0, so it is zero."
+    }
+  ],
+  "starter_code": "# Read a single integer and print whether it is positive, negative, or zero.\nn = int(input())\n# TODO: Compare n with 0 and print the correct word.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "5\n",
+      "expected": "Positive\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "-3\n",
+      "expected": "Negative\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "0\n",
+      "expected": "Zero\n"
+    },
+    {
+      "name": "positive_one",
+      "visibility": "hidden",
+      "input": "1\n",
+      "expected": "Positive\n"
+    },
+    {
+      "name": "negative_one",
+      "visibility": "hidden",
+      "input": "-1\n",
+      "expected": "Negative\n"
+    },
+    {
+      "name": "large_positive",
+      "visibility": "hidden",
+      "input": "1000000\n",
+      "expected": "Positive\n"
+    },
+    {
+      "name": "large_negative",
+      "visibility": "hidden",
+      "input": "-1000000\n",
+      "expected": "Negative\n"
+    },
+    {
+      "name": "positive_two_digits",
+      "visibility": "hidden",
+      "input": "42\n",
+      "expected": "Positive\n"
+    },
+    {
+      "name": "negative_two_digits",
+      "visibility": "hidden",
+      "input": "-42\n",
+      "expected": "Negative\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

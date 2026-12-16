@@ -1,0 +1,177 @@
+{
+  "id": "longest-common-substring",
+  "title": "Longest common substring",
+  "difficulty": "Medium",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Substring"
+  ],
+  "summary": "Find the longest string that appears in every given word.",
+  "description": "Given multiple words separated by spaces, find the longest string that is a substring of all the words. A substring is a contiguous part of a word. If more than one substring shares the longest length, output the smallest one in alphabetical order. If there is no character common to all words, output an empty line.",
+  "input_format": "One line containing one or more words separated by spaces. Words may contain letters and numbers.",
+  "output_format": "One line containing the longest common substring, or an empty line if there is no common substring.",
+  "estimated_minutes": 20,
+  "hints": [
+    "A common substring must appear in the shortest word, so you only need to generate substrings from that word.",
+    "Try lengths from the length of the shortest word down to 1, and stop at the first length that gives a match.",
+    "When several substrings have that length, min(matches) gives the smallest one in alphabetical order."
+  ],
+  "method": {
+    "name": "longest_common_substring",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Look inside the shortest word",
+    "heading": "Check substrings from longest to shortest",
+    "body": "Every common substring must appear in the shortest word, so you do not need to build substrings from every word. Try lengths from longest to shortest, keep the substrings that appear in all words, and choose the smallest one alphabetically when lengths tie.",
+    "steps": [
+      {
+        "label": "Read the words",
+        "code": "words = input().split()",
+        "detail": "Split the one input line into a list of words."
+      },
+      {
+        "label": "Pick the shortest word",
+        "code": "shortest = min(words, key=len)",
+        "detail": "Every common substring must be inside the shortest word, so its substrings are the only candidates you need to check."
+      },
+      {
+        "label": "Try the longest length first",
+        "code": "for length in range(len(shortest), 0, -1):",
+        "detail": "Starting from the full length of the shortest word means the first length with a match is the longest possible length."
+      },
+      {
+        "label": "Take each substring",
+        "code": "sub = shortest[i:i + length]",
+        "detail": "Use slicing to take every substring of the current length from the shortest word."
+      },
+      {
+        "label": "Check every word",
+        "code": "if all(sub in word for word in words):",
+        "detail": "Keep a substring only when it appears in every word."
+      },
+      {
+        "label": "Choose the smallest match",
+        "code": "print(min(matches))",
+        "detail": "Among the longest matches, print the smallest in alphabetical order. If there are no matches, print an empty line instead."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "split-words",
+      "title": "Split words from a line",
+      "summary": "Use input().split() to turn one line of space-separated words into a list."
+    },
+    {
+      "id": "substring-check",
+      "title": "Check a substring",
+      "summary": "Use the in operator to test whether a string appears inside a word."
+    },
+    {
+      "id": "shortest-word-candidates",
+      "title": "Use the shortest word",
+      "summary": "Generate candidate substrings only from the shortest word because every common substring must appear there."
+    },
+    {
+      "id": "alphabetical-tie-break",
+      "title": "Break ties alphabetically",
+      "summary": "When several substrings share the longest length, choose the smallest one in alphabetical order."
+    }
+  ],
+  "flow": [
+    "Read the words from one line",
+    "Take substrings of the shortest word, longest first",
+    "Keep only substrings found in every word",
+    "Choose the smallest substring among the longest matches",
+    "Print the answer or an empty line"
+  ],
+  "examples": [
+    {
+      "input": "SoloLearn Learning LearningIsFun Learnable\n",
+      "output": "Learn\n",
+      "explanation": "Learn appears in every word, and no longer string appears in all of them."
+    },
+    {
+      "input": "abxcd abycd\n",
+      "output": "ab\n",
+      "explanation": "The substrings ab and cd both have length 2, and ab is smallest in alphabetical order."
+    },
+    {
+      "input": "abc123 def123 ghi123\n",
+      "output": "123\n",
+      "explanation": "The string 123 appears in every word, and no longer string does."
+    }
+  ],
+  "starter_code": "words = input().split()\n# TODO: Find the longest string that appears in every word.\n# If several strings have the same longest length, print the smallest one alphabetically.\n# Print an empty line if there is no common character.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "SoloLearn Learning LearningIsFun Learnable\n",
+      "expected": "Learn\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "abxcd abycd\n",
+      "expected": "ab\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "abc123 def123 ghi123\n",
+      "expected": "123\n"
+    },
+    {
+      "name": "single_word",
+      "visibility": "hidden",
+      "input": "hello\n",
+      "expected": "hello\n"
+    },
+    {
+      "name": "identical_words",
+      "visibility": "hidden",
+      "input": "python python python\n",
+      "expected": "python\n"
+    },
+    {
+      "name": "no_common_character",
+      "visibility": "hidden",
+      "input": "abc xyz\n",
+      "expected": "\n"
+    },
+    {
+      "name": "shortest_word_limits_length",
+      "visibility": "hidden",
+      "input": "aaaa aa aaaa\n",
+      "expected": "aa\n"
+    },
+    {
+      "name": "tie_smallest_not_first",
+      "visibility": "hidden",
+      "input": "cdxab cdyab\n",
+      "expected": "ab\n"
+    },
+    {
+      "name": "common_middle",
+      "visibility": "hidden",
+      "input": "testing rest best\n",
+      "expected": "est\n"
+    },
+    {
+      "name": "repeated_pattern",
+      "visibility": "hidden",
+      "input": "ababab babab abab\n",
+      "expected": "abab\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

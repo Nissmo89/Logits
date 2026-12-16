@@ -34,6 +34,14 @@ The first code run can take longer while Wasmer fetches the Python package. Late
 
 ## Layout
 
+The optional problem-source checkouts are Git submodules under `resource/`. Clone them with:
+
+```powershell
+git clone --recurse-submodules https://github.com/Nissmo89/Logits.git
+```
+
+For an existing clone, run `git submodule update --init --recursive` before using the SoloLearn source mode in `tools/problem-agent.mjs`.
+
 - `src/` — Rust local server and Wasmer runner.
 - `web/` — browser UI, editor assets, styles, and interactions.
 - `content/problems/` — problem statement, lesson, flow, starter code, and oracle cases.

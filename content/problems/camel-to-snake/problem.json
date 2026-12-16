@@ -1,0 +1,161 @@
+{
+  "id": "camel-to-snake",
+  "title": "Camel to snake",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "Iteration"
+  ],
+  "summary": "Convert a camelCase word to snake_case by handling each capital letter.",
+  "description": "Write a program that takes a string in camelCase and outputs the same string in snake_case. Every capital letter is replaced with its lowercase form prefixed by an underscore, except for the first letter, which is lowercased without an underscore. For example, SomeName becomes some_name and camelCasing becomes camel_casing.",
+  "input_format": "One line containing a single word in camelCase or PascalCase, using letters only. The line may be empty.",
+  "output_format": "One line containing the same word in snake_case.",
+  "estimated_minutes": 10,
+  "hints": [
+    "A capital letter in the middle becomes an underscore followed by its lowercase form.",
+    "The very first character is special: lowercase it without adding an underscore before it.",
+    "ch.isupper() can help you spot a capital, and ch.lower() can convert it."
+  ],
+  "method": {
+    "name": "camel_to_snake",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Spot the capitals",
+    "heading": "Add an underscore before each capital",
+    "body": "Read the word once, character by character. Lowercase letters stay as they are. A capital letter becomes lowercase, and it also gains an underscore before it, unless it is the first character of the word.",
+    "steps": [
+      {
+        "label": "Read the word",
+        "code": "text = input()",
+        "detail": "Read the single camelCase word from the first line."
+      },
+      {
+        "label": "Start empty",
+        "code": "result = \"\"",
+        "detail": "Build the snake_case answer one character at a time in a new string."
+      },
+      {
+        "label": "Look at each letter",
+        "code": "for ch in text:",
+        "detail": "Visit every character in order so capitals are handled in place."
+      },
+      {
+        "label": "Spot a capital",
+        "code": "if ch.isupper():",
+        "detail": "Uppercase letters are the ones that may need an underscore before them."
+      },
+      {
+        "label": "Convert the letter",
+        "code": "ch.lower()",
+        "detail": "Capitals are written in lowercase in snake_case, with the first letter getting no underscore."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "iterate-string",
+      "title": "Iterate over a string",
+      "summary": "Visit each character of a word in order with a for loop."
+    },
+    {
+      "id": "check-uppercase",
+      "title": "Check letter case",
+      "summary": "Use isupper() to spot capital letters and lower() to convert them."
+    },
+    {
+      "id": "build-string",
+      "title": "Build a new string",
+      "summary": "Add characters one at a time to an initially empty result string."
+    }
+  ],
+  "flow": [
+    "Read the camelCase word",
+    "Check each character in order",
+    "Lowercase capitals and add an underscore except at the start",
+    "Print the snake_case result"
+  ],
+  "examples": [
+    {
+      "input": "camelCasing\n",
+      "output": "camel_casing\n",
+      "explanation": "The capital C was lowercased and prefixed by an underscore."
+    },
+    {
+      "input": "SomeName\n",
+      "output": "some_name\n",
+      "explanation": "The first letter S is lowercased without an underscore, and the capital N becomes _n."
+    }
+  ],
+  "starter_code": "text = input()\nresult = \"\"\n# TODO: Build the snake_case result from text\nprint(result)\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "camelCasing\n",
+      "expected": "camel_casing\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "SomeName\n",
+      "expected": "some_name\n"
+    },
+    {
+      "name": "no_capitals",
+      "visibility": "hidden",
+      "input": "hello\n",
+      "expected": "hello\n"
+    },
+    {
+      "name": "first_capital_only",
+      "visibility": "hidden",
+      "input": "Hello\n",
+      "expected": "hello\n"
+    },
+    {
+      "name": "single_capital_letter",
+      "visibility": "hidden",
+      "input": "A\n",
+      "expected": "a\n"
+    },
+    {
+      "name": "single_lowercase_letter",
+      "visibility": "hidden",
+      "input": "a\n",
+      "expected": "a\n"
+    },
+    {
+      "name": "multiple_capitals",
+      "visibility": "hidden",
+      "input": "convertCamelToSnake\n",
+      "expected": "convert_camel_to_snake\n"
+    },
+    {
+      "name": "ends_with_capital",
+      "visibility": "hidden",
+      "input": "testA\n",
+      "expected": "test_a\n"
+    },
+    {
+      "name": "consecutive_capitals",
+      "visibility": "hidden",
+      "input": "ABC\n",
+      "expected": "a_b_c\n"
+    },
+    {
+      "name": "empty_input",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

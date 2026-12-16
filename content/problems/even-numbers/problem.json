@@ -1,0 +1,150 @@
+{
+  "id": "even-numbers",
+  "title": "Even Numbers",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Array",
+    "Conditionals",
+    "Modulo"
+  ],
+  "summary": "Keep only the even numbers from a list and print them in their original order.",
+  "description": "Given a list of integers separated by spaces, output a new list that contains only the even numbers from the original list. Keep the numbers in the same order they appeared. If there are no even numbers, output an empty line.",
+  "input_format": "One line containing integers separated by spaces.",
+  "output_format": "One line containing the even integers separated by spaces, or an empty line if there are none.",
+  "estimated_minutes": 10,
+  "hints": [
+    "A number is even when number % 2 equals 0.",
+    "Build a new list for the even numbers instead of removing items from the original list."
+  ],
+  "method": {
+    "name": "even_numbers",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Filter a list",
+    "heading": "Keep only the even numbers",
+    "body": "Go through the numbers in order and test each one. A number is even when dividing it by 2 leaves a remainder of 0, so keep those numbers and skip the odd ones.",
+    "steps": [
+      {
+        "label": "Read the numbers",
+        "code": "numbers = list(map(int, input().split()))",
+        "detail": "Read the space-separated integers into a list."
+      },
+      {
+        "label": "Test each number",
+        "code": "if number % 2 == 0:",
+        "detail": "The remainder when a number is divided by 2 is 0 exactly when the number is even."
+      },
+      {
+        "label": "Collect the evens",
+        "code": "evens.append(number)",
+        "detail": "Add each even number to a new list so the original order is preserved."
+      },
+      {
+        "label": "Print the result",
+        "code": "print(' '.join(map(str, evens)))",
+        "detail": "Convert the even numbers to text separated by spaces and print them on one line."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "check-even",
+      "title": "Check if a number is even",
+      "summary": "Use the modulo operator % 2 to test whether a number has a remainder of 0."
+    },
+    {
+      "id": "filter-list",
+      "title": "Filter a list",
+      "summary": "Build a new list containing only the items that pass a condition."
+    },
+    {
+      "id": "scan-array",
+      "title": "Scan a list",
+      "summary": "Move through each value once while keeping the needed state."
+    }
+  ],
+  "flow": [
+    "Read the list of numbers",
+    "Check each number with % 2",
+    "Keep only the even numbers",
+    "Print the evens separated by spaces"
+  ],
+  "examples": [
+    {
+      "input": "8 10 19 25 5 16 12\n",
+      "output": "8 10 16 12\n",
+      "explanation": "8, 10, 16, and 12 are even, while 19, 25, and 5 are odd and are left out."
+    },
+    {
+      "input": "1 2 3 4 5 6\n",
+      "output": "2 4 6\n",
+      "explanation": "Only 2, 4, and 6 are even, so they are printed in their original order."
+    }
+  ],
+  "starter_code": "numbers = list(map(int, input().split()))\n\n# TODO: Keep only the even numbers and print them separated by spaces\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "8 10 19 25 5 16 12\n",
+      "expected": "8 10 16 12\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "1 2 3 4 5 6\n",
+      "expected": "2 4 6\n"
+    },
+    {
+      "name": "empty",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "\n"
+    },
+    {
+      "name": "single_even",
+      "visibility": "hidden",
+      "input": "4\n",
+      "expected": "4\n"
+    },
+    {
+      "name": "single_odd",
+      "visibility": "hidden",
+      "input": "7\n",
+      "expected": "\n"
+    },
+    {
+      "name": "all_odd",
+      "visibility": "hidden",
+      "input": "1 3 5 7 9\n",
+      "expected": "\n"
+    },
+    {
+      "name": "all_even",
+      "visibility": "hidden",
+      "input": "2 4 6 8\n",
+      "expected": "2 4 6 8\n"
+    },
+    {
+      "name": "zero_and_negatives",
+      "visibility": "hidden",
+      "input": "-4 -3 0 5 10\n",
+      "expected": "-4 0 10\n"
+    },
+    {
+      "name": "duplicates",
+      "visibility": "hidden",
+      "input": "2 2 3 4 4\n",
+      "expected": "2 2 4 4\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

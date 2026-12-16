@@ -1,0 +1,166 @@
+{
+  "id": "isogram-detector",
+  "title": "Isogram detector",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "Set"
+  ],
+  "summary": "Check whether a word has any repeating letters.",
+  "description": "An isogram is a word with no repeating letters, whether the repeats are next to each other or separated. Read one word and decide whether it is an isogram. Treat uppercase and lowercase forms of the same letter as the same letter. Print true if no letter repeats, and print false if any letter appears more than once. An empty word has no repeating letters, so it is an isogram.",
+  "input_format": "One line containing one word made of letters. The line may be empty.",
+  "output_format": "One line containing true if the word is an isogram, or false if any letter repeats. Use lowercase letters.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Convert the word to lowercase first so uppercase and lowercase versions of the same letter are treated as the same letter.",
+    "A set remembers each letter only once, so you can check whether a letter has been seen before.",
+    "If you finish scanning the whole word without finding a repeat, the word is an isogram."
+  ],
+  "method": {
+    "name": "isogram_detector",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Look for repeats",
+    "heading": "Remember letters you have seen",
+    "body": "Scan the word once and remember each letter you have already checked. If you meet a letter again, the word is not an isogram. If you reach the end without meeting a repeat, it is an isogram.",
+    "steps": [
+      {
+        "label": "Read the word",
+        "code": "word = input().strip().lower()",
+        "detail": "Read the single word and convert it to lowercase so case does not matter."
+      },
+      {
+        "label": "Start with nothing seen",
+        "code": "seen = set()",
+        "detail": "Create an empty set to remember letters you have already checked."
+      },
+      {
+        "label": "Scan each letter",
+        "code": "for letter in word:",
+        "detail": "Look at the letters one by one from left to right."
+      },
+      {
+        "label": "Spot a repeat",
+        "code": "if letter in seen:",
+        "detail": "If the current letter is already in seen, the word cannot be an isogram."
+      },
+      {
+        "label": "Remember each letter",
+        "code": "seen.add(letter)",
+        "detail": "Otherwise add the letter to seen and keep scanning. If you finish with no repeat, print true."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "normalize-case",
+      "title": "Normalize case",
+      "summary": "Convert letters to the same case so 'A' and 'a' are treated as the same letter."
+    },
+    {
+      "id": "track-seen-letters",
+      "title": "Track seen letters",
+      "summary": "Remember letters already scanned so a repeat can be spotted right away."
+    },
+    {
+      "id": "scan-string",
+      "title": "Scan a string",
+      "summary": "Check characters one by one from left to right."
+    }
+  ],
+  "flow": [
+    "Read the word and convert it to lowercase",
+    "Scan the letters one by one",
+    "Remember each letter in a set",
+    "Print false if a letter repeats, otherwise print true"
+  ],
+  "examples": [
+    {
+      "input": "turbulence\n",
+      "output": "false\n",
+      "explanation": "The letters u and e each appear more than once, so turbulence is not an isogram."
+    },
+    {
+      "input": "isogram\n",
+      "output": "true\n",
+      "explanation": "Every letter in isogram appears only once."
+    },
+    {
+      "input": "background\n",
+      "output": "true\n",
+      "explanation": "Every letter in background appears only once."
+    }
+  ],
+  "starter_code": "word = input().strip()\n# TODO: Check whether any letter appears more than once, ignoring case.\n# Print 'true' if the word is an isogram, otherwise print 'false'.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "turbulence\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "isogram\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "background\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "single_letter",
+      "visibility": "hidden",
+      "input": "a\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "empty_word",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "consecutive_repeat",
+      "visibility": "hidden",
+      "input": "book\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "repeat_at_end",
+      "visibility": "hidden",
+      "input": "abcda\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "case_insensitive_repeat",
+      "visibility": "hidden",
+      "input": "Aa\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "uppercase_isogram",
+      "visibility": "hidden",
+      "input": "ABC\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "long_isogram",
+      "visibility": "hidden",
+      "input": "Dermatoglyphics\n",
+      "expected": "true\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

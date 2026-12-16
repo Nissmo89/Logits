@@ -1,0 +1,145 @@
+{
+  "id": "duct-tape",
+  "title": "Duct tape",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math",
+    "Area",
+    "Units"
+  ],
+  "summary": "Calculate how many rolls of duct tape are needed to cover both sides of a door.",
+  "description": "You want to completely cover a flat door on both sides with duct tape. Given the height and width of the door in feet, determine how many rolls of duct tape you need to buy. One roll is 60 feet long and 2 inches wide, and there are 12 inches in each foot. Do not forget both sides of the door. Both input values are positive integers.",
+  "input_format": "Two integers on separate lines: the height of the door in feet on the first line and the width of the door in feet on the second line.",
+  "output_format": "One integer: the total number of rolls of duct tape needed.",
+  "estimated_minutes": 10,
+  "hints": [
+    "First work out the area of one side of the door, then double it for both sides.",
+    "Convert the roll width from inches to feet: 2 inches is 2 / 12 of a foot, so one roll covers 60 * 2 / 12 = 10 square feet.",
+    "You must buy whole rolls, so round up when the area is not an exact multiple of the area one roll covers."
+  ],
+  "method": {
+    "name": "duct_tape",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Think in square feet",
+    "heading": "Work out the area, then round up",
+    "body": "A roll covers a certain area, not just a certain length. Convert its width to feet to find how many square feet one roll covers, compare that with the area of both sides of the door, and round up because rolls are bought whole.",
+    "steps": [
+      {
+        "label": "Read the door size",
+        "code": "height = int(input())",
+        "detail": "Read the height on the first line, then read the width on the second line in the same way."
+      },
+      {
+        "label": "Cover both sides",
+        "code": "area = height * width * 2",
+        "detail": "Multiply height by width for one side, then double the result for the front and back."
+      },
+      {
+        "label": "Find the area of one roll",
+        "code": "roll_area = 10",
+        "detail": "A roll is 60 feet long and 2 inches wide. Since 2 inches is 2 / 12 of a foot, one roll covers 60 * 2 / 12 = 10 square feet."
+      },
+      {
+        "label": "Round up to whole rolls",
+        "code": "rolls = ceil(area / roll_area)",
+        "detail": "Import ceil from math. Ceiling division rounds up, so even a partly used roll still counts as one roll to buy."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "calculate-area",
+      "title": "Calculate area",
+      "summary": "Multiply height by width to get area in square feet, and double it for both sides of the door."
+    },
+    {
+      "id": "convert-units",
+      "title": "Convert units",
+      "summary": "Convert inches to feet using 12 inches per foot before calculating area."
+    },
+    {
+      "id": "round-up",
+      "title": "Round up",
+      "summary": "Use ceil so a part-used roll still counts as a whole roll that must be bought."
+    }
+  ],
+  "flow": [
+    "Read the height and width",
+    "Calculate the area of both sides of the door",
+    "Divide by the area one roll covers",
+    "Round up to whole rolls"
+  ],
+  "examples": [
+    {
+      "input": "7\n4\n",
+      "output": "6\n",
+      "explanation": "Both sides have an area of 7 * 4 * 2 = 56 square feet. One roll covers 10 square feet, so 56 / 10 rounds up to 6 rolls."
+    },
+    {
+      "input": "5\n2\n",
+      "output": "2\n",
+      "explanation": "Both sides have an area of 5 * 2 * 2 = 20 square feet. One roll covers 10 square feet, so exactly 2 rolls are needed."
+    }
+  ],
+  "starter_code": "height = int(input())\nwidth = int(input())\n\n# TODO: Work out how many rolls are needed and print the result.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "7\n4\n",
+      "expected": "6\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "5\n2\n",
+      "expected": "2\n"
+    },
+    {
+      "name": "smallest_door",
+      "visibility": "hidden",
+      "input": "1\n1\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "exact_one_roll",
+      "visibility": "hidden",
+      "input": "5\n1\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "round_up_needed",
+      "visibility": "hidden",
+      "input": "3\n3\n",
+      "expected": "2\n"
+    },
+    {
+      "name": "exact_multiple",
+      "visibility": "hidden",
+      "input": "10\n5\n",
+      "expected": "10\n"
+    },
+    {
+      "name": "larger_door",
+      "visibility": "hidden",
+      "input": "12\n8\n",
+      "expected": "20\n"
+    },
+    {
+      "name": "just_over_multiple",
+      "visibility": "hidden",
+      "input": "6\n6\n",
+      "expected": "8\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

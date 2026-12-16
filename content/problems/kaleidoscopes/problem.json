@@ -1,0 +1,155 @@
+{
+  "id": "kaleidoscopes",
+  "title": "Kaleidoscopes",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math",
+    "Conditionals"
+  ],
+  "summary": "Calculate the total price for kaleidoscopes with a bulk discount and tax.",
+  "description": "You sell souvenir kaleidoscopes for 5.00 each. If a customer buys more than one kaleidoscope, they receive a 10% discount on the whole purchase. Tax of 7% is then added. Given the number of kaleidoscopes bought, calculate and print the total cost to two decimal places.",
+  "input_format": "One line containing an integer representing the number of kaleidoscopes bought.",
+  "output_format": "One line containing the total price, including any discount and tax, formatted to two decimal places.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Start with kaleidoscopes * 5.00 before any discount or tax.",
+    "The discount applies only when the quantity is greater than 1, not for a single kaleidoscope.",
+    "Multiplying by 1.07 adds 7% tax, and formatting with :.2f shows two decimal places."
+  ],
+  "method": {
+    "name": "kaleidoscopes",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Discounts and tax",
+    "heading": "Apply the discount before tax",
+    "body": "Start with the base price, reduce it by 10% only for purchases of more than one kaleidoscope, then add 7% tax. Multiplying by 0.90 keeps 90% of the price, and multiplying by 1.07 adds the tax.",
+    "steps": [
+      {
+        "label": "Read the quantity",
+        "code": "kaleidoscopes = int(input())",
+        "detail": "Read the number of kaleidoscopes bought as an integer."
+      },
+      {
+        "label": "Calculate the base cost",
+        "code": "cost = kaleidoscopes * 5.00",
+        "detail": "Each kaleidoscope costs 5.00 before any discount or tax."
+      },
+      {
+        "label": "Check for a discount",
+        "code": "if kaleidoscopes > 1:",
+        "detail": "The 10% discount applies only when more than one kaleidoscope is bought."
+      },
+      {
+        "label": "Apply the discount",
+        "code": "    cost = cost * 0.90",
+        "detail": "Keeping 90% of the cost gives the customer a 10% discount."
+      },
+      {
+        "label": "Add tax",
+        "code": "cost = cost * 1.07",
+        "detail": "Multiplying by 1.07 adds 7% tax to the discounted or regular cost."
+      },
+      {
+        "label": "Print to two decimal places",
+        "code": "print(f\"{cost:.2f}\")",
+        "detail": "Format the total so it always shows two decimal places, including trailing zeros."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "conditional-discount",
+      "title": "Conditional discount",
+      "summary": "Use an if statement to apply a discount only when a condition is met."
+    },
+    {
+      "id": "percentage-calculation",
+      "title": "Percentage calculation",
+      "summary": "Multiply by 0.90 for 10% off or by 1.07 to add 7% tax."
+    },
+    {
+      "id": "decimal-formatting",
+      "title": "Decimal formatting",
+      "summary": "Format a number to always show two decimal places when printing."
+    }
+  ],
+  "flow": [
+    "Read the number of kaleidoscopes",
+    "Calculate the base cost at 5.00 each",
+    "Apply the 10% discount if more than one is bought",
+    "Add 7% tax",
+    "Print the total to two decimal places"
+  ],
+  "examples": [
+    {
+      "input": "4\n",
+      "output": "19.26\n",
+      "explanation": "4 kaleidoscopes cost 20.00. The 10% discount reduces this to 18.00, and adding 7% tax gives 19.26."
+    },
+    {
+      "input": "1\n",
+      "output": "5.35\n",
+      "explanation": "A single kaleidoscope costs 5.00 with no discount. Adding 7% tax gives 5.35."
+    }
+  ],
+  "starter_code": "kaleidoscopes = int(input())\n\n# TODO: calculate the total with discount and tax,\n# then print it to two decimal places.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "4\n",
+      "expected": "19.26\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "1\n",
+      "expected": "5.35\n"
+    },
+    {
+      "name": "zero",
+      "visibility": "hidden",
+      "input": "0\n",
+      "expected": "0.00\n"
+    },
+    {
+      "name": "two_discount_boundary",
+      "visibility": "hidden",
+      "input": "2\n",
+      "expected": "9.63\n"
+    },
+    {
+      "name": "six",
+      "visibility": "hidden",
+      "input": "6\n",
+      "expected": "28.89\n"
+    },
+    {
+      "name": "ten",
+      "visibility": "hidden",
+      "input": "10\n",
+      "expected": "48.15\n"
+    },
+    {
+      "name": "twenty_trailing_zero",
+      "visibility": "hidden",
+      "input": "20\n",
+      "expected": "96.30\n"
+    },
+    {
+      "name": "large_quantity",
+      "visibility": "hidden",
+      "input": "100\n",
+      "expected": "481.50\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

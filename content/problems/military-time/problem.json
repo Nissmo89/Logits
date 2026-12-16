@@ -1,0 +1,166 @@
+{
+  "id": "military-time",
+  "title": "Military Time",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "Conditionals",
+    "Time"
+  ],
+  "summary": "Convert a 12-hour AM/PM time to 24-hour military time.",
+  "description": "Convert a time from a 12-hour clock to a 24-hour clock. Read a time with AM or PM, then print the same time in 24-hour format. For example, 1:15 PM becomes 13:15, 12:30 AM becomes 00:30, and 12:00 PM stays 12:00.",
+  "input_format": "One line containing a time such as 1:15 PM: an hour and minute separated by a colon, a space, then AM or PM.",
+  "output_format": "One line containing the time in 24-hour format as XX:XX, with two digits for the hour and two digits for the minute.",
+  "estimated_minutes": 15,
+  "hints": [
+    "Think about what happens at midnight and noon, when the hour is 12.",
+    "Check that morning times like 9:05 AM print with a leading zero."
+  ],
+  "method": {
+    "name": "military_time",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "AM and PM rules",
+    "heading": "Handle 12 specially, then adjust PM hours",
+    "body": "On a 12-hour clock, hours run from 1 to 12. On a 24-hour clock, midnight is 00 and afternoon hours continue past 12. The special hour is 12: it becomes 00 in the morning and stays 12 in the afternoon. Other PM hours need 12 added to them.",
+    "steps": [
+      {
+        "label": "Split the input",
+        "code": "time_text, period = input().split()",
+        "detail": "The line has two parts separated by a space: the time and AM or PM."
+      },
+      {
+        "label": "Split hour and minute",
+        "code": "hour_text, minute_text = time_text.split(':')",
+        "detail": "The time part uses a colon between the hour and the minute."
+      },
+      {
+        "label": "Make numbers",
+        "code": "hour = int(hour_text)",
+        "detail": "Convert hour_text to an integer so you can compare and change it. Convert minute_text the same way."
+      },
+      {
+        "label": "Remember the 12 rule",
+        "code": "# 12 AM is 00, and 12 PM is 12",
+        "detail": "Hour 12 is special in both halves of the day. Other PM hours need 12 added, while AM hours stay the same."
+      },
+      {
+        "label": "Format two digits",
+        "code": "print(f'{hour:02d}:{minute:02d}')",
+        "detail": "Print the hour and minute with two digits each, so 9:05 AM becomes 09:05."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "split-string",
+      "title": "Split a string",
+      "summary": "Separate parts of a line at a space or a colon."
+    },
+    {
+      "id": "am-pm-conversion",
+      "title": "AM/PM conversion",
+      "summary": "Convert a 12-hour clock hour to a 24-hour clock hour, including the special case of 12."
+    },
+    {
+      "id": "format-two-digits",
+      "title": "Format two digits",
+      "summary": "Print numbers with leading zeros so each part has two digits."
+    }
+  ],
+  "flow": [
+    "Read the time and the AM or PM indicator",
+    "Convert the hour for AM or PM, handling 12 specially",
+    "Print the hour and minute with two digits each"
+  ],
+  "examples": [
+    {
+      "input": "1:15 PM\n",
+      "output": "13:15\n",
+      "explanation": "1 PM is hour 13 on a 24-hour clock, and the minutes stay 15."
+    },
+    {
+      "input": "12:30 AM\n",
+      "output": "00:30\n",
+      "explanation": "12 AM is midnight, which is hour 00 on a 24-hour clock."
+    }
+  ],
+  "starter_code": "# Read a time like 1:15 PM and convert it to 24-hour format\ntime_text, period = input().split()\nhour_text, minute_text = time_text.split(':')\nhour = int(hour_text)\nminute = int(minute_text)\n\n# TODO: Adjust hour for AM/PM, then print it as XX:XX\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "1:15 PM\n",
+      "expected": "13:15\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "12:30 AM\n",
+      "expected": "00:30\n"
+    },
+    {
+      "name": "noon",
+      "visibility": "hidden",
+      "input": "12:00 PM\n",
+      "expected": "12:00\n"
+    },
+    {
+      "name": "midnight",
+      "visibility": "hidden",
+      "input": "12:00 AM\n",
+      "expected": "00:00\n"
+    },
+    {
+      "name": "morning_padding",
+      "visibility": "hidden",
+      "input": "9:05 AM\n",
+      "expected": "09:05\n"
+    },
+    {
+      "name": "late_pm",
+      "visibility": "hidden",
+      "input": "11:59 PM\n",
+      "expected": "23:59\n"
+    },
+    {
+      "name": "early_am",
+      "visibility": "hidden",
+      "input": "1:00 AM\n",
+      "expected": "01:00\n"
+    },
+    {
+      "name": "afternoon",
+      "visibility": "hidden",
+      "input": "3:07 PM\n",
+      "expected": "15:07\n"
+    },
+    {
+      "name": "pm_twelve_minutes",
+      "visibility": "hidden",
+      "input": "12:45 PM\n",
+      "expected": "12:45\n"
+    },
+    {
+      "name": "am_twelve_minutes",
+      "visibility": "hidden",
+      "input": "12:45 AM\n",
+      "expected": "00:45\n"
+    },
+    {
+      "name": "ten_am",
+      "visibility": "hidden",
+      "input": "10:20 AM\n",
+      "expected": "10:20\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

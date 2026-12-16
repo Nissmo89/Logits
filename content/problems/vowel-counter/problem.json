@@ -1,0 +1,163 @@
+{
+  "id": "vowel-counter",
+  "title": "Vowel Counter",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "Counting",
+    "Loops"
+  ],
+  "summary": "Count the vowels (A, E, I, O, U) in a sentence, ignoring case.",
+  "description": "Write a program that reads a string and counts how many vowels it contains. Vowels are A, E, I, O, U, in either uppercase or lowercase. Spaces, punctuation, and consonants are not vowels. Print the total number of vowels as a single number.",
+  "input_format": "One line containing a string. The string may contain uppercase and lowercase letters, spaces, and punctuation, and it may be empty.",
+  "output_format": "One line containing a single integer: the total number of vowels in the input string.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Convert the sentence to lowercase first so 'A' and 'a' are treated the same.",
+    "Loop through each character and check if it is in 'aeiou'.",
+    "Increase a counter by 1 every time you find a vowel."
+  ],
+  "method": {
+    "name": "vowel_counter",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Count one character at a time",
+    "heading": "Check every letter for vowels",
+    "body": "Read the whole sentence, then look at each character one by one. If the character is a vowel, add one to your count. Lowercasing the sentence first makes uppercase vowels easy to count too.",
+    "steps": [
+      {
+        "label": "Read the sentence",
+        "code": "sentence = input()",
+        "detail": "Read the whole line, including any spaces."
+      },
+      {
+        "label": "Ignore case",
+        "code": "text = sentence.lower()",
+        "detail": "Convert the sentence to lowercase so 'A' and 'a' are treated the same."
+      },
+      {
+        "label": "Check each character",
+        "code": "if char in \"aeiou\":",
+        "detail": "Check whether the current character is one of the vowels."
+      },
+      {
+        "label": "Print the total",
+        "code": "print(count)",
+        "detail": "After checking every character, print the final count."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "scan-string",
+      "title": "Scan a string",
+      "summary": "Move through each character of a string one at a time."
+    },
+    {
+      "id": "case-insensitive-check",
+      "title": "Case-insensitive check",
+      "summary": "Use lower() so uppercase and lowercase vowels are counted the same way."
+    },
+    {
+      "id": "counting",
+      "title": "Counting",
+      "summary": "Keep a counter and increase it by 1 each time a condition is true."
+    }
+  ],
+  "flow": [
+    "Read the sentence",
+    "Check each character",
+    "Count the vowels",
+    "Print the total"
+  ],
+  "examples": [
+    {
+      "input": "this is a sentence\n",
+      "output": "6\n",
+      "explanation": "The vowels are i, i, a, e, e, and e."
+    },
+    {
+      "input": "Hello World\n",
+      "output": "3\n",
+      "explanation": "Hello has e and o, and World has o, for a total of 3."
+    }
+  ],
+  "starter_code": "# Read a sentence and count its vowels\nsentence = input()\n\n# TODO: Count the vowels (A, E, I, O, U, either case) in sentence\n# Print the total number of vowels\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "this is a sentence\n",
+      "expected": "6\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "Hello World\n",
+      "expected": "3\n"
+    },
+    {
+      "name": "empty",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "no_vowels",
+      "visibility": "hidden",
+      "input": "rhythm\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "all_uppercase_vowels",
+      "visibility": "hidden",
+      "input": "AEIOU\n",
+      "expected": "5\n"
+    },
+    {
+      "name": "all_lowercase_vowels",
+      "visibility": "hidden",
+      "input": "aeiou\n",
+      "expected": "5\n"
+    },
+    {
+      "name": "mixed_case",
+      "visibility": "hidden",
+      "input": "Programming\n",
+      "expected": "3\n"
+    },
+    {
+      "name": "single_vowel",
+      "visibility": "hidden",
+      "input": "a\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "single_consonant",
+      "visibility": "hidden",
+      "input": "b\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "sentence_with_punctuation",
+      "visibility": "hidden",
+      "input": "I love coding!\n",
+      "expected": "5\n"
+    },
+    {
+      "name": "repeated_vowels",
+      "visibility": "hidden",
+      "input": "banana\n",
+      "expected": "3\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

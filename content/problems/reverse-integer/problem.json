@@ -1,7 +1,9 @@
 {
   "id": "reverse-integer",
   "title": "Reverse the digits",
-  "level": "Starter",
+  "difficulty": "Starter",
+  "category": "Algorithms",
+  "tags": ["Math", "Loops"],
   "estimated_minutes": 8,
   "summary": "Build a new number by reading the digits from right to left.",
   "lesson": {
@@ -14,20 +16,29 @@
       {"label": "Remove", "code": "n //= 10", "detail": "Floor division removes the digit we just used."}
     ]
   },
-  "statement": "Given a non-negative integer n, print the number formed by reversing its decimal digits. Leading zeroes in the reversed result are dropped because the result is an integer.",
+  "description": "Given a non-negative integer n, print the number formed by reversing its decimal digits. Leading zeroes in the reversed result are dropped because the result is an integer.",
   "input_format": "One non-negative integer n.",
   "output_format": "The reversed integer.",
+  "hints": [
+    "The remainder after division by 10 gives the final digit.",
+    "Remove the final digit with floor division by 10."
+  ],
+  "method": {
+    "name": "reverse_integer",
+    "language": "python",
+    "mode": "stdin"
+  },
   "examples": [
     {"input": "123", "output": "321", "explanation": "Take 3, then 2, then 1."},
     {"input": "120", "output": "21", "explanation": "The reversed digits are 021, which is the integer 21."}
   ],
   "starter_code": "n = int(input())\n\nreverse = 0\nwhile n != 0:\n    digit = n % 10\n    # Add digit to the end of reverse\n    n //= 10\n\nprint(reverse)\n",
   "test_cases": [
-    {"visibility": "example", "input": "123\n", "expected": "321\n"},
-    {"visibility": "example", "input": "120\n", "expected": "21\n"},
-    {"visibility": "hidden", "input": "0\n", "expected": "0\n"},
-    {"visibility": "hidden", "input": "907\n", "expected": "709\n"},
-    {"visibility": "hidden", "input": "5\n", "expected": "5\n"}
+    {"name": "example_1", "visibility": "example", "input": "123\n", "expected": "321\n"},
+    {"name": "example_2", "visibility": "example", "input": "120\n", "expected": "21\n"},
+    {"name": "zero", "visibility": "hidden", "input": "0\n", "expected": "0\n"},
+    {"name": "internal_zero", "visibility": "hidden", "input": "907\n", "expected": "709\n"},
+    {"name": "single_digit", "visibility": "hidden", "input": "5\n", "expected": "5\n"}
   ],
   "concepts": [
     {"id": "last-digit", "title": "Get the last digit", "summary": "Use n % 10 to isolate a number's final decimal digit."},
@@ -40,5 +51,11 @@
     "Append it to the answer",
     "Remove it from the original number",
     "Repeat until no digits remain"
-  ]
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
 }

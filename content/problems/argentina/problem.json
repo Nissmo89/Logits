@@ -1,0 +1,151 @@
+{
+  "id": "argentina",
+  "title": "Argentina",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Conditionals",
+    "Math",
+    "Input"
+  ],
+  "summary": "Compare a price in Pesos and Dollars and print the cheaper currency.",
+  "description": "You are in a hat store in Argentina where prices are shown in both Pesos and Dollars. The exchange rate is 2 cents for every Peso, so 1 Dollar is worth 50 Pesos. Read a price in Pesos and a price in Dollars, convert the Dollars price to Pesos, and print which currency costs less. If the Pesos price is lower, print Pesos. Otherwise, including when the prices are equal, print Dollars.",
+  "input_format": "Two lines, each with one integer. The first line is the price in Pesos and the second line is the price in Dollars.",
+  "output_format": "One line with Pesos if Pesos is cheaper, or Dollars if Dollars is cheaper or the prices are equal.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Both prices must be in the same currency before you compare them.",
+    "1 Peso is 2 cents, so 100 cents (1 Dollar) is 50 Pesos.",
+    "If the converted prices are equal, print Dollars."
+  ],
+  "method": {
+    "name": "argentina",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Convert before you compare",
+    "heading": "Turn dollars into pesos",
+    "body": "The two prices use different currencies, so they cannot be compared directly. Since 1 Peso is 2 cents, 1 Dollar equals 50 Pesos. Convert the Dollars price to Pesos, then compare the two numbers in the same unit.",
+    "steps": [
+      {
+        "label": "Read pesos",
+        "code": "pesos = int(input())",
+        "detail": "Read the first price, which is given in Pesos."
+      },
+      {
+        "label": "Read dollars",
+        "code": "dollars = int(input())",
+        "detail": "Read the second price, which is given in Dollars."
+      },
+      {
+        "label": "Convert dollars",
+        "code": "dollars_in_pesos = dollars * 50",
+        "detail": "Multiply by 50 because each Dollar is worth 50 Pesos."
+      },
+      {
+        "label": "Compare prices",
+        "code": "if pesos < dollars_in_pesos:",
+        "detail": "If the Pesos price is lower, pay in Pesos; otherwise pay in Dollars."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-two-integers",
+      "title": "Read two integers",
+      "summary": "Use int(input()) once for each line of input."
+    },
+    {
+      "id": "unit-conversion",
+      "title": "Convert units",
+      "summary": "Multiply by 50 to change Dollars into Pesos so both prices use the same unit."
+    },
+    {
+      "id": "compare-values",
+      "title": "Compare values",
+      "summary": "Use an if statement to choose the smaller converted price."
+    }
+  ],
+  "flow": [
+    "Read the price in Pesos",
+    "Read the price in Dollars",
+    "Convert Dollars to Pesos by multiplying by 50",
+    "Print Pesos if the Pesos price is lower, otherwise print Dollars"
+  ],
+  "examples": [
+    {
+      "input": "4000\n100\n",
+      "output": "Pesos\n",
+      "explanation": "4000 Pesos is equal to $80, which is less than $100, so you should pay in Pesos."
+    },
+    {
+      "input": "6000\n100\n",
+      "output": "Dollars\n",
+      "explanation": "6000 Pesos is equal to $120, which is more than $100, so you should pay in Dollars."
+    }
+  ],
+  "starter_code": "pesos = int(input())\ndollars = int(input())\n\n# Convert dollars to pesos (1 dollar = 50 pesos)\n# Print \"Pesos\" if pesos is cheaper, otherwise print \"Dollars\"\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "4000\n100\n",
+      "expected": "Pesos\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "6000\n100\n",
+      "expected": "Dollars\n"
+    },
+    {
+      "name": "pesos_cheaper_by_one",
+      "visibility": "hidden",
+      "input": "49\n1\n",
+      "expected": "Pesos\n"
+    },
+    {
+      "name": "dollars_cheaper_by_one",
+      "visibility": "hidden",
+      "input": "51\n1\n",
+      "expected": "Dollars\n"
+    },
+    {
+      "name": "equal_prices",
+      "visibility": "hidden",
+      "input": "5000\n100\n",
+      "expected": "Dollars\n"
+    },
+    {
+      "name": "zero_pesos",
+      "visibility": "hidden",
+      "input": "0\n5\n",
+      "expected": "Pesos\n"
+    },
+    {
+      "name": "both_zero",
+      "visibility": "hidden",
+      "input": "0\n0\n",
+      "expected": "Dollars\n"
+    },
+    {
+      "name": "large_values_pesos",
+      "visibility": "hidden",
+      "input": "10000\n1000\n",
+      "expected": "Pesos\n"
+    },
+    {
+      "name": "small_dollars",
+      "visibility": "hidden",
+      "input": "1000\n10\n",
+      "expected": "Dollars\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

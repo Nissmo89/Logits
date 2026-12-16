@@ -1,0 +1,173 @@
+{
+  "id": "day-of-the-week",
+  "title": "Day of the Week",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Date",
+    "Datetime"
+  ],
+  "summary": "Find the weekday for a date written in numeric or month-name format.",
+  "description": "You receive a date and need to know what day of the week it is. Read one line containing a date in either MM/DD/YYYY format, such as 11/19/2019, or Month Day, Year format, such as November 19, 2019. Print the full English name of the weekday for that date, such as Tuesday. Month names are full names with a capital first letter, and the weekday name should start with a capital letter.",
+  "input_format": "One line containing a date in MM/DD/YYYY format or in Month Day, Year format, for example 11/19/2019 or November 19, 2019.",
+  "output_format": "One line containing the full day of the week, for example Tuesday.",
+  "estimated_minutes": 15,
+  "hints": [
+    "The datetime module can parse a date string when you tell it the format that matches the input.",
+    "Look for a slash in the text to tell the numeric format apart from the month-name format.",
+    "The %A pattern gives the full weekday name from a parsed date."
+  ],
+  "method": {
+    "name": "day_of_the_week",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Two ways to write one date",
+    "heading": "Parse first, then ask for the weekday",
+    "body": "Python's datetime module can turn a date string into a date value when you describe its format. Once you have that value, you can ask it for the full weekday name. The two input formats describe the same kind of date, so your first job is to tell them apart.",
+    "steps": [
+      {
+        "label": "Read",
+        "code": "date_text = input()",
+        "detail": "Read the whole line, because the month-name format contains spaces and a comma."
+      },
+      {
+        "label": "Choose the format",
+        "code": "if \"/\" in date_text:",
+        "detail": "A slash means the MM/DD/YYYY format. Otherwise the date uses a month name."
+      },
+      {
+        "label": "Parse the date",
+        "code": "date_obj = datetime.strptime(date_text, \"%m/%d/%Y\")",
+        "detail": "strptime turns text into a date. Use \"%B %d, %Y\" for the month-name format instead."
+      },
+      {
+        "label": "Print the weekday",
+        "code": "print(date_obj.strftime(\"%A\"))",
+        "detail": "%A gives the full weekday name, such as Tuesday."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "parse-date",
+      "title": "Parse a date string",
+      "summary": "Turn date text into a date value using a format pattern that matches the input."
+    },
+    {
+      "id": "choose-format",
+      "title": "Choose between two formats",
+      "summary": "Look for a distinguishing character, such as /, to decide how to parse the input."
+    },
+    {
+      "id": "weekday-name",
+      "title": "Get the weekday name",
+      "summary": "Format a date to get the full day of the week, such as Monday or Tuesday."
+    }
+  ],
+  "flow": [
+    "Read the date text",
+    "Check whether it contains / or a month name",
+    "Parse it with the matching format",
+    "Print the weekday name"
+  ],
+  "examples": [
+    {
+      "input": "11/19/2019\n",
+      "output": "Tuesday\n",
+      "explanation": "19 November 2019 is a Tuesday."
+    },
+    {
+      "input": "November 19, 2019\n",
+      "output": "Tuesday\n",
+      "explanation": "The same date written with a month name is also a Tuesday."
+    },
+    {
+      "input": "01/01/2024\n",
+      "output": "Monday\n",
+      "explanation": "1 January 2024 was a Monday."
+    }
+  ],
+  "starter_code": "from datetime import datetime\n\ndate_text = input()\n# TODO: Parse date_text and print the day of the week, for example Tuesday\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "11/19/2019\n",
+      "expected": "Tuesday\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "November 19, 2019\n",
+      "expected": "Tuesday\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "01/01/2024\n",
+      "expected": "Monday\n"
+    },
+    {
+      "name": "leap_day_numeric",
+      "visibility": "hidden",
+      "input": "02/29/2024\n",
+      "expected": "Thursday\n"
+    },
+    {
+      "name": "leap_day_month_name",
+      "visibility": "hidden",
+      "input": "February 29, 2024\n",
+      "expected": "Thursday\n"
+    },
+    {
+      "name": "christmas_2023",
+      "visibility": "hidden",
+      "input": "12/25/2023\n",
+      "expected": "Monday\n"
+    },
+    {
+      "name": "new_year_2000",
+      "visibility": "hidden",
+      "input": "01/01/2000\n",
+      "expected": "Saturday\n"
+    },
+    {
+      "name": "independence_day",
+      "visibility": "hidden",
+      "input": "July 4, 2023\n",
+      "expected": "Tuesday\n"
+    },
+    {
+      "name": "halloween_2023",
+      "visibility": "hidden",
+      "input": "10/31/2023\n",
+      "expected": "Tuesday\n"
+    },
+    {
+      "name": "moon_landing",
+      "visibility": "hidden",
+      "input": "07/20/1969\n",
+      "expected": "Sunday\n"
+    },
+    {
+      "name": "end_of_1999",
+      "visibility": "hidden",
+      "input": "December 31, 1999\n",
+      "expected": "Friday\n"
+    },
+    {
+      "name": "march_2024",
+      "visibility": "hidden",
+      "input": "March 15, 2024\n",
+      "expected": "Friday\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

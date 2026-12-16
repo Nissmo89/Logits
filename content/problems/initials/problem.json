@@ -1,0 +1,143 @@
+{
+  "id": "initials",
+  "title": "Initials",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Loops"
+  ],
+  "summary": "Turn each first and last name into its two-letter initials.",
+  "description": "You are given a list of names for a fundraiser, but you need to keep the names relatively anonymous. Given a list of first and last names, take the first letter from each name to create initials and output them as a space-separated string.",
+  "input_format": "The first line contains an integer N. The next N lines each contain a first name and a last name separated by a space.",
+  "output_format": "One line containing the initials separated by spaces.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Use split() on each name line to separate the first name from the last name.",
+    "Indexing a word with [0] gives its first letter.",
+    "Collect each pair of initials in a list, then join the list with spaces for the final line."
+  ],
+  "method": {
+    "name": "initials",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Take the first letter of each part",
+    "heading": "Split each name, then take its first letters",
+    "body": "Each line contains two words. Splitting the line gives you the first name and the last name separately, and the first character of each word is one initial. Repeat this for every name and print the initials together on one line.",
+    "steps": [
+      {
+        "label": "Read the count",
+        "code": "n = int(input())",
+        "detail": "The first line tells you how many names will follow."
+      },
+      {
+        "label": "Repeat for each name",
+        "code": "for _ in range(n):",
+        "detail": "Use a loop so you read exactly n name lines."
+      },
+      {
+        "label": "Split one name",
+        "code": "parts = input().split()",
+        "detail": "Splitting on spaces gives the first name and the last name as separate parts."
+      },
+      {
+        "label": "Take the first letters",
+        "code": "parts[0][0]",
+        "detail": "The first character of the first part is the first initial. Use the same idea for the last part."
+      },
+      {
+        "label": "Print the result",
+        "code": "print(\" \".join(initials))",
+        "detail": "Join the collected initials with spaces to print them on one line."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "split-string",
+      "title": "Split a string",
+      "summary": "Split a line on spaces to get separate words."
+    },
+    {
+      "id": "index-first-character",
+      "title": "Get the first character",
+      "summary": "Use index 0 to take the first letter of a word."
+    },
+    {
+      "id": "join-with-spaces",
+      "title": "Join words with spaces",
+      "summary": "Use join to print a list as one space-separated line."
+    }
+  ],
+  "flow": [
+    "Read the number of names",
+    "For each name, split it into first and last parts",
+    "Take the first letter of each part",
+    "Print all initials separated by spaces"
+  ],
+  "examples": [
+    {
+      "input": "3\nNick Dunburry\nTommy Newborne\nDavid James\n",
+      "output": "ND TN DJ\n",
+      "explanation": "Nick Dunburry gives ND, Tommy Newborne gives TN, and David James gives DJ."
+    },
+    {
+      "input": "2\nAlice Smith\nBob Jones\n",
+      "output": "AS BJ\n",
+      "explanation": "Alice Smith gives AS and Bob Jones gives BJ."
+    }
+  ],
+  "starter_code": "# Read the number of names\nn = int(input())\ninitials = []\nfor _ in range(n):\n    # TODO: read one full name and collect its initials\n    pass\nprint(\" \".join(initials))\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "3\nNick Dunburry\nTommy Newborne\nDavid James\n",
+      "expected": "ND TN DJ\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "2\nAlice Smith\nBob Jones\n",
+      "expected": "AS BJ\n"
+    },
+    {
+      "name": "single_name",
+      "visibility": "hidden",
+      "input": "1\nEmma Wilson\n",
+      "expected": "EW\n"
+    },
+    {
+      "name": "empty_list",
+      "visibility": "hidden",
+      "input": "0\n",
+      "expected": "\n"
+    },
+    {
+      "name": "many_names",
+      "visibility": "hidden",
+      "input": "5\nLiam Brown\nOlivia Davis\nNoah Miller\nAva Garcia\nMason Lee\n",
+      "expected": "LB OD NM AG ML\n"
+    },
+    {
+      "name": "repeated_initials",
+      "visibility": "hidden",
+      "input": "3\nSam Stone\nSara Scott\nTom Taylor\n",
+      "expected": "SS SS TT\n"
+    },
+    {
+      "name": "long_names",
+      "visibility": "hidden",
+      "input": "2\nAlexander Hamilton\nElizabeth Bennet\n",
+      "expected": "AH EB\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

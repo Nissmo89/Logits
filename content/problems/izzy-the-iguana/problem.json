@@ -1,0 +1,169 @@
+{
+  "id": "izzy-the-iguana",
+  "title": "Izzy the Iguana",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Loops",
+    "Conditionals"
+  ],
+  "summary": "Add up snack points to see if Izzy will come down from the tree.",
+  "description": "Your pet iguana Izzy is up in a tree and will come down if you bring enough snacks. You need at least 10 snack points in total. Lettuce is worth 5 points, Carrot is worth 4 points, Mango is worth 9 points, and Cheeseburger is worth 0 points. Read a line of snack names separated by spaces, add up their points, and print the correct message.",
+  "input_format": "One line containing snack names separated by spaces. Snack names are Lettuce, Carrot, Mango, and Cheeseburger. There may be any number of snacks, they may repeat, and the line may be empty.",
+  "output_format": "Print Come on Down! if the total points are at least 10. Otherwise print Time to wait.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Split the input line into a list of snack names first.",
+    "Keep a running total and add different points for each snack name.",
+    "Cheeseburger adds 0 points, so it does not change the total.",
+    "After checking every snack, compare the total with 10."
+  ],
+  "method": {
+    "name": "izzy_the_iguana",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Add up the snack points",
+    "heading": "Total the points, then compare to 10",
+    "body": "Each snack adds a different number of points. Go through the snacks one by one, keep a running total, and check at the end whether the total reaches 10.",
+    "steps": [
+      {
+        "label": "Read the snacks",
+        "code": "snacks = input().split()",
+        "detail": "Split the line into a list of snack names."
+      },
+      {
+        "label": "Start the total",
+        "code": "total = 0",
+        "detail": "Begin with zero points before checking any snacks."
+      },
+      {
+        "label": "Check each snack",
+        "code": "for snack in snacks:",
+        "detail": "Look at one snack at a time in the list."
+      },
+      {
+        "label": "Add points for a match",
+        "code": "total += 9",
+        "detail": "When a snack matches a known name, add its point value to the total. Mango adds 9, Lettuce adds 5, Carrot adds 4, and Cheeseburger adds 0."
+      },
+      {
+        "label": "Compare the total",
+        "code": "if total >= 10:",
+        "detail": "After the loop, print Come on Down! when the total is at least 10, otherwise print Time to wait."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "split-input",
+      "title": "Split input into words",
+      "summary": "Use split() to turn one line of text into a list of words."
+    },
+    {
+      "id": "accumulate-total",
+      "title": "Accumulate a total",
+      "summary": "Keep a running total while looping through items and adding values."
+    },
+    {
+      "id": "compare-total",
+      "title": "Compare a total to a target",
+      "summary": "Check whether an accumulated value reaches a required threshold."
+    }
+  ],
+  "flow": [
+    "Read the snack names from one line",
+    "Add the points for each snack to a running total",
+    "Compare the total with 10",
+    "Print Come on Down! or Time to wait"
+  ],
+  "examples": [
+    {
+      "input": "Mango Cheeseburger Carrot\n",
+      "output": "Come on Down!\n",
+      "explanation": "Mango is 9 points, Cheeseburger is 0 points, and Carrot is 4 points, for a total of 13 points."
+    },
+    {
+      "input": "Lettuce Carrot\n",
+      "output": "Time to wait\n",
+      "explanation": "Lettuce is 5 points and Carrot is 4 points, for a total of 9 points, which is less than 10."
+    }
+  ],
+  "starter_code": "snacks = input().split()\ntotal = 0\n\n# TODO: Add points for each snack.\n# Lettuce = 5, Carrot = 4, Mango = 9, Cheeseburger = 0\n# Print \"Come on Down!\" if total is at least 10, otherwise print \"Time to wait\".\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "Mango Cheeseburger Carrot\n",
+      "expected": "Come on Down!\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "Lettuce Carrot\n",
+      "expected": "Time to wait\n"
+    },
+    {
+      "name": "exactly_ten",
+      "visibility": "hidden",
+      "input": "Lettuce Lettuce\n",
+      "expected": "Come on Down!\n"
+    },
+    {
+      "name": "just_below_ten",
+      "visibility": "hidden",
+      "input": "Mango\n",
+      "expected": "Time to wait\n"
+    },
+    {
+      "name": "only_cheeseburgers",
+      "visibility": "hidden",
+      "input": "Cheeseburger Cheeseburger Cheeseburger\n",
+      "expected": "Time to wait\n"
+    },
+    {
+      "name": "empty_input",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "Time to wait\n"
+    },
+    {
+      "name": "repeated_carrots",
+      "visibility": "hidden",
+      "input": "Carrot Carrot Carrot\n",
+      "expected": "Come on Down!\n"
+    },
+    {
+      "name": "single_lettuce",
+      "visibility": "hidden",
+      "input": "Lettuce\n",
+      "expected": "Time to wait\n"
+    },
+    {
+      "name": "mango_and_cheeseburger",
+      "visibility": "hidden",
+      "input": "Mango Cheeseburger\n",
+      "expected": "Time to wait\n"
+    },
+    {
+      "name": "exactly_ten_with_cheeseburger",
+      "visibility": "hidden",
+      "input": "Cheeseburger Lettuce Lettuce\n",
+      "expected": "Come on Down!\n"
+    },
+    {
+      "name": "large_total",
+      "visibility": "hidden",
+      "input": "Mango Mango Lettuce\n",
+      "expected": "Come on Down!\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

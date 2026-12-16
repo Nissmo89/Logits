@@ -1,0 +1,19 @@
+/* Welcome-only treatment: the only page with an animated symbol field. */
+.welcome-backdrop {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.welcome-shell { background: var(--bg); }
+.welcome-topbar, .welcome-hero, .hero-demo {
+  background: color-mix(in srgb, var(--solid) 88%, transparent);
+}
+.welcome-main { position: relative; z-index: 1; }
+.welcome-topbar { position: relative; z-index: 2; }
+
+@supports not (background: color-mix(in srgb, black, white)) {
+  .welcome-topbar, .welcome-hero, .hero-demo { background: var(--solid); }
+}

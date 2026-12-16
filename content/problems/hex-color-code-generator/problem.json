@@ -1,0 +1,156 @@
+{
+  "id": "hex-color-code-generator",
+  "title": "Hex Color Code Generator",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Math",
+    "Formatting"
+  ],
+  "summary": "Convert red, green, and blue values into a six-digit hex color code.",
+  "description": "Read three integers, one on each line, for the red, green, and blue values of a color. Each value is from 0 to 255. Print the hex color code for the color: a # symbol followed by two lowercase hexadecimal digits for red, then two for green, then two for blue. Values below 16 must still be written with a leading zero so each color always uses two digits.",
+  "input_format": "Three lines, each containing one integer from 0 to 255. The first line is red, the second line is green, and the third line is blue.",
+  "output_format": "One line with # followed by six lowercase hexadecimal digits, two digits for each of red, green, and blue.",
+  "estimated_minutes": 15,
+  "hints": [
+    "Each RGB value needs exactly two hex digits, even when the value is below 16.",
+    "Think about padding a one-digit hex result with a leading zero.",
+    "Build the answer in order: #, red, green, blue."
+  ],
+  "method": {
+    "name": "hex_color_code_generator",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Two hex digits per color",
+    "heading": "Pad each RGB value to two digits",
+    "body": "A hex color code writes each RGB value as exactly two hexadecimal digits. Hexadecimal uses digits 0 to 9 and letters a to f, so 255 becomes ff and 16 becomes 10. The key detail is padding: a value such as 5 must become 05, not just 5, or the code will be the wrong length and the colors will shift.",
+    "steps": [
+      {
+        "label": "Read the three values",
+        "code": "red = int(input())",
+        "detail": "Read red on the first line, then read green and blue on the next two lines in the same way."
+      },
+      {
+        "label": "Format one value",
+        "code": "red_hex = format(red, \"02x\")",
+        "detail": "02x means lowercase hex padded to two digits, so 5 becomes 05 and 255 becomes ff."
+      },
+      {
+        "label": "Repeat for green and blue",
+        "code": "green_hex = format(green, \"02x\")",
+        "detail": "Use the same two-digit format for green and blue so every color keeps its place in the code."
+      },
+      {
+        "label": "Join and print",
+        "code": "print(\"#\" + red_hex + green_hex + blue_hex)",
+        "detail": "Put # first, then the red, green, and blue parts in order, and print the result on one line."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "hex-numbers",
+      "title": "Hexadecimal numbers",
+      "summary": "Read values in base 16, where digits run from 0 to 9 and then a to f."
+    },
+    {
+      "id": "zero-padding",
+      "title": "Zero padding",
+      "summary": "Pad a short result with a leading zero so it always has the required width."
+    },
+    {
+      "id": "string-building",
+      "title": "Build a string",
+      "summary": "Join small pieces in order to form the final output."
+    }
+  ],
+  "flow": [
+    "Read red, green, and blue on separate lines",
+    "Convert each value to two lowercase hex digits",
+    "Join the parts after # in red, green, blue order",
+    "Print the hex color code"
+  ],
+  "examples": [
+    {
+      "input": "100\n200\n233\n",
+      "output": "#64c8e9\n",
+      "explanation": "100 is 64 in hex, 200 is c8, and 233 is e9, so the code is #64c8e9."
+    },
+    {
+      "input": "16\n32\n161\n",
+      "output": "#1020a1\n",
+      "explanation": "16 is 10 in hex, 32 is 20, and 161 is a1, so the code is #1020a1."
+    },
+    {
+      "input": "0\n5\n255\n",
+      "output": "#0005ff\n",
+      "explanation": "Values below 16 still need two digits, so 0 becomes 00 and 5 becomes 05, while 255 becomes ff."
+    }
+  ],
+  "starter_code": "red = int(input())\ngreen = int(input())\nblue = int(input())\n\n# TODO: Convert each value to two hex digits and print the code.\n# For example, 100, 200, and 233 should print #64c8e9.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "100\n200\n233\n",
+      "expected": "#64c8e9\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "16\n32\n161\n",
+      "expected": "#1020a1\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "0\n5\n255\n",
+      "expected": "#0005ff\n"
+    },
+    {
+      "name": "all_zero",
+      "visibility": "hidden",
+      "input": "0\n0\n0\n",
+      "expected": "#000000\n"
+    },
+    {
+      "name": "all_max",
+      "visibility": "hidden",
+      "input": "255\n255\n255\n",
+      "expected": "#ffffff\n"
+    },
+    {
+      "name": "primary_red",
+      "visibility": "hidden",
+      "input": "255\n0\n0\n",
+      "expected": "#ff0000\n"
+    },
+    {
+      "name": "hex_letters",
+      "visibility": "hidden",
+      "input": "171\n205\n239\n",
+      "expected": "#abcdef\n"
+    },
+    {
+      "name": "rollover_boundary",
+      "visibility": "hidden",
+      "input": "15\n16\n17\n",
+      "expected": "#0f1011\n"
+    },
+    {
+      "name": "small_values",
+      "visibility": "hidden",
+      "input": "10\n11\n12\n",
+      "expected": "#0a0b0c\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

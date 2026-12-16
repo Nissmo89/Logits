@@ -1,0 +1,145 @@
+{
+  "id": "land-ho",
+  "title": "Land Ho",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math",
+    "Integer Division"
+  ],
+  "summary": "Calculate how long you will wait for the ferry boat to reach the beach.",
+  "description": "You are on a large ship and have put down anchor near a beautiful beach. A small boat ferries passengers back and forth to shore, and you are waiting in line for it. The boat can carry 20 people at a time, and each trip to shore takes 10 minutes each way. Given the total number of people ahead of you in line, determine how many minutes you will wait until you are standing on the beach.",
+  "input_format": "One integer on a single line: the total number of people ahead of you in line.",
+  "output_format": "One integer on a single line: the number of minutes you will wait until you are standing on the beach.",
+  "estimated_minutes": 5,
+  "hints": [
+    "Think about groups of 20 people ahead of you. How many complete groups are there?",
+    "Each complete boat ahead of you adds a trip to shore and a trip back.",
+    "Your own trip to the beach still takes 10 minutes, even if nobody is ahead of you."
+  ],
+  "method": {
+    "name": "land_ho",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Think in full boatloads",
+    "heading": "Count the full boats ahead of you",
+    "body": "The boat carries 20 people and takes 10 minutes each way. People ahead of you fill full boats first. Each full boat before you means the boat must go to shore and come back before your trip, while your own trip to the beach always takes 10 minutes.",
+    "steps": [
+      {
+        "label": "Read the line",
+        "code": "people_ahead = int(input())",
+        "detail": "Read the number of people ahead of you as an integer."
+      },
+      {
+        "label": "Count full boats",
+        "code": "full_boats = people_ahead // 20",
+        "detail": "Integer division counts only complete groups of 20 people ahead of you."
+      },
+      {
+        "label": "Add the round trips",
+        "code": "extra_minutes = full_boats * 20",
+        "detail": "Each earlier full boat needs 10 minutes to shore and 10 minutes back, so 20 minutes per full boat."
+      },
+      {
+        "label": "Add your trip",
+        "code": "wait_minutes = extra_minutes + 10",
+        "detail": "Add your own 10-minute trip to the beach to the extra time."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "integer-division",
+      "title": "Integer division",
+      "summary": "Use // to count complete groups of a fixed size."
+    },
+    {
+      "id": "arithmetic",
+      "title": "Arithmetic",
+      "summary": "Multiply and add trip times to get the total wait."
+    }
+  ],
+  "flow": [
+    "Read the number of people ahead of you",
+    "Count the full boat trips before you",
+    "Add the round-trip time for each earlier trip",
+    "Add your own 10-minute trip and print the result"
+  ],
+  "examples": [
+    {
+      "input": "15\n",
+      "output": "10\n",
+      "explanation": "You are the 16th person in line, so you fit on the first boat. Your trip to the beach takes 10 minutes."
+    },
+    {
+      "input": "20\n",
+      "output": "30\n",
+      "explanation": "20 people ahead fill the first boat. It takes 10 minutes to shore and 10 minutes back, then your own 10-minute trip makes 30 minutes in total."
+    }
+  ],
+  "starter_code": "people_ahead = int(input())\n# TODO: Work out how many full boats leave before you\n# TODO: Print the total wait time in minutes\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "15\n",
+      "expected": "10\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "20\n",
+      "expected": "30\n"
+    },
+    {
+      "name": "hidden_zero_ahead",
+      "visibility": "hidden",
+      "input": "0\n",
+      "expected": "10\n"
+    },
+    {
+      "name": "hidden_one_ahead",
+      "visibility": "hidden",
+      "input": "1\n",
+      "expected": "10\n"
+    },
+    {
+      "name": "hidden_last_seat_first_boat",
+      "visibility": "hidden",
+      "input": "19\n",
+      "expected": "10\n"
+    },
+    {
+      "name": "hidden_last_seat_second_boat",
+      "visibility": "hidden",
+      "input": "39\n",
+      "expected": "30\n"
+    },
+    {
+      "name": "hidden_third_boat_start",
+      "visibility": "hidden",
+      "input": "40\n",
+      "expected": "50\n"
+    },
+    {
+      "name": "hidden_45_ahead",
+      "visibility": "hidden",
+      "input": "45\n",
+      "expected": "50\n"
+    },
+    {
+      "name": "hidden_large_line",
+      "visibility": "hidden",
+      "input": "100\n",
+      "expected": "110\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

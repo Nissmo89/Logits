@@ -1,0 +1,162 @@
+{
+  "id": "duty-free",
+  "title": "Duty free",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Floats",
+    "Conditionals",
+    "Math"
+  ],
+  "summary": "Check if any souvenir costs more than $20 after converting Euros to US dollars.",
+  "description": "You bought souvenirs priced in Euros at a duty free store and did not want to spend more than 20 US Dollars on any single item. The conversion rate is 1.1 US Dollars for 1 Euro. Check every item: if any item costs more than $20 in US dollars, print Back to the store. Otherwise, print On to the terminal.",
+  "input_format": "One line containing the prices in Euros separated by spaces, for example: 18 15.50 2 14",
+  "output_format": "One line: On to the terminal if every item is $20 or less in US dollars, otherwise Back to the store.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Only the most expensive item matters for the $20 limit.",
+    "Multiply the highest price in Euros by 1.1 to get US dollars."
+  ],
+  "method": {
+    "name": "duty_free",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Convert before you compare",
+    "heading": "Check the most expensive item",
+    "body": "Prices are given in Euros, but your limit is in US dollars. Convert the highest price first, then compare that amount with 20. If it is over the limit, at least one item is too expensive.",
+    "steps": [
+      {
+        "label": "Read prices",
+        "code": "prices = list(map(float, input().split()))",
+        "detail": "Read all the Euro prices from one line as floating-point numbers."
+      },
+      {
+        "label": "Find the highest price",
+        "code": "highest = max(prices)",
+        "detail": "The most expensive item decides whether you stayed within the limit."
+      },
+      {
+        "label": "Convert to US dollars",
+        "code": "highest_usd = highest * 1.1",
+        "detail": "Multiply the highest Euro price by 1.1 to get its price in US dollars."
+      },
+      {
+        "label": "Compare with the limit",
+        "code": "if highest_usd > 20:",
+        "detail": "If the converted price is greater than 20, print the return message; otherwise print the terminal message."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-float-list",
+      "title": "Read a list of floats",
+      "summary": "Read space-separated decimal numbers from one line with map(float, ...)."
+    },
+    {
+      "id": "find-maximum",
+      "title": "Find the maximum",
+      "summary": "Use max() to find the largest value in a list."
+    },
+    {
+      "id": "conditional-check",
+      "title": "Conditional check",
+      "summary": "Use an if statement to choose between two messages based on a comparison."
+    }
+  ],
+  "flow": [
+    "Read the prices in Euros",
+    "Find the most expensive item",
+    "Convert its price to US dollars",
+    "Compare it with the $20 limit and print the message"
+  ],
+  "examples": [
+    {
+      "input": "18 15.50 2 14\n",
+      "output": "On to the terminal\n",
+      "explanation": "The most expensive item is 18 Euros, which is 19.80 US dollars, so it is within the limit."
+    },
+    {
+      "input": "10 25 5\n",
+      "output": "Back to the store\n",
+      "explanation": "The 25 Euro item costs 27.50 US dollars, which is over the $20 limit."
+    }
+  ],
+  "starter_code": "# Read the prices in Euros from one line\nprices = list(map(float, input().split()))\n\n# TODO: Convert the most expensive price to US dollars\n# and print the correct message\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "18 15.50 2 14\n",
+      "expected": "On to the terminal\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "10 25 5\n",
+      "expected": "Back to the store\n"
+    },
+    {
+      "name": "single_under",
+      "visibility": "hidden",
+      "input": "5\n",
+      "expected": "On to the terminal\n"
+    },
+    {
+      "name": "single_over",
+      "visibility": "hidden",
+      "input": "20\n",
+      "expected": "Back to the store\n"
+    },
+    {
+      "name": "just_under_limit",
+      "visibility": "hidden",
+      "input": "18.18\n",
+      "expected": "On to the terminal\n"
+    },
+    {
+      "name": "just_over_limit",
+      "visibility": "hidden",
+      "input": "18.19\n",
+      "expected": "Back to the store\n"
+    },
+    {
+      "name": "all_small",
+      "visibility": "hidden",
+      "input": "1 2 3 4\n",
+      "expected": "On to the terminal\n"
+    },
+    {
+      "name": "last_item_over",
+      "visibility": "hidden",
+      "input": "2 3 19\n",
+      "expected": "Back to the store\n"
+    },
+    {
+      "name": "first_item_over",
+      "visibility": "hidden",
+      "input": "30 1 1\n",
+      "expected": "Back to the store\n"
+    },
+    {
+      "name": "decimal_prices",
+      "visibility": "hidden",
+      "input": "17.5 16.25 0.99\n",
+      "expected": "On to the terminal\n"
+    },
+    {
+      "name": "zero_price",
+      "visibility": "hidden",
+      "input": "0\n",
+      "expected": "On to the terminal\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

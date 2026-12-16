@@ -1,0 +1,156 @@
+{
+  "id": "primitive-operators",
+  "title": "Primitive Operators",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Arithmetic",
+    "Operators"
+  ],
+  "summary": "Add the minutes spent on three subjects and print the total as hours and remaining minutes.",
+  "description": "A student spends time on homework for math, history, and geometry. Each time is given in minutes. Add the three times together, then convert the total into whole hours and leftover minutes. Print the hours on the first line and the remaining minutes on the second line. One hour is 60 minutes.",
+  "input_format": "Three lines, each containing one integer: the minutes spent on math, then history, then geometry.",
+  "output_format": "Two lines: the total whole hours on the first line, and the remaining minutes on the second line.",
+  "estimated_minutes": 10,
+  "hints": [
+    "First add the three minute values together to get the total time.",
+    "There are 60 minutes in one hour. Think about how dividing the total by 60 can give whole hours.",
+    "The % operator gives the remainder after division, which can give the leftover minutes."
+  ],
+  "method": {
+    "name": "primitive_operators",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Convert minutes to hours",
+    "heading": "Add the minutes, then split by 60",
+    "body": "Start by reading each subject time as a whole number. Adding them gives the total minutes. Because one hour has 60 minutes, integer division by 60 counts the whole hours, and the remainder after that division is the minutes that are left over.",
+    "steps": [
+      {
+        "label": "Read math minutes",
+        "code": "math = int(input())",
+        "detail": "Read the first line and store the math homework time."
+      },
+      {
+        "label": "Read the other subjects",
+        "code": "history = int(input())",
+        "detail": "Read the next line for history, then read one more line the same way for geometry."
+      },
+      {
+        "label": "Add the times",
+        "code": "total = math + history + geometry",
+        "detail": "Add all three minute values to get the total homework time."
+      },
+      {
+        "label": "Find whole hours",
+        "code": "hours = total // 60",
+        "detail": "Integer division by 60 gives how many complete hours fit in the total."
+      },
+      {
+        "label": "Find leftover minutes",
+        "code": "minutes = total % 60",
+        "detail": "The % operator gives the remainder, which is the minutes left after whole hours. Print hours first, then minutes, each on its own line."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-three-lines",
+      "title": "Read three lines of input",
+      "summary": "Use int(input()) once for each subject's minutes."
+    },
+    {
+      "id": "integer-division",
+      "title": "Integer division",
+      "summary": "Divide by 60 to count whole hours, ignoring leftover minutes."
+    },
+    {
+      "id": "modulo-operator",
+      "title": "Modulo operator",
+      "summary": "Use % 60 to find the minutes left after whole hours are removed."
+    }
+  ],
+  "flow": [
+    "Read minutes for math, history, and geometry",
+    "Add the three values to get total minutes",
+    "Divide total by 60 for whole hours",
+    "Find remainder after dividing by 60 for leftover minutes",
+    "Print hours and minutes on separate lines"
+  ],
+  "examples": [
+    {
+      "input": "35\n40\n39\n",
+      "output": "1\n54\n",
+      "explanation": "The total is 35 + 40 + 39 = 114 minutes, which is 1 hour and 54 minutes."
+    },
+    {
+      "input": "45\n30\n15\n",
+      "output": "1\n30\n",
+      "explanation": "The total is 45 + 30 + 15 = 90 minutes, which is 1 hour and 30 minutes."
+    }
+  ],
+  "starter_code": "math = int(input())\nhistory = int(input())\ngeometry = int(input())\n\n# TODO: Add the three times, then print the total hours\n# and the remaining minutes, each on its own line.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "35\n40\n39\n",
+      "expected": "1\n54\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "45\n30\n15\n",
+      "expected": "1\n30\n"
+    },
+    {
+      "name": "all_zero",
+      "visibility": "hidden",
+      "input": "0\n0\n0\n",
+      "expected": "0\n0\n"
+    },
+    {
+      "name": "under_one_hour",
+      "visibility": "hidden",
+      "input": "10\n15\n5\n",
+      "expected": "0\n30\n"
+    },
+    {
+      "name": "exactly_one_hour",
+      "visibility": "hidden",
+      "input": "20\n20\n20\n",
+      "expected": "1\n0\n"
+    },
+    {
+      "name": "just_over_one_hour",
+      "visibility": "hidden",
+      "input": "30\n20\n11\n",
+      "expected": "1\n1\n"
+    },
+    {
+      "name": "large_values",
+      "visibility": "hidden",
+      "input": "120\n180\n240\n",
+      "expected": "9\n0\n"
+    },
+    {
+      "name": "large_with_remainder",
+      "visibility": "hidden",
+      "input": "101\n102\n103\n",
+      "expected": "5\n6\n"
+    },
+    {
+      "name": "single_subject_59",
+      "visibility": "hidden",
+      "input": "59\n0\n0\n",
+      "expected": "0\n59\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

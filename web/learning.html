@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logits</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/vendor/codemirror/codemirror.min.css">
+  <link rel="stylesheet" href="/logits-fonts.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/professional.css">
+</head>
+<body data-page="learning">
+<div id="learningView" class="hidden">
+    <header class="header">
+      <div class="brand-group">
+        <a class="brand" href="#" id="brandHomeLearning" aria-label="Logits home">
+          <span class="brand-mark">L</span>
+          <span>logits<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="topnav" aria-label="Main navigation">
+          <button class="nav-item" id="problemsNavFromLearning">Problems</button>
+          <button class="nav-item active" id="learningNavActive" aria-current="page">Learning path</button>
+        </nav>
+      </div>
+      <div class="controls">
+        <button type="button" class="icon-btn" id="themeToggleLearning" title="Toggle dark/light theme" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="learning-shell">
+      <div class="learning-intro">
+        <div class="section-label" style="margin-top:0;">Your learning path</div>
+        <h1>Build your logic, one idea at a time.</h1>
+        <p>Learn each pattern, then apply it.</p>
+      </div>
+      <div class="path-section-head">
+        <div>
+          <div id="topicCount" class="section-label" style="margin:0;">Foundations · 4 topics</div>
+          <h2>Working with numbers</h2>
+        </div>
+        <span class="path-progress">0 of 4 explored</span>
+      </div>
+      <div id="topicCards" class="topic-cards"></div>
+      <button type="button" id="backToProblem" class="btn btn-accent">Go to the practice problem →</button>
+    </main>
+  </div>
+<div id="toast" class="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
+

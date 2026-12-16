@@ -1,0 +1,178 @@
+{
+  "id": "check-leap-year",
+  "title": "Check leap year",
+  "difficulty": "Easy",
+  "category": "Number-Based",
+  "tags": [
+    "Math",
+    "Modulo",
+    "Conditionals"
+  ],
+  "summary": "Check whether a given year is a leap year using divisibility rules.",
+  "description": "Given a year, check whether it is a leap year. A year is a leap year if it is divisible by 400. A year that is divisible by 100 but not by 400 is not a leap year. Otherwise, a year divisible by 4 is a leap year. All other years are not leap years. Print Leap year if the year is a leap year, otherwise print Not a leap year.",
+  "input_format": "One line containing a single positive integer year.",
+  "output_format": "One line containing Leap year if the year is a leap year, otherwise Not a leap year.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Use the % operator to check divisibility.",
+    "Check the divisible-by-400 rule before the divisible-by-100 rule.",
+    "A year divisible by 100 needs special attention."
+  ],
+  "method": {
+    "name": "check_leap_year",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Check divisibility in the right order",
+    "heading": "A leap year depends on three divisibility checks",
+    "body": "Leap year rules have an exception for century years. Checking the largest divisor first helps you apply the rules in the correct order.",
+    "steps": [
+      {
+        "label": "Read the year",
+        "code": "year = int(input())",
+        "detail": "Read the single integer year from standard input."
+      },
+      {
+        "label": "Check divisible by 400",
+        "code": "year % 400 == 0",
+        "detail": "If true, the year is a leap year, even if it is a century year."
+      },
+      {
+        "label": "Check divisible by 100",
+        "code": "year % 100 == 0",
+        "detail": "If true but not divisible by 400, the year is not a leap year."
+      },
+      {
+        "label": "Check divisible by 4",
+        "code": "year % 4 == 0",
+        "detail": "If true and not divisible by 100, the year is a leap year."
+      },
+      {
+        "label": "Print the result",
+        "code": "print(\"Leap year\")",
+        "detail": "Print Leap year for a leap year and Not a leap year otherwise, using the exact words from the output format."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "modulo-operator",
+      "title": "Modulo operator",
+      "summary": "Use % to find the remainder after division and test divisibility."
+    },
+    {
+      "id": "conditional-logic",
+      "title": "Conditional logic",
+      "summary": "Use if, elif, and else to choose different outputs for different cases."
+    },
+    {
+      "id": "order-of-checks",
+      "title": "Order of checks",
+      "summary": "Check special cases before general cases so exceptions are handled correctly."
+    }
+  ],
+  "flow": [
+    "Read the year",
+    "Check divisibility by 400, then by 100, then by 4",
+    "Print Leap year or Not a leap year"
+  ],
+  "examples": [
+    {
+      "input": "2024\n",
+      "output": "Leap year\n",
+      "explanation": "2024 is divisible by 4 but not by 100, so it is a leap year."
+    },
+    {
+      "input": "2023\n",
+      "output": "Not a leap year\n",
+      "explanation": "2023 is not divisible by 4, so it is not a leap year."
+    },
+    {
+      "input": "2000\n",
+      "output": "Leap year\n",
+      "explanation": "2000 is divisible by 400, so it is a leap year even though it is a century year."
+    }
+  ],
+  "starter_code": "year = int(input())\n\n# TODO: Check the leap year rules and print the result\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "2024\n",
+      "expected": "Leap year\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "2023\n",
+      "expected": "Not a leap year\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "2000\n",
+      "expected": "Leap year\n"
+    },
+    {
+      "name": "divisible_by_100_not_400",
+      "visibility": "hidden",
+      "input": "1900\n",
+      "expected": "Not a leap year\n"
+    },
+    {
+      "name": "divisible_by_400",
+      "visibility": "hidden",
+      "input": "2400\n",
+      "expected": "Leap year\n"
+    },
+    {
+      "name": "divisible_by_4_not_100",
+      "visibility": "hidden",
+      "input": "2020\n",
+      "expected": "Leap year\n"
+    },
+    {
+      "name": "not_divisible_by_4",
+      "visibility": "hidden",
+      "input": "2019\n",
+      "expected": "Not a leap year\n"
+    },
+    {
+      "name": "century_year_2100",
+      "visibility": "hidden",
+      "input": "2100\n",
+      "expected": "Not a leap year\n"
+    },
+    {
+      "name": "small_year_4",
+      "visibility": "hidden",
+      "input": "4\n",
+      "expected": "Leap year\n"
+    },
+    {
+      "name": "small_year_1",
+      "visibility": "hidden",
+      "input": "1\n",
+      "expected": "Not a leap year\n"
+    },
+    {
+      "name": "year_100",
+      "visibility": "hidden",
+      "input": "100\n",
+      "expected": "Not a leap year\n"
+    },
+    {
+      "name": "year_400",
+      "visibility": "hidden",
+      "input": "400\n",
+      "expected": "Leap year\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

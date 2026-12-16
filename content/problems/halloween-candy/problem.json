@@ -1,0 +1,149 @@
+{
+  "id": "halloween-candy",
+  "title": "Halloween Candy",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math",
+    "Percentage"
+  ],
+  "summary": "Calculate the rounded-up percentage chance of pulling a dollar bill from your trick-or-treat bag.",
+  "description": "You go trick or treating with a friend. All but three of the houses you visit give out candy: one house gives out a toothbrush and two houses give out dollar bills. Given the total number of houses you visited, find the percentage chance that one random item pulled from your bag is a dollar bill. Round the percentage up to the nearest whole number.",
+  "input_format": "One line containing an integer (>= 3) representing the total number of houses you visited.",
+  "output_format": "One line containing the percentage rounded up to the nearest whole number.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Exactly two of the items in the bag are dollar bills, no matter how many houses you visited.",
+    "Turn the fraction 2 / houses into a percentage, then round the result up instead of down or to the nearest value."
+  ],
+  "method": {
+    "name": "halloween_candy",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Turn a fraction into a percent",
+    "heading": "Two dollar bills out of all houses",
+    "body": "Only two houses give dollar bills, so the chance depends on how that 2 compares to the total number of houses. Convert the fraction 2 out of houses into a percentage, then round the result up to a whole number.",
+    "steps": [
+      {
+        "label": "Import ceil",
+        "code": "from math import ceil",
+        "detail": "ceil rounds a number up to the nearest whole number."
+      },
+      {
+        "label": "Read the houses",
+        "code": "houses = int(input())",
+        "detail": "Read the total number of houses visited as an integer."
+      },
+      {
+        "label": "Calculate the percent",
+        "code": "percent = 2 / houses * 100",
+        "detail": "Two houses give dollar bills, so 2 / houses is the fraction. Multiplying by 100 turns it into a percentage."
+      },
+      {
+        "label": "Round up and print",
+        "code": "print(ceil(percent))",
+        "detail": "Round the percentage up with ceil and print the whole number."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "percentage",
+      "title": "Percentage",
+      "summary": "Convert a fraction such as 2 out of houses into a value out of 100."
+    },
+    {
+      "id": "round-up-ceil",
+      "title": "Round up with ceil",
+      "summary": "Use math.ceil to round a decimal value up to the nearest whole number."
+    }
+  ],
+  "flow": [
+    "Read the total number of houses",
+    "Calculate 2 out of houses as a percentage",
+    "Round up to the nearest whole number and print it"
+  ],
+  "examples": [
+    {
+      "input": "4\n",
+      "output": "50\n",
+      "explanation": "If you visited four houses, two would be dollars and one would be a toothbrush. A 2 in 4 chance is 50%."
+    },
+    {
+      "input": "3\n",
+      "output": "67\n",
+      "explanation": "With three houses, two are dollar bills. 2 / 3 * 100 is about 66.67, which rounds up to 67."
+    }
+  ],
+  "starter_code": "from math import ceil\n\nhouses = int(input())\n\n# Calculate the percentage chance and print it rounded up\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "4\n",
+      "expected": "50\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "3\n",
+      "expected": "67\n"
+    },
+    {
+      "name": "five_houses",
+      "visibility": "hidden",
+      "input": "5\n",
+      "expected": "40\n"
+    },
+    {
+      "name": "six_houses_rounds_up",
+      "visibility": "hidden",
+      "input": "6\n",
+      "expected": "34\n"
+    },
+    {
+      "name": "seven_houses_rounds_up",
+      "visibility": "hidden",
+      "input": "7\n",
+      "expected": "29\n"
+    },
+    {
+      "name": "ten_houses",
+      "visibility": "hidden",
+      "input": "10\n",
+      "expected": "20\n"
+    },
+    {
+      "name": "hundred_houses",
+      "visibility": "hidden",
+      "input": "100\n",
+      "expected": "2\n"
+    },
+    {
+      "name": "just_over_hundred",
+      "visibility": "hidden",
+      "input": "101\n",
+      "expected": "2\n"
+    },
+    {
+      "name": "two_hundred_houses",
+      "visibility": "hidden",
+      "input": "200\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "large_houses",
+      "visibility": "hidden",
+      "input": "1000\n",
+      "expected": "1\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

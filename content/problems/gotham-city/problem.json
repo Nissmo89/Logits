@@ -1,0 +1,155 @@
+{
+  "id": "gotham-city",
+  "title": "Gotham City",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Conditionals",
+    "If statements"
+  ],
+  "summary": "Decide whether to handle criminals alone, ask Batman for backup, or stay safe based on how many there are.",
+  "description": "You are a police officer responding to a report of criminal activity in Gotham City. Read the total number of criminals at the scene and decide what to do. If there are less than 5 criminals, print I got this! If there are 5 to 10 criminals, print Help me Batman. If there are more than 10 criminals, print Good Luck out there!",
+  "input_format": "One line containing one integer: the total number of criminals present at the scene.",
+  "output_format": "One line containing exactly one message: I got this! for less than 5 criminals, Help me Batman for 5 to 10 criminals, or Good Luck out there! for more than 10 criminals.",
+  "estimated_minutes": 5,
+  "hints": [
+    "Check the three ranges separately: less than 5, 5 to 10, and more than 10.",
+    "The boundary values 5 and 10 belong to the middle range."
+  ],
+  "method": {
+    "name": "gotham_city",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Choose with conditions",
+    "heading": "Check the number against each range",
+    "body": "The number of criminals falls into one of three ranges. Read the number once, then test which range it belongs to and print the matching message.",
+    "steps": [
+      {
+        "label": "Read the report",
+        "code": "criminals = int(input())",
+        "detail": "Read the single integer and convert it to a number you can compare."
+      },
+      {
+        "label": "Check the smallest range",
+        "code": "if criminals < 5:",
+        "detail": "For fewer than 5 criminals, print the message saying you can handle it alone."
+      },
+      {
+        "label": "Check the middle range",
+        "code": "elif criminals <= 10:",
+        "detail": "If the number is not below 5 but is 10 or less, print the message asking Batman for help."
+      },
+      {
+        "label": "Handle the largest range",
+        "code": "else:",
+        "detail": "Any remaining number is more than 10, so print the message wishing Batman good luck."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "if-statements",
+      "title": "If statements",
+      "summary": "Run different code depending on whether a condition is true."
+    },
+    {
+      "id": "compare-numbers",
+      "title": "Compare numbers",
+      "summary": "Use comparisons such as less than and less than or equal to check ranges."
+    }
+  ],
+  "flow": [
+    "Read the number of criminals",
+    "Check if the number is less than 5",
+    "Otherwise check if it is 10 or less",
+    "Print the matching message"
+  ],
+  "examples": [
+    {
+      "input": "7\n",
+      "output": "Help me Batman\n",
+      "explanation": "7 is between 5 and 10, so you and Batman should handle this together."
+    },
+    {
+      "input": "3\n",
+      "output": "I got this!\n",
+      "explanation": "3 is less than 5, so you can handle this on your own."
+    },
+    {
+      "input": "15\n",
+      "output": "Good Luck out there!\n",
+      "explanation": "15 is more than 10, so Batman should handle this on his own."
+    }
+  ],
+  "starter_code": "# Read the number of criminals\ncriminals = int(input())\n\n# TODO: Print the correct message based on the number\n# Less than 5: I got this!\n# 5 to 10: Help me Batman\n# More than 10: Good Luck out there!\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "7\n",
+      "expected": "Help me Batman\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "3\n",
+      "expected": "I got this!\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "15\n",
+      "expected": "Good Luck out there!\n"
+    },
+    {
+      "name": "zero",
+      "visibility": "hidden",
+      "input": "0\n",
+      "expected": "I got this!\n"
+    },
+    {
+      "name": "one",
+      "visibility": "hidden",
+      "input": "1\n",
+      "expected": "I got this!\n"
+    },
+    {
+      "name": "just_below_five",
+      "visibility": "hidden",
+      "input": "4\n",
+      "expected": "I got this!\n"
+    },
+    {
+      "name": "lower_boundary",
+      "visibility": "hidden",
+      "input": "5\n",
+      "expected": "Help me Batman\n"
+    },
+    {
+      "name": "upper_boundary",
+      "visibility": "hidden",
+      "input": "10\n",
+      "expected": "Help me Batman\n"
+    },
+    {
+      "name": "just_above_ten",
+      "visibility": "hidden",
+      "input": "11\n",
+      "expected": "Good Luck out there!\n"
+    },
+    {
+      "name": "large_number",
+      "visibility": "hidden",
+      "input": "100\n",
+      "expected": "Good Luck out there!\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "id": "snap-crackle-and-pop",
+  "title": "Snap, Crackle and Pop",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Conditionals",
+    "Modulo",
+    "Loops"
+  ],
+  "summary": "For six bowls, print Pop, Snap, or Crackle for each count based on divisibility by 3 and whether the number is even or odd.",
+  "description": "You have six bowls of Rice Krispies. Each bowl makes a sound based on how many Rice Krispies it contains. If the number is divisible by 3, the bowl makes a Pop sound. If the number is not divisible by 3 and is odd, it makes a Snap sound. If the number is not divisible by 3 and is even, it makes a Crackle sound. Read the six numbers and output the sound for each bowl in the same order, separated by spaces.",
+  "input_format": "Six lines, each containing one integer representing the number of Rice Krispies in one bowl.",
+  "output_format": "One line containing the six sounds separated by spaces, in the order the numbers were input.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Check divisibility by 3 before checking odd or even, because Pop takes priority.",
+    "After the divisible-by-3 check, an even number makes Crackle and the remaining odd numbers make Snap.",
+    "Collect the six sounds in order and print them separated by spaces."
+  ],
+  "method": {
+    "name": "snap_crackle_and_pop",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Check divisibility first",
+    "heading": "Pop takes priority over odd and even",
+    "body": "For each bowl, first test whether the count is divisible by 3. Only if it is not divisible by 3 do you need to decide between Snap for odd numbers and Crackle for even numbers. Keep the sounds in input order.",
+    "steps": [
+      {
+        "label": "Read each bowl",
+        "code": "number = int(input())",
+        "detail": "Read one integer per line for each of the six bowls."
+      },
+      {
+        "label": "Check for Pop",
+        "code": "if number % 3 == 0:",
+        "detail": "If the remainder after dividing by 3 is 0, the sound is Pop."
+      },
+      {
+        "label": "Check for Crackle",
+        "code": "elif number % 2 == 0:",
+        "detail": "If the number was not divisible by 3 and is even, the sound is Crackle."
+      },
+      {
+        "label": "Otherwise Snap",
+        "code": "else:",
+        "detail": "The remaining numbers are odd and not divisible by 3, so the sound is Snap."
+      },
+      {
+        "label": "Print in order",
+        "code": "print(\" \".join(sounds))",
+        "detail": "Print the six sounds separated by spaces in the order they were read."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "modulo-divisibility",
+      "title": "Modulo divisibility",
+      "summary": "Use the % operator to test whether one number divides another evenly."
+    },
+    {
+      "id": "if-elif-else",
+      "title": "If, elif, and else",
+      "summary": "Choose between Pop, Crackle, and Snap by checking conditions in priority order."
+    },
+    {
+      "id": "read-six-lines",
+      "title": "Read six lines",
+      "summary": "Read a fixed number of integer lines from input, one value at a time."
+    }
+  ],
+  "flow": [
+    "Read six integers, one per line",
+    "Check divisibility by 3 first",
+    "Otherwise check whether the number is even",
+    "Otherwise choose Snap",
+    "Print the six sounds separated by spaces"
+  ],
+  "examples": [
+    {
+      "input": "18\n5\n100\n25\n40\n24\n",
+      "output": "Pop Snap Crackle Snap Crackle Pop\n",
+      "explanation": "18 and 24 are divisible by 3, so they make Pop. The other even numbers make Crackle, and the other odd numbers make Snap."
+    },
+    {
+      "input": "3\n4\n7\n9\n10\n15\n",
+      "output": "Pop Crackle Snap Pop Crackle Pop\n",
+      "explanation": "3, 9, and 15 are divisible by 3. Of the rest, 4 and 10 are even and 7 is odd."
+    }
+  ],
+  "starter_code": "numbers = []\nfor _ in range(6):\n    numbers.append(int(input()))\n\n# TODO: For each number, choose Pop, Snap, or Crackle\n# and print the six sounds separated by spaces.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "18\n5\n100\n25\n40\n24\n",
+      "expected": "Pop Snap Crackle Snap Crackle Pop\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "3\n4\n7\n9\n10\n15\n",
+      "expected": "Pop Crackle Snap Pop Crackle Pop\n"
+    },
+    {
+      "name": "all_pop",
+      "visibility": "hidden",
+      "input": "3\n6\n9\n12\n15\n30\n",
+      "expected": "Pop Pop Pop Pop Pop Pop\n"
+    },
+    {
+      "name": "all_snap",
+      "visibility": "hidden",
+      "input": "1\n5\n7\n11\n13\n17\n",
+      "expected": "Snap Snap Snap Snap Snap Snap\n"
+    },
+    {
+      "name": "all_crackle",
+      "visibility": "hidden",
+      "input": "2\n4\n8\n10\n14\n16\n",
+      "expected": "Crackle Crackle Crackle Crackle Crackle Crackle\n"
+    },
+    {
+      "name": "zero_and_small",
+      "visibility": "hidden",
+      "input": "0\n1\n2\n3\n4\n5\n",
+      "expected": "Pop Snap Crackle Pop Crackle Snap\n"
+    },
+    {
+      "name": "large_numbers",
+      "visibility": "hidden",
+      "input": "99\n100\n101\n102\n103\n104\n",
+      "expected": "Pop Crackle Snap Pop Snap Crackle\n"
+    },
+    {
+      "name": "mixed_order",
+      "visibility": "hidden",
+      "input": "25\n24\n18\n5\n100\n40\n",
+      "expected": "Snap Pop Pop Snap Crackle Crackle\n"
+    },
+    {
+      "name": "negative_values",
+      "visibility": "hidden",
+      "input": "-3\n-4\n-5\n0\n6\n7\n",
+      "expected": "Pop Crackle Snap Pop Pop Snap\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

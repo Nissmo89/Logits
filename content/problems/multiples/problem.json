@@ -1,0 +1,184 @@
+{
+  "id": "multiples",
+  "title": "Multiples",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Loops",
+    "Math",
+    "Conditionals"
+  ],
+  "summary": "Add up every multiple of 3 or 5 below the given number, counting shared multiples only once.",
+  "description": "Given an integer n, find the sum of all positive integers below n that are multiples of 3 or multiples of 5. If a number is a multiple of both 3 and 5, count it only once. If n is 1 or less, the sum is 0.",
+  "input_format": "One integer on a single line.",
+  "output_format": "One integer: the sum of all multiples of 3 or 5 below the input number.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Start checking from 1 and stop before the given number.",
+    "A number is a multiple of 3 when number % 3 == 0. Use or to also check for 5.",
+    "Using or in one condition helps count multiples of 15 only once."
+  ],
+  "method": {
+    "name": "multiples",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Check each number below the limit",
+    "heading": "Add multiples of 3 or 5",
+    "body": "Look at every positive number that is smaller than the given number. When a number can be divided evenly by 3 or by 5, add it to a running total. Numbers such as 15 match both checks, but one combined condition adds them only once.",
+    "steps": [
+      {
+        "label": "Read the input",
+        "code": "n = int(input())",
+        "detail": "Read the given integer and store it in n."
+      },
+      {
+        "label": "Start the total",
+        "code": "total = 0",
+        "detail": "Begin with a total of 0 before checking any numbers."
+      },
+      {
+        "label": "Check numbers below n",
+        "code": "for number in range(1, n):",
+        "detail": "Visit each positive number below n. The range stops before n, so n itself is not included."
+      },
+      {
+        "label": "Test for a multiple",
+        "code": "if number % 3 == 0 or number % 5 == 0:",
+        "detail": "The % operator gives the remainder. A remainder of 0 means the number divides evenly by 3 or by 5."
+      },
+      {
+        "label": "Add matching numbers",
+        "code": "    total += number",
+        "detail": "Add the current number to the total when it passes the test."
+      },
+      {
+        "label": "Print the result",
+        "code": "print(total)",
+        "detail": "After the loop finishes, print the final sum."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "loop-below-limit",
+      "title": "Loop below a limit",
+      "summary": "Use range to visit numbers from a start value up to, but not including, an end value."
+    },
+    {
+      "id": "check-multiple",
+      "title": "Check a multiple",
+      "summary": "Use the remainder operator % to test whether one number divides another evenly."
+    },
+    {
+      "id": "accumulate-sum",
+      "title": "Accumulate a sum",
+      "summary": "Keep a running total and add selected values to it one at a time."
+    }
+  ],
+  "flow": [
+    "Read the integer",
+    "Check each positive number below it",
+    "Add multiples of 3 or 5 once",
+    "Print the total"
+  ],
+  "examples": [
+    {
+      "input": "10\n",
+      "output": "23\n",
+      "explanation": "The numbers below 10 that are multiples of 3 or 5 are 3, 5, 6 and 9. Their sum is 23."
+    },
+    {
+      "input": "20\n",
+      "output": "78\n",
+      "explanation": "The matching numbers below 20 are 3, 5, 6, 9, 10, 12, 15 and 18. Their sum is 78."
+    },
+    {
+      "input": "6\n",
+      "output": "8\n",
+      "explanation": "Only 3 and 5 are below 6 and are multiples of 3 or 5, so the sum is 8."
+    }
+  ],
+  "starter_code": "n = int(input())\n\ntotal = 0\n# TODO: Add every number below n that is a multiple of 3 or 5.\n# Remember: a number that is a multiple of both should be counted only once.\n\nprint(total)\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "10\n",
+      "expected": "23\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "20\n",
+      "expected": "78\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "6\n",
+      "expected": "8\n"
+    },
+    {
+      "name": "zero",
+      "visibility": "hidden",
+      "input": "0\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "one",
+      "visibility": "hidden",
+      "input": "1\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "negative",
+      "visibility": "hidden",
+      "input": "-5\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "first_multiple_excluded",
+      "visibility": "hidden",
+      "input": "3\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "just_above_three",
+      "visibility": "hidden",
+      "input": "4\n",
+      "expected": "3\n"
+    },
+    {
+      "name": "five_excluded",
+      "visibility": "hidden",
+      "input": "5\n",
+      "expected": "3\n"
+    },
+    {
+      "name": "fifteen_counted_once",
+      "visibility": "hidden",
+      "input": "16\n",
+      "expected": "60\n"
+    },
+    {
+      "name": "hundred",
+      "visibility": "hidden",
+      "input": "100\n",
+      "expected": "2318\n"
+    },
+    {
+      "name": "thousand",
+      "visibility": "hidden",
+      "input": "1000\n",
+      "expected": "233168\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

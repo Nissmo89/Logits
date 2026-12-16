@@ -1,0 +1,138 @@
+{
+  "id": "youtube-link-finder",
+  "title": "YouTube Link Finder",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Slicing"
+  ],
+  "summary": "Extract the 11-character video ID from the end of a YouTube link.",
+  "description": "You and your friends share YouTube links all day, and you want to keep only the video ID in your notepad to make each link shorter. The video ID is the combination of letters and numbers at the end of the link. It is 11 characters long and can contain letters, numbers, '_' or '-'. A link can use the long watch format, such as https://www.youtube.com/watch?v=RRW2aUSw5vU, or the shortened format, such as https://youtu.be/KMBBjzp5hdc. Read one YouTube link and print only its video ID.",
+  "input_format": "One line containing a YouTube URL, either in the long watch format or the shortened youtu.be format. The video ID is the last 11 characters of the line.",
+  "output_format": "One line containing only the extracted YouTube video ID.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Both link formats end with the video ID, so you do not need to parse the start of the URL.",
+    "Count the characters in the video IDs in the examples. They all have the same length.",
+    "Python slicing can take characters from the end of a string using a negative index."
+  ],
+  "method": {
+    "name": "youtube_link_finder",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Look at the end of the link",
+    "heading": "The ID is at the end",
+    "body": "Both YouTube link formats end with the video ID. Every video ID in the examples is 11 characters long and is made of letters, numbers, '_' or '-'. Keeping only the last 11 characters of the link therefore leaves just the ID, whatever format the link uses.",
+    "steps": [
+      {
+        "label": "Read the link",
+        "code": "link = input()",
+        "detail": "Read the whole URL as one line of text."
+      },
+      {
+        "label": "Slice from the end",
+        "code": "last_part = word[-3:]",
+        "detail": "A slice with a negative index counts back from the end. For any string, word[-3:] keeps only its last three characters. Use the same idea with the length of a video ID."
+      },
+      {
+        "label": "Print the ID",
+        "code": "print(video_id)",
+        "detail": "Print only the extracted video ID on its own line."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-string",
+      "title": "Read a string",
+      "summary": "Read one line of text with input()."
+    },
+    {
+      "id": "string-slicing",
+      "title": "Slice a string",
+      "summary": "Use slicing to keep only part of a string, including characters at the end."
+    },
+    {
+      "id": "negative-indexing",
+      "title": "Negative indexing",
+      "summary": "Count characters from the end of a string with negative indexes."
+    }
+  ],
+  "flow": [
+    "Read the YouTube link",
+    "Keep only the characters at the end",
+    "Print the video ID"
+  ],
+  "examples": [
+    {
+      "input": "https://www.youtube.com/watch?v=RRW2aUSw5vU\n",
+      "output": "RRW2aUSw5vU\n",
+      "explanation": "The long watch link ends with the 11-character video ID."
+    },
+    {
+      "input": "https://youtu.be/KMBBjzp5hdc\n",
+      "output": "KMBBjzp5hdc\n",
+      "explanation": "The shortened link also ends with the 11-character video ID."
+    }
+  ],
+  "starter_code": "link = input()\n# TODO: extract the video ID from the end of the link and print it\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "https://www.youtube.com/watch?v=RRW2aUSw5vU\n",
+      "expected": "RRW2aUSw5vU\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "https://youtu.be/KMBBjzp5hdc\n",
+      "expected": "KMBBjzp5hdc\n"
+    },
+    {
+      "name": "watch_with_underscore",
+      "visibility": "hidden",
+      "input": "https://www.youtube.com/watch?v=kbxkq_w51PM\n",
+      "expected": "kbxkq_w51PM\n"
+    },
+    {
+      "name": "short_with_hyphen_and_underscore",
+      "visibility": "hidden",
+      "input": "https://youtu.be/abcDEF123-_\n",
+      "expected": "abcDEF123-_\n"
+    },
+    {
+      "name": "watch_numbers_only",
+      "visibility": "hidden",
+      "input": "https://www.youtube.com/watch?v=12345678901\n",
+      "expected": "12345678901\n"
+    },
+    {
+      "name": "short_mixed_case",
+      "visibility": "hidden",
+      "input": "https://youtu.be/aBcDeFgHiJk\n",
+      "expected": "aBcDeFgHiJk\n"
+    },
+    {
+      "name": "watch_all_caps",
+      "visibility": "hidden",
+      "input": "https://www.youtube.com/watch?v=ABCDEFGHIJK\n",
+      "expected": "ABCDEFGHIJK\n"
+    },
+    {
+      "name": "short_all_lowercase",
+      "visibility": "hidden",
+      "input": "https://youtu.be/zyxwvutsrqp\n",
+      "expected": "zyxwvutsrqp\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

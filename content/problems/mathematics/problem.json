@@ -1,0 +1,168 @@
+{
+  "id": "mathematics",
+  "title": "Mathematics",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Math",
+    "Strings",
+    "Loops"
+  ],
+  "summary": "Find the first math expression that evaluates to the given answer.",
+  "description": "Given a target integer and a list of math expressions, find the first expression whose value equals the target. Expressions can use addition +, subtraction -, multiplication *, and division /, and an expression can include multiple operations. Print the 0-based index of the first matching expression, or none if no expression matches.",
+  "input_format": "First line: one integer, the target answer. Second line: a space-separated list of math expressions, for example (2+100) (5*3) (14+1).",
+  "output_format": "One line: 'index i' where i is the 0-based index of the first matching expression, or 'none' if no expression matches.",
+  "estimated_minutes": 15,
+  "hints": [
+    "Expressions are separated by spaces, so input().split() gives you one expression per list item.",
+    "Python's eval() can calculate a string like '(5*3)'. Compare its result with the target.",
+    "Stop at the first match. Later expressions that also match should be ignored."
+  ],
+  "method": {
+    "name": "mathematics",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Evaluate and compare",
+    "heading": "Check each expression in order",
+    "body": "Read the target answer, then read the line of expressions. Python can evaluate a math expression stored as text, so you can calculate each expression and compare its result with the target. Check expressions from left to right and stop at the first match. Indexes start at 0, and if no expression matches you print none.",
+    "steps": [
+      {
+        "label": "Read the target",
+        "code": "target = int(input())",
+        "detail": "The first line is the integer answer you are looking for."
+      },
+      {
+        "label": "Read the expressions",
+        "code": "expressions = input().split()",
+        "detail": "The second line holds expressions separated by spaces, so split() makes a list with one expression per item."
+      },
+      {
+        "label": "Check each expression",
+        "code": "for i, expression in enumerate(expressions):",
+        "detail": "Go from left to right and keep track of the index i, starting at 0."
+      },
+      {
+        "label": "Evaluate the expression",
+        "code": "result = eval(expression)",
+        "detail": "eval() calculates the math expression stored in the string."
+      },
+      {
+        "label": "Compare with the target",
+        "code": "if result == target:",
+        "detail": "If the result matches the target, this is the first match and its index is the answer."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "evaluate-expression",
+      "title": "Evaluate a math expression",
+      "summary": "Use eval() to calculate a math expression stored as text."
+    },
+    {
+      "id": "loop-with-index",
+      "title": "Loop with an index",
+      "summary": "Move through a list from left to right while remembering each position."
+    },
+    {
+      "id": "first-match",
+      "title": "Find the first match",
+      "summary": "Stop as soon as a value matches and report its position."
+    }
+  ],
+  "flow": [
+    "Read the target integer",
+    "Read the list of expressions",
+    "Evaluate each expression from left to right",
+    "Print the index of the first match, or none"
+  ],
+  "examples": [
+    {
+      "input": "15\n(2+100) (5*3) (14+1)\n",
+      "output": "index 1\n",
+      "explanation": "(5*3) equals 15 and is the second expression, so its index is 1."
+    },
+    {
+      "input": "10\n(2+3) (4*2) (20/2)\n",
+      "output": "index 2\n",
+      "explanation": "(20/2) equals 10 and is the third expression, so its index is 2. The earlier expressions equal 5 and 8."
+    }
+  ],
+  "starter_code": "target = int(input())\nexpressions = input().split()\n\n# TODO: Check each expression from left to right.\n# Print \"index i\" for the first match, or \"none\" if no expression matches.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "15\n(2+100) (5*3) (14+1)\n",
+      "expected": "index 1\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "10\n(2+3) (4*2) (20/2)\n",
+      "expected": "index 2\n"
+    },
+    {
+      "name": "first_match_wins",
+      "visibility": "hidden",
+      "input": "6\n(1+5) (2*3) (10-4)\n",
+      "expected": "index 0\n"
+    },
+    {
+      "name": "no_match",
+      "visibility": "hidden",
+      "input": "7\n(1+1) (2*2) (9-3)\n",
+      "expected": "none\n"
+    },
+    {
+      "name": "negative_target",
+      "visibility": "hidden",
+      "input": "-5\n(3-8) (2+2)\n",
+      "expected": "index 0\n"
+    },
+    {
+      "name": "zero_target",
+      "visibility": "hidden",
+      "input": "0\n(5-5) (1*1)\n",
+      "expected": "index 0\n"
+    },
+    {
+      "name": "division_match",
+      "visibility": "hidden",
+      "input": "4\n(10/2) (8/2) (2+2)\n",
+      "expected": "index 1\n"
+    },
+    {
+      "name": "multiple_operations",
+      "visibility": "hidden",
+      "input": "20\n(2+3*4) (5*2+10) (100-80)\n",
+      "expected": "index 1\n"
+    },
+    {
+      "name": "single_no_match",
+      "visibility": "hidden",
+      "input": "9\n(3+3)\n",
+      "expected": "none\n"
+    },
+    {
+      "name": "fractional_division_no_match",
+      "visibility": "hidden",
+      "input": "3\n(7/2) (1+1)\n",
+      "expected": "none\n"
+    },
+    {
+      "name": "empty_expressions",
+      "visibility": "hidden",
+      "input": "5\n\n",
+      "expected": "none\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "id": "text-decompressor",
+  "title": "Text decompressor",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "Parsing",
+    "Loops"
+  ],
+  "summary": "Expand each symbol in a compressed string by the count that follows it.",
+  "description": "Given a compressed string, expand it into the full text. Each symbol in the compressed string is followed by a number that says how many times that symbol should appear. For example, a2b3 expands to aabbb, and k2&4b1 expands to kk&&&&b. Symbols are letters or punctuation characters other than digits, and a count may be zero or have more than one digit.",
+  "input_format": "One line containing the compressed text. Each symbol (a letter or punctuation character, not a digit) is followed by its count as a decimal integer. The count may have more than one digit and may be zero. The line may be empty.",
+  "output_format": "One line containing the decompressed text, with each symbol repeated its count times. Print an empty line for empty input.",
+  "estimated_minutes": 15,
+  "hints": [
+    "Scan the compressed string from left to right, handling one symbol and its count at a time.",
+    "After a symbol, collect all of the digit characters that follow it before converting them to a number.",
+    "In Python, symbol * count repeats a character count times, and a count of zero adds nothing."
+  ],
+  "method": {
+    "name": "text_decompressor",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Read a symbol and its count",
+    "heading": "Expand one pair at a time",
+    "body": "Each part of the compressed text is a symbol followed by a number. If you handle one part at a time from left to right, you can build the full text by repeating each symbol the number of times that follows it.",
+    "steps": [
+      {
+        "label": "Start empty",
+        "code": "result = \"\"",
+        "detail": "Build the decompressed text in a string that starts empty."
+      },
+      {
+        "label": "Take the next symbol",
+        "code": "symbol = s[i]",
+        "detail": "The character at the current position is the symbol that will be repeated. It is not a digit."
+      },
+      {
+        "label": "Gather the digits after it",
+        "code": "while i < len(s) and s[i].isdigit():",
+        "detail": "Keep taking following characters while they are digits. Together they form the count, which may have more than one digit."
+      },
+      {
+        "label": "Convert the count",
+        "code": "count = int(digits)",
+        "detail": "Turn the collected digit characters into a whole number."
+      },
+      {
+        "label": "Repeat the symbol",
+        "code": "result += symbol * count",
+        "detail": "Adding the symbol multiplied by count appends the right number of copies. A count of zero adds nothing."
+      },
+      {
+        "label": "Move past this pair",
+        "code": "i += 1 + len(digits)",
+        "detail": "Skip the symbol and its digits so the next symbol becomes current."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "scan-string",
+      "title": "Scan a string",
+      "summary": "Move through characters from left to right while keeping track of position."
+    },
+    {
+      "id": "repeat-character",
+      "title": "Repeat a character",
+      "summary": "Use multiplication to repeat a symbol a counted number of times."
+    },
+    {
+      "id": "parse-number",
+      "title": "Parse a number from digits",
+      "summary": "Collect consecutive digit characters and convert them with int()."
+    }
+  ],
+  "flow": [
+    "Read the compressed line",
+    "Take the next symbol and the digits that follow it",
+    "Repeat the symbol count times and append it to the result",
+    "Continue until the end of the line",
+    "Print the decompressed text"
+  ],
+  "examples": [
+    {
+      "input": "k2&4b1\n",
+      "output": "kk&&&&b\n",
+      "explanation": "The letter k appears 2 times, the symbol & appears 4 times, and the letter b appears 1 time."
+    },
+    {
+      "input": "a2b3\n",
+      "output": "aabbb\n",
+      "explanation": "The letter a appears 2 times and the letter b appears 3 times."
+    }
+  ],
+  "starter_code": "# Read the compressed text from one line\ns = input()\nresult = \"\"\n# TODO: scan s, repeat each symbol by its count, and build result\nprint(result)\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "k2&4b1\n",
+      "expected": "kk&&&&b\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "a2b3\n",
+      "expected": "aabbb\n"
+    },
+    {
+      "name": "single_symbol",
+      "visibility": "hidden",
+      "input": "x1\n",
+      "expected": "x\n"
+    },
+    {
+      "name": "count_one_each",
+      "visibility": "hidden",
+      "input": "a1b1c1\n",
+      "expected": "abc\n"
+    },
+    {
+      "name": "punctuation_symbols",
+      "visibility": "hidden",
+      "input": "!3?2\n",
+      "expected": "!!!??\n"
+    },
+    {
+      "name": "repeated_symbol_separately",
+      "visibility": "hidden",
+      "input": "a2a3\n",
+      "expected": "aaaaa\n"
+    },
+    {
+      "name": "multi_digit_count",
+      "visibility": "hidden",
+      "input": "a10b2\n",
+      "expected": "aaaaaaaaaabb\n"
+    },
+    {
+      "name": "zero_count",
+      "visibility": "hidden",
+      "input": "a0b2c1\n",
+      "expected": "bbc\n"
+    },
+    {
+      "name": "mixed_case",
+      "visibility": "hidden",
+      "input": "A3a1B2\n",
+      "expected": "AAAaBB\n"
+    },
+    {
+      "name": "empty_input",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

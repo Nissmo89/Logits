@@ -1,0 +1,144 @@
+{
+  "id": "extra-terrestrials",
+  "title": "Extra-terrestrials",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "Slicing"
+  ],
+  "summary": "Reverse an English word to say it in alien language.",
+  "description": "You meet a group of aliens whose language is like English except that they say every word backwards. Given one English word, print that word reversed so the aliens can understand it.",
+  "input_format": "One line containing a single English word with no spaces.",
+  "output_format": "One line containing the word reversed, letter by letter.",
+  "estimated_minutes": 5,
+  "hints": [
+    "The alien word starts with the last letter of the English word.",
+    "A string slice with a step of -1 moves through the string backwards.",
+    "Build the reversed word first, then print it on its own line."
+  ],
+  "method": {
+    "name": "extra_terrestrials",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Say it backwards",
+    "heading": "Reverse the word letter by letter",
+    "body": "Aliens say every word backwards, so the last letter comes first and the first letter comes last. In Python, a slice with a step of -1 walks through a string from the end to the beginning, which gives you the reversed word.",
+    "steps": [
+      {
+        "label": "Read the word",
+        "code": "word = input()",
+        "detail": "Read the single English word from the first line of input."
+      },
+      {
+        "label": "Slice backwards",
+        "code": "alien_word = word[::-1]",
+        "detail": "A step of -1 starts at the end of the string and moves backwards, so the last letter comes first."
+      },
+      {
+        "label": "Print the alien word",
+        "code": "print(alien_word)",
+        "detail": "Print the reversed word on its own line."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-input",
+      "title": "Read input",
+      "summary": "Use input() to read one line of text from the user."
+    },
+    {
+      "id": "string-slicing",
+      "title": "String slicing",
+      "summary": "Select part of a string with a start, stop, and step."
+    },
+    {
+      "id": "reverse-string",
+      "title": "Reverse a string",
+      "summary": "Build a new string by taking the characters from last to first."
+    }
+  ],
+  "flow": [
+    "Read the English word",
+    "Reverse its letters",
+    "Print the alien word"
+  ],
+  "examples": [
+    {
+      "input": "howdy\n",
+      "output": "ydwoh\n",
+      "explanation": "Flipping howdy backwards gives ydwoh."
+    },
+    {
+      "input": "hello\n",
+      "output": "olleh\n",
+      "explanation": "The last letter o becomes the first letter, and the first letter h becomes the last."
+    }
+  ],
+  "starter_code": "word = input()\n# TODO: Reverse the word and print the alien version\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "howdy\n",
+      "expected": "ydwoh\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "hello\n",
+      "expected": "olleh\n"
+    },
+    {
+      "name": "single_letter",
+      "visibility": "hidden",
+      "input": "a\n",
+      "expected": "a\n"
+    },
+    {
+      "name": "two_letters",
+      "visibility": "hidden",
+      "input": "go\n",
+      "expected": "og\n"
+    },
+    {
+      "name": "palindrome",
+      "visibility": "hidden",
+      "input": "level\n",
+      "expected": "level\n"
+    },
+    {
+      "name": "mixed_case",
+      "visibility": "hidden",
+      "input": "Alien\n",
+      "expected": "neilA\n"
+    },
+    {
+      "name": "repeated_letters",
+      "visibility": "hidden",
+      "input": "banana\n",
+      "expected": "ananab\n"
+    },
+    {
+      "name": "long_word",
+      "visibility": "hidden",
+      "input": "galaxy\n",
+      "expected": "yxalag\n"
+    },
+    {
+      "name": "empty",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

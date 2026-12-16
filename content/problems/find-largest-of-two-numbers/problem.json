@@ -1,0 +1,145 @@
+{
+  "id": "find-largest-of-two-numbers",
+  "title": "Find largest of two numbers",
+  "difficulty": "Starter",
+  "category": "Number-Based",
+  "tags": [
+    "Comparison",
+    "Integers"
+  ],
+  "summary": "Read two integers and print the larger one.",
+  "description": "Given two integers, print the largest one. If both integers are equal, print that integer. The integers may be positive, negative, or zero.",
+  "input_format": "Two lines, each containing one integer.",
+  "output_format": "One line containing the largest of the two integers.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Read both numbers before deciding which one is larger.",
+    "Think about what should be printed when the two numbers are equal.",
+    "A negative number closer to zero is larger than a negative number farther from zero."
+  ],
+  "method": {
+    "name": "find_largest_of_two_numbers",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Compare two values",
+    "heading": "Keep the larger value",
+    "body": "You only need to look at two numbers. Read them, compare them once, and print the one that is not smaller. When they are equal, both values are the same, so print that number.",
+    "steps": [
+      {
+        "label": "Read the input",
+        "code": "a = int(input())\nb = int(input())",
+        "detail": "Read the two integers from separate input lines."
+      },
+      {
+        "label": "Compare them",
+        "code": "if a >= b:",
+        "detail": "Check whether the first number is greater than or equal to the second number."
+      },
+      {
+        "label": "Print the result",
+        "code": "print(a)",
+        "detail": "Print a when it is the larger or equal value; otherwise print b."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "compare-numbers",
+      "title": "Compare numbers",
+      "summary": "Use comparison to decide which of two values is larger."
+    },
+    {
+      "id": "read-two-integers",
+      "title": "Read two integers",
+      "summary": "Read two input lines and convert each value to an integer."
+    }
+  ],
+  "flow": [
+    "Read the two integers from separate lines",
+    "Compare the two values",
+    "Print the larger value"
+  ],
+  "examples": [
+    {
+      "input": "10\n20\n",
+      "output": "20\n",
+      "explanation": "20 is greater than 10, so the largest number is 20."
+    },
+    {
+      "input": "35\n12\n",
+      "output": "35\n",
+      "explanation": "35 is greater than 12, so the largest number is 35."
+    }
+  ],
+  "starter_code": "a = int(input())\nb = int(input())\n\n# TODO: Compare a and b, then print the larger value\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "10\n20\n",
+      "expected": "20\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "35\n12\n",
+      "expected": "35\n"
+    },
+    {
+      "name": "equal_numbers",
+      "visibility": "hidden",
+      "input": "7\n7\n",
+      "expected": "7\n"
+    },
+    {
+      "name": "both_negative_first_larger",
+      "visibility": "hidden",
+      "input": "-5\n-12\n",
+      "expected": "-5\n"
+    },
+    {
+      "name": "both_negative_second_larger",
+      "visibility": "hidden",
+      "input": "-20\n-4\n",
+      "expected": "-4\n"
+    },
+    {
+      "name": "zero_and_negative",
+      "visibility": "hidden",
+      "input": "0\n-3\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "zero_and_positive",
+      "visibility": "hidden",
+      "input": "0\n9\n",
+      "expected": "9\n"
+    },
+    {
+      "name": "negative_and_zero",
+      "visibility": "hidden",
+      "input": "-1\n0\n",
+      "expected": "0\n"
+    },
+    {
+      "name": "large_numbers",
+      "visibility": "hidden",
+      "input": "1000000\n999999\n",
+      "expected": "1000000\n"
+    },
+    {
+      "name": "equal_zero",
+      "visibility": "hidden",
+      "input": "0\n0\n",
+      "expected": "0\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

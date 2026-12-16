@@ -1,0 +1,160 @@
+{
+  "id": "the-spy-life",
+  "title": "The Spy Life",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "Filtering"
+  ],
+  "summary": "Reverse an encoded message and keep only letters and spaces to reveal the hidden text.",
+  "description": "You are a secret agent who has received an encoded message. The message has been flipped backwards and mixed with digits and symbols to hide its meaning. Read one line of encoded text, reverse it, remove every character that is not a letter or a space, and print the hidden message. Keep the original letter case.",
+  "input_format": "One line containing the encoded message. The line may contain letters, spaces, digits, and symbols, and may be empty.",
+  "output_format": "One line containing the decoded message made only of letters and spaces. If no letters or spaces remain, print an empty line.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Reversing a string can be done with slicing using a negative step.",
+    "A character is a letter when char.isalpha() is true. Spaces need a separate check."
+  ],
+  "method": {
+    "name": "the_spy_life",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Decode the reversed message",
+    "heading": "Reverse first, then filter",
+    "body": "The hidden message is backwards and mixed with extra characters. Flipping the whole line puts the letters in the right order, and then checking each character lets you keep only letters and spaces.",
+    "steps": [
+      {
+        "label": "Read",
+        "code": "message = input()",
+        "detail": "Read the whole encoded line, including any spaces inside it."
+      },
+      {
+        "label": "Reverse",
+        "code": "reversed_message = message[::-1]",
+        "detail": "Flip the message backwards so the hidden text reads in the correct order."
+      },
+      {
+        "label": "Loop",
+        "code": "for char in reversed_message:",
+        "detail": "Visit every character in the reversed message one at a time."
+      },
+      {
+        "label": "Check",
+        "code": "if char.isalpha() or char == \" \":",
+        "detail": "Keep a character only when it is a letter or a space; skip digits and symbols."
+      },
+      {
+        "label": "Print",
+        "code": "print(char, end=\"\")",
+        "detail": "Print each kept character without adding extra spaces or new lines between them."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "reverse-string",
+      "title": "Reverse a string",
+      "summary": "Use slicing with a negative step to read a string backwards."
+    },
+    {
+      "id": "loop-over-string",
+      "title": "Loop over a string",
+      "summary": "Visit every character in a string one at a time."
+    },
+    {
+      "id": "filter-characters",
+      "title": "Filter characters",
+      "summary": "Check each character and keep only letters and spaces."
+    }
+  ],
+  "flow": [
+    "Read the encoded message",
+    "Reverse the message",
+    "Keep only letters and spaces",
+    "Print the hidden message"
+  ],
+  "examples": [
+    {
+      "input": "d89%l++5r19o7W *o=l645le9H\n",
+      "output": "Hello World\n",
+      "explanation": "Reversing the sample and removing digits and symbols leaves Hello World."
+    },
+    {
+      "input": "e3d!o9C# $t%e&r2c9e!s\n",
+      "output": "Secret Code\n",
+      "explanation": "After reversing and removing the inserted characters, the message reads Secret Code."
+    }
+  ],
+  "starter_code": "# Read the encoded message\nmessage = input()\n\n# TODO: Reverse the message, keep only letters and spaces, and print the result\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "d89%l++5r19o7W *o=l645le9H\n",
+      "expected": "Hello World\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "e3d!o9C# $t%e&r2c9e!s\n",
+      "expected": "Secret Code\n"
+    },
+    {
+      "name": "empty_line",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "\n"
+    },
+    {
+      "name": "only_digits_and_symbols",
+      "visibility": "hidden",
+      "input": "123!@#\n",
+      "expected": "\n"
+    },
+    {
+      "name": "single_letter",
+      "visibility": "hidden",
+      "input": "x\n",
+      "expected": "x\n"
+    },
+    {
+      "name": "reversed_word",
+      "visibility": "hidden",
+      "input": "olleh\n",
+      "expected": "hello\n"
+    },
+    {
+      "name": "clean_phrase_reversed",
+      "visibility": "hidden",
+      "input": "dlroW olleH\n",
+      "expected": "Hello World\n"
+    },
+    {
+      "name": "punctuation_removed",
+      "visibility": "hidden",
+      "input": "!tac9#\n",
+      "expected": "cat\n"
+    },
+    {
+      "name": "uppercase_word",
+      "visibility": "hidden",
+      "input": "321CBA\n",
+      "expected": "ABC\n"
+    },
+    {
+      "name": "apostrophe_removed",
+      "visibility": "hidden",
+      "input": "p9o!t2s t'n#oD\n",
+      "expected": "Dont stop\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

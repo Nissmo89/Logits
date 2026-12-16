@@ -1,0 +1,151 @@
+{
+  "id": "2d-map",
+  "title": "2D map",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "Grid"
+  ],
+  "summary": "Find how many up, down, left, or right moves separate the two P points on a 5x5 map.",
+  "description": "You are given a 5x5 map as one line. The five rows are separated by commas, from top to bottom. Each row has five characters: P marks one of the two points, and X marks an empty space. You can move only up, down, left, or right, one space at a time. Print the smallest total number of moves needed to go from one P to the other P.",
+  "input_format": "One line containing five rows of five characters separated by commas. Each row uses P for a point and X for an empty space, and there are exactly two P characters.",
+  "output_format": "One line containing one integer: the total number of moves between the two P points.",
+  "estimated_minutes": 15,
+  "hints": [
+    "Split the input on commas to get the five rows.",
+    "For each row, look for P to record its row and column.",
+    "Moving between rows costs one move per row of difference, and moving between columns costs one move per column of difference."
+  ],
+  "method": {
+    "name": "2d_map",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Rows and columns",
+    "heading": "Count row moves plus column moves",
+    "body": "On a grid with only up, down, left, and right moves, you do not need to trace a path. The number of moves is the distance between the rows plus the distance between the columns. First, turn the one-line map into rows and find where each P sits.",
+    "steps": [
+      {
+        "label": "Read the map",
+        "code": "space = input()",
+        "detail": "Read the one-line map exactly as given."
+      },
+      {
+        "label": "Split into rows",
+        "code": "rows = space.split(\",\")",
+        "detail": "Each comma separates one row from the next, starting at the top."
+      },
+      {
+        "label": "Find each P",
+        "code": "for r, row in enumerate(rows):",
+        "detail": "Check each row in order. When a row contains P, its index in the row is the column."
+      },
+      {
+        "label": "Add the distances",
+        "code": "moves = abs(r1 - r2) + abs(c1 - c2)",
+        "detail": "Add how far apart the rows are to how far apart the columns are."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "split-string",
+      "title": "Split a string",
+      "summary": "Use split to turn one comma-separated line into separate rows."
+    },
+    {
+      "id": "locate-in-grid",
+      "title": "Locate a point in a grid",
+      "summary": "Record the row number and column index of a marked cell."
+    },
+    {
+      "id": "manhattan-distance",
+      "title": "Manhattan distance",
+      "summary": "Count moves on a grid by adding the row difference and the column difference."
+    }
+  ],
+  "flow": [
+    "Read the map string",
+    "Split it into five rows",
+    "Find the row and column of each P",
+    "Add the row difference and column difference",
+    "Print the total number of moves"
+  ],
+  "examples": [
+    {
+      "input": "XPXXX,XXXXX,XXXXX,XXXPX,XXXXX\n",
+      "output": "5\n",
+      "explanation": "The first P is in row 0, column 1. The second P is in row 3, column 3. That is 3 rows down plus 2 columns right, for 5 moves."
+    },
+    {
+      "input": "PPXXX,XXXXX,XXXXX,XXXXX,XXXXX\n",
+      "output": "1\n",
+      "explanation": "The two P points are next to each other in the same row, so only 1 move is needed."
+    }
+  ],
+  "starter_code": "space = input()\nrows = space.split(\",\")\n# TODO: Find the two P positions and print the number of moves between them.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "XPXXX,XXXXX,XXXXX,XXXPX,XXXXX\n",
+      "expected": "5\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "PPXXX,XXXXX,XXXXX,XXXXX,XXXXX\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "same_row_far",
+      "visibility": "hidden",
+      "input": "PXXXP,XXXXX,XXXXX,XXXXX,XXXXX\n",
+      "expected": "4\n"
+    },
+    {
+      "name": "same_column",
+      "visibility": "hidden",
+      "input": "PXXXX,XXXXX,XXXXX,XXXXX,PXXXX\n",
+      "expected": "4\n"
+    },
+    {
+      "name": "opposite_corners",
+      "visibility": "hidden",
+      "input": "PXXXX,XXXXX,XXXXX,XXXXX,XXXXP\n",
+      "expected": "8\n"
+    },
+    {
+      "name": "middle_points",
+      "visibility": "hidden",
+      "input": "XXXXX,XXPXX,XXXXX,XXXPX,XXXXX\n",
+      "expected": "3\n"
+    },
+    {
+      "name": "adjacent_vertical",
+      "visibility": "hidden",
+      "input": "XXXXX,XXPXX,XXPXX,XXXXX,XXXXX\n",
+      "expected": "1\n"
+    },
+    {
+      "name": "diagonal_neighbor",
+      "visibility": "hidden",
+      "input": "XXXXX,XXXXX,XXPXX,XXXPX,XXXXX\n",
+      "expected": "2\n"
+    },
+    {
+      "name": "left_and_down",
+      "visibility": "hidden",
+      "input": "XXXXX,XXXXX,XXXPX,XPXXX,XXXXX\n",
+      "expected": "3\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "id": "splitting-strings",
+  "title": "Splitting strings",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "Slicing"
+  ],
+  "summary": "Split a word into equal-sized parts separated by hyphens.",
+  "description": "Given a word and a part size, split the word into parts of that size and print the parts separated by hyphens. If the word does not divide evenly, the last part will be shorter and contain the leftover characters.",
+  "input_format": "Two lines: the first line is the string to split, and the second line is a positive integer giving the size of each part.",
+  "output_format": "One line containing the parts separated by hyphens.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Use a loop that starts at 0 and steps forward by the part size.",
+    "A slice word[i:i + size] gives the part starting at i.",
+    "Collect the parts in a list, then join them with \"-\"."
+  ],
+  "method": {
+    "name": "splitting_strings",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Cut a string into chunks",
+    "heading": "Take one slice at a time",
+    "body": "A slice can take a section of a string. If you start at index 0 and keep jumping forward by the part size, each jump begins a new part. The final slice may be shorter when there are leftover characters.",
+    "steps": [
+      {
+        "label": "Read the word",
+        "code": "word = input()",
+        "detail": "Read the string from the first line."
+      },
+      {
+        "label": "Read the size",
+        "code": "size = int(input())",
+        "detail": "Read the part size from the second line and convert it to an integer."
+      },
+      {
+        "label": "Step through the word",
+        "code": "for i in range(0, len(word), size):",
+        "detail": "Start at index 0 and move forward by size each time, so each step begins a new part."
+      },
+      {
+        "label": "Slice one part",
+        "code": "part = word[i:i + size]",
+        "detail": "This slice is one part. Near the end it may contain fewer than size characters."
+      },
+      {
+        "label": "Join and print",
+        "code": "print(\"-\".join(parts))",
+        "detail": "Keep the parts in a list named parts and join them with a hyphen between each pair."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "string-slicing",
+      "title": "Slice a string",
+      "summary": "Take characters from a start index up to, but not including, an end index."
+    },
+    {
+      "id": "range-with-step",
+      "title": "Step through a range",
+      "summary": "Use range with a step to visit every starting position for a new part."
+    },
+    {
+      "id": "join-list",
+      "title": "Join a list into a string",
+      "summary": "Use join to place a separator between items in a list."
+    }
+  ],
+  "flow": [
+    "Read the word and the part size",
+    "Move through the word in steps of that size",
+    "Take each slice as one part",
+    "Join the parts with hyphens and print"
+  ],
+  "examples": [
+    {
+      "input": "hello\n2\n",
+      "output": "he-ll-o\n",
+      "explanation": "We split the word \"hello\" into 2-sized parts. The last letter o was leftover, resulting in the output he-ll-o."
+    },
+    {
+      "input": "python\n3\n",
+      "output": "pyt-hon\n",
+      "explanation": "The word splits into two parts of three letters with no leftover."
+    }
+  ],
+  "starter_code": "word = input()\nsize = int(input())\n\n# TODO: Split word into parts of length size.\n# Print the parts separated by hyphens.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "hello\n2\n",
+      "expected": "he-ll-o\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "python\n3\n",
+      "expected": "pyt-hon\n"
+    },
+    {
+      "name": "exact_split",
+      "visibility": "hidden",
+      "input": "abcdefgh\n4\n",
+      "expected": "abcd-efgh\n"
+    },
+    {
+      "name": "size_one",
+      "visibility": "hidden",
+      "input": "abc\n1\n",
+      "expected": "a-b-c\n"
+    },
+    {
+      "name": "size_larger_than_word",
+      "visibility": "hidden",
+      "input": "hi\n5\n",
+      "expected": "hi\n"
+    },
+    {
+      "name": "size_equals_length",
+      "visibility": "hidden",
+      "input": "test\n4\n",
+      "expected": "test\n"
+    },
+    {
+      "name": "leftover_one",
+      "visibility": "hidden",
+      "input": "abcde\n2\n",
+      "expected": "ab-cd-e\n"
+    },
+    {
+      "name": "single_character",
+      "visibility": "hidden",
+      "input": "a\n1\n",
+      "expected": "a\n"
+    },
+    {
+      "name": "longer_word_with_leftover",
+      "visibility": "hidden",
+      "input": "programming\n4\n",
+      "expected": "prog-ramm-ing\n"
+    },
+    {
+      "name": "empty_word",
+      "visibility": "hidden",
+      "input": "\n3\n",
+      "expected": "\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

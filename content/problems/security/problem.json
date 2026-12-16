@@ -1,0 +1,197 @@
+{
+  "id": "security",
+  "title": "Security",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "Indexing",
+    "Conditionals"
+  ],
+  "summary": "Check whether a guard stands between the money and the thief on a casino floor.",
+  "description": "You are in charge of security at a casino. Each floor is shown as one string made of $ for the money location, T for the thief, G for a guard, and x for an empty space. There is exactly one $ and exactly one T, and there may be any number of guards. Print ALARM if there is no guard between the money and the thief. Print quiet if there is at least one guard between them. A guard somewhere else on the floor does not count, and the thief may be on either side of the money.",
+  "input_format": "One line containing a string made of $, T, G, and x characters. The string contains exactly one $ and exactly one T.",
+  "output_format": "One line containing ALARM if there is no G between $ and T, or quiet if there is a G between them.",
+  "estimated_minutes": 10,
+  "hints": [
+    "A guard only helps if it is between $ and T, not just anywhere on the floor.",
+    "The thief can be on either side of the money, so compare the two positions instead of assuming an order.",
+    "The x characters do not matter; you only need to know whether a G appears between $ and T."
+  ],
+  "method": {
+    "name": "security",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Look between $ and T",
+    "heading": "Only a guard in the middle counts",
+    "body": "The guard must be between the money and the thief. A guard somewhere else on the floor does not protect the money. Find where $ and T are, look at the characters between those two positions, and check whether any of them is G. The order of $ and T does not matter.",
+    "steps": [
+      {
+        "label": "Read the floor",
+        "code": "floor = input().strip()",
+        "detail": "Read the one line that shows the casino floor."
+      },
+      {
+        "label": "Find the money",
+        "code": "money = floor.index(\"$\")",
+        "detail": "Remember the position of $ in the string."
+      },
+      {
+        "label": "Find the thief",
+        "code": "thief = floor.index(\"T\")",
+        "detail": "Remember the position of T in the string."
+      },
+      {
+        "label": "Look between them",
+        "code": "between = floor[min(money, thief):max(money, thief)]",
+        "detail": "This slice holds the characters between $ and T, whichever one comes first."
+      },
+      {
+        "label": "Check for a guard",
+        "code": "has_guard = \"G\" in between",
+        "detail": "If has_guard is true the money is safe, otherwise sound the alarm."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "find-in-string",
+      "title": "Find a character in a string",
+      "summary": "Use index() to find the position of a character such as $ or T."
+    },
+    {
+      "id": "string-slicing",
+      "title": "Slice part of a string",
+      "summary": "Take the substring between two positions to inspect only those characters."
+    },
+    {
+      "id": "check-between",
+      "title": "Check between two positions",
+      "summary": "Use the smaller and larger positions so the check works in either order."
+    }
+  ],
+  "flow": [
+    "Read the floor string",
+    "Find the positions of $ and T",
+    "Check the characters between them for G",
+    "Print ALARM if no guard is found, otherwise print quiet"
+  ],
+  "examples": [
+    {
+      "input": "xxxxxGxx$xxxT\n",
+      "output": "ALARM\n",
+      "explanation": "The guard is before the money, so there is no guard between $ and T."
+    },
+    {
+      "input": "xx$xxGxxT\n",
+      "output": "quiet\n",
+      "explanation": "A guard is between $ and T, so the money is safe."
+    },
+    {
+      "input": "TxxGxx$\n",
+      "output": "quiet\n",
+      "explanation": "The thief is before the money, but a guard is between them, so the money is safe."
+    }
+  ],
+  "starter_code": "floor = input().strip()\nmoney = floor.index(\"$\")\nthief = floor.index(\"T\")\n\n# TODO: Check the characters between money and thief.\n# Print \"ALARM\" if there is no guard between them.\n# Otherwise print \"quiet\".\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "xxxxxGxx$xxxT\n",
+      "expected": "ALARM\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "xx$xxGxxT\n",
+      "expected": "quiet\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "TxxGxx$\n",
+      "expected": "quiet\n"
+    },
+    {
+      "name": "adjacent_money_thief",
+      "visibility": "hidden",
+      "input": "$T\n",
+      "expected": "ALARM\n"
+    },
+    {
+      "name": "adjacent_thief_money",
+      "visibility": "hidden",
+      "input": "T$\n",
+      "expected": "ALARM\n"
+    },
+    {
+      "name": "guard_immediately_between",
+      "visibility": "hidden",
+      "input": "$GT\n",
+      "expected": "quiet\n"
+    },
+    {
+      "name": "guard_immediately_between_reversed",
+      "visibility": "hidden",
+      "input": "TG$\n",
+      "expected": "quiet\n"
+    },
+    {
+      "name": "guard_before_both_only",
+      "visibility": "hidden",
+      "input": "Gxx$xxT\n",
+      "expected": "ALARM\n"
+    },
+    {
+      "name": "guard_after_both_only",
+      "visibility": "hidden",
+      "input": "$xxTxxG\n",
+      "expected": "ALARM\n"
+    },
+    {
+      "name": "no_guards",
+      "visibility": "hidden",
+      "input": "xxx$xxxxTxxx\n",
+      "expected": "ALARM\n"
+    },
+    {
+      "name": "multiple_guards_one_between",
+      "visibility": "hidden",
+      "input": "G$xxGxxTxxG\n",
+      "expected": "quiet\n"
+    },
+    {
+      "name": "thief_first_no_guard",
+      "visibility": "hidden",
+      "input": "Txxxx$xxxx\n",
+      "expected": "ALARM\n"
+    },
+    {
+      "name": "thief_first_guard_between",
+      "visibility": "hidden",
+      "input": "TxxxxxxxxxxxxxxxxGxxxxxxxxxxxxxxxx$xxxxxxxxxxxxxxxx\n",
+      "expected": "quiet\n"
+    },
+    {
+      "name": "money_first_guard_between_long",
+      "visibility": "hidden",
+      "input": "$xxxxxxxxxxxxxxxxxxxxGxxxxxxxxxxT\n",
+      "expected": "quiet\n"
+    },
+    {
+      "name": "only_x_between",
+      "visibility": "hidden",
+      "input": "$xxxxT\n",
+      "expected": "ALARM\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

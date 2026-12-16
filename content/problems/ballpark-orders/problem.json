@@ -1,0 +1,155 @@
+{
+  "id": "ballpark-orders",
+  "title": "Ballpark orders",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Loops",
+    "Conditionals"
+  ],
+  "summary": "Calculate the taxed total for four concession-stand orders, replacing unknown items with a Coke.",
+  "description": "You and three friends go to a baseball game, and you offer to go to the concession stand for everyone. Each of the four people orders one item.\n\nMenu prices: Nachos $6.00, Pizza $6.00, Cheeseburger $10.00, Water $4.00, and Coke $5.00. Tax is 7%.\n\nDetermine the total cost of the four items including tax. If an item is not on the menu, order a Coke for that person instead, so it costs $5.00 before tax.",
+  "input_format": "One line containing four item names separated by spaces, for example: Pizza Cheeseburger Water Popcorn",
+  "output_format": "One line containing the total cost including 7% tax, printed with two decimal places.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Split the input line with input().split() so you get each item name separately.",
+    "Use a loop and if/elif/else to add the price for each item, with the else case charging $5 for Coke or any unknown item.",
+    "After the loop, add 7% tax to the subtotal and print the total with two decimal places."
+  ],
+  "method": {
+    "name": "ballpark_orders",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Price each order",
+    "heading": "Add prices, then add tax",
+    "body": "Read the four item names, add the menu price for each one, and charge $5 for any name that is not on the menu. Once you have the subtotal, add 7% tax and print the total to two decimal places.",
+    "steps": [
+      {
+        "label": "Read the orders",
+        "code": "orders = input().split()",
+        "detail": "Split the one input line into the four item names."
+      },
+      {
+        "label": "Start the subtotal",
+        "code": "total = 0.0",
+        "detail": "Begin with zero before adding any prices."
+      },
+      {
+        "label": "Check each item",
+        "code": "for order in orders:",
+        "detail": "Visit every item name one at a time."
+      },
+      {
+        "label": "Add the right price",
+        "code": "if order == 'Water':",
+        "detail": "Add $4 for Water, $6 for Nachos or Pizza, $10 for Cheeseburger, and $5 for Coke or any unknown item."
+      },
+      {
+        "label": "Add tax and print",
+        "code": "tax = total * 0.07",
+        "detail": "Add 7% tax to the subtotal and print the result with two decimal places."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "split-input",
+      "title": "Split input",
+      "summary": "Split a line of text into separate words."
+    },
+    {
+      "id": "loop-over-items",
+      "title": "Loop over items",
+      "summary": "Visit each item in a list once."
+    },
+    {
+      "id": "conditional-pricing",
+      "title": "Conditional pricing",
+      "summary": "Choose a price based on the item name."
+    },
+    {
+      "id": "add-tax",
+      "title": "Add tax",
+      "summary": "Add a percentage tax and print money with two decimal places."
+    }
+  ],
+  "flow": [
+    "Read the four item names from one line",
+    "Add the menu price for each item, using $5 for unknown items",
+    "Add 7% tax to the subtotal",
+    "Print the total with two decimal places"
+  ],
+  "examples": [
+    {
+      "input": "Pizza Cheeseburger Water Popcorn\n",
+      "output": "26.75\n",
+      "explanation": "Pizza ($6) + Cheeseburger ($10) + Water ($4) + Popcorn replaced by Coke ($5) = $25.00 before tax, and $26.75 after 7% tax."
+    },
+    {
+      "input": "Nachos Pizza Water Coke\n",
+      "output": "22.47\n",
+      "explanation": "Nachos ($6) + Pizza ($6) + Water ($4) + Coke ($5) = $21.00 before tax, and $22.47 after 7% tax."
+    }
+  ],
+  "starter_code": "orders = input().split()\n\n# TODO: Add the price of each order, then add 7% tax.\n# Menu: Nachos $6, Pizza $6, Cheeseburger $10, Water $4, Coke $5\n# Any item not on the menu costs the same as a Coke ($5).\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "Pizza Cheeseburger Water Popcorn\n",
+      "expected": "26.75\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "Nachos Pizza Water Coke\n",
+      "expected": "22.47\n"
+    },
+    {
+      "name": "all_water",
+      "visibility": "hidden",
+      "input": "Water Water Water Water\n",
+      "expected": "17.12\n"
+    },
+    {
+      "name": "all_cheeseburger",
+      "visibility": "hidden",
+      "input": "Cheeseburger Cheeseburger Cheeseburger Cheeseburger\n",
+      "expected": "42.80\n"
+    },
+    {
+      "name": "all_unknown",
+      "visibility": "hidden",
+      "input": "Popcorn Hotdog Fries Soda\n",
+      "expected": "21.40\n"
+    },
+    {
+      "name": "mixed_nachos_pizza",
+      "visibility": "hidden",
+      "input": "Nachos Nachos Pizza Cheeseburger\n",
+      "expected": "29.96\n"
+    },
+    {
+      "name": "coke_and_water",
+      "visibility": "hidden",
+      "input": "Coke Coke Coke Water\n",
+      "expected": "20.33\n"
+    },
+    {
+      "name": "all_pizza",
+      "visibility": "hidden",
+      "input": "Pizza Pizza Pizza Pizza\n",
+      "expected": "25.68\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

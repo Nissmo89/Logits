@@ -1,0 +1,173 @@
+{
+  "id": "tax-free",
+  "title": "Tax Free",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Loops",
+    "Conditionals",
+    "Math"
+  ],
+  "summary": "Add 7% tax only to items under 20 dollars and print the total.",
+  "description": "You are shopping at a store that does not charge tax on anything that costs 20 dollars or more. You are given a list of prices for your items. Tax is 7% on items that cost under 20 dollars. Determine the total cost of your purchase after adding tax to the taxed items.",
+  "input_format": "One line containing item prices separated by commas, for example: 5,18,25,34",
+  "output_format": "One line containing the total cost rounded to two decimal places, for example: 83.61",
+  "estimated_minutes": 10,
+  "hints": [
+    "Items that cost 20 dollars or more are tax-free, so check whether a price is under 20 before adding tax.",
+    "7% of a price is price * 0.07.",
+    "Use a loop to add every price, and add tax inside the same loop when needed."
+  ],
+  "method": {
+    "name": "tax_free",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Tax only some items",
+    "heading": "Add the price, then add tax only under 20",
+    "body": "Every price is added to the total. Only prices under 20 dollars also get 7% tax added. Prices of 20 dollars or more are tax-free, so they add no extra tax. At the end, print the total rounded to two decimal places.",
+    "steps": [
+      {
+        "label": "Read prices",
+        "code": "prices = list(map(int, input().split(\",\")))",
+        "detail": "Read one line and split it at commas to get each price as an integer."
+      },
+      {
+        "label": "Start total",
+        "code": "total = 0.0",
+        "detail": "Start the total at zero before adding any items."
+      },
+      {
+        "label": "Add each price",
+        "code": "total += price",
+        "detail": "Inside the loop, add every price to the total."
+      },
+      {
+        "label": "Check for tax",
+        "code": "if price < 20:",
+        "detail": "Only items under 20 dollars still need tax. Items costing 20 or more are tax-free."
+      },
+      {
+        "label": "Add tax",
+        "code": "total += price * 0.07",
+        "detail": "Add 7% of the taxed price to the total."
+      },
+      {
+        "label": "Print total",
+        "code": "print(f\"{total:.2f}\")",
+        "detail": "Print the total rounded to two decimal places."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "split-comma-input",
+      "title": "Split comma-separated input",
+      "summary": "Split one input line at commas and convert each part to a number."
+    },
+    {
+      "id": "loop-and-accumulate",
+      "title": "Loop and accumulate a total",
+      "summary": "Visit each price once while keeping a running total."
+    },
+    {
+      "id": "conditional-tax",
+      "title": "Add tax conditionally",
+      "summary": "Add tax only when a price is under 20 dollars."
+    },
+    {
+      "id": "round-two-decimals",
+      "title": "Round to two decimal places",
+      "summary": "Format money amounts to two decimal places when printing."
+    }
+  ],
+  "flow": [
+    "Read the comma-separated prices",
+    "Start the total at 0",
+    "For each price, add it to the total",
+    "If the price is under 20, add 7% tax",
+    "Print the total to two decimal places"
+  ],
+  "examples": [
+    {
+      "input": "5,18,25,34\n",
+      "output": "83.61\n",
+      "explanation": "The 5 and 18 dollar items are taxed, adding 0.35 and 1.26. The 25 and 34 dollar items are tax-free, so the total is 83.61."
+    },
+    {
+      "input": "12,25\n",
+      "output": "37.84\n",
+      "explanation": "The 12 dollar item is taxed by 0.84, while the 25 dollar item is tax-free, giving a total of 37.84."
+    }
+  ],
+  "starter_code": "prices = list(map(int, input().split(\",\")))\ntotal = 0.0\n\n# TODO: Loop through each price.\n# Add each price to total.\n# If a price is under 20, also add 7% of that price as tax.\n\nprint(f\"{total:.2f}\")\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "5,18,25,34\n",
+      "expected": "83.61\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "12,25\n",
+      "expected": "37.84\n"
+    },
+    {
+      "name": "single_taxed_item",
+      "visibility": "hidden",
+      "input": "9\n",
+      "expected": "9.63\n"
+    },
+    {
+      "name": "boundary_19_and_20",
+      "visibility": "hidden",
+      "input": "19,20\n",
+      "expected": "40.33\n"
+    },
+    {
+      "name": "all_items_taxed",
+      "visibility": "hidden",
+      "input": "1,2,3\n",
+      "expected": "6.42\n"
+    },
+    {
+      "name": "exact_20_is_tax_free",
+      "visibility": "hidden",
+      "input": "20,5\n",
+      "expected": "25.35\n"
+    },
+    {
+      "name": "tax_free_item_with_small_item",
+      "visibility": "hidden",
+      "input": "25,1\n",
+      "expected": "26.07\n"
+    },
+    {
+      "name": "zero_price_item",
+      "visibility": "hidden",
+      "input": "0,5,18\n",
+      "expected": "24.61\n"
+    },
+    {
+      "name": "larger_mixed_list",
+      "visibility": "hidden",
+      "input": "10,15,20,100\n",
+      "expected": "146.75\n"
+    },
+    {
+      "name": "many_small_items",
+      "visibility": "hidden",
+      "input": "3,4,5,6\n",
+      "expected": "19.26\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

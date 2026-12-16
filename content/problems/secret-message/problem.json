@@ -1,0 +1,157 @@
+{
+  "id": "secret-message",
+  "title": "Secret Message",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "String",
+    "Cipher",
+    "Loops"
+  ],
+  "summary": "Encode a message by swapping each letter with its backwards-alphabet partner.",
+  "description": "You are sending a secret message encoded with a backwards alphabet. Replace each letter in the message with its partner in the reversed alphabet, so a becomes z, b becomes y, and so on. Print the encoded message in lowercase. Keep spaces and any other non-letter characters unchanged.",
+  "input_format": "One line containing the message text, which may include uppercase and lowercase letters, spaces, and other characters.",
+  "output_format": "One line containing the encoded message in lowercase, with each letter replaced by its backwards-alphabet partner and non-letters kept unchanged.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Write out the backwards alphabet: zyxwvutsrqponmlkjihgfedcba.",
+    "Lowercase the message first so uppercase and lowercase letters are handled the same way.",
+    "When you meet a space or another non-letter, keep it unchanged."
+  ],
+  "method": {
+    "name": "secret_message",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Reverse the alphabet",
+    "heading": "Swap each letter with its mirror",
+    "body": "The backwards alphabet pairs the first letter with the last letter. If you write the alphabet in reverse, you can look up the partner for each character in the message. Lowercasing first makes uppercase and lowercase letters follow the same rule, and spaces stay as spaces.",
+    "steps": [
+      {
+        "label": "Read the message",
+        "code": "message = input()",
+        "detail": "Read the whole line so spaces in the message are kept."
+      },
+      {
+        "label": "Use lowercase",
+        "code": "text = message.lower()",
+        "detail": "Convert the message to lowercase so the output is lowercase and every letter uses the same mapping."
+      },
+      {
+        "label": "Write the reversed alphabet",
+        "code": "backwards = 'zyxwvutsrqponmlkjihgfedcba'",
+        "detail": "The first character is the partner for a, the second is the partner for b, and so on."
+      },
+      {
+        "label": "Check each character",
+        "code": "if char.isalpha():",
+        "detail": "Letters need a new partner, while spaces and other characters can be copied unchanged."
+      },
+      {
+        "label": "Pick the partner",
+        "code": "result += backwards[ord(char) - ord('a')]",
+        "detail": "Letters a to z become positions 0 to 25, which can be used to pick the matching character from the reversed alphabet."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "backwards-alphabet",
+      "title": "Backwards alphabet",
+      "summary": "Map a to z, b to y, and so on through the reversed alphabet."
+    },
+    {
+      "id": "iterate-string",
+      "title": "Iterate over a string",
+      "summary": "Visit each character in a message one at a time."
+    },
+    {
+      "id": "lowercase-text",
+      "title": "Lowercase text",
+      "summary": "Convert uppercase letters to lowercase before encoding so the output is lowercase."
+    }
+  ],
+  "flow": [
+    "Read the message",
+    "Convert it to lowercase",
+    "Replace each letter with its backwards-alphabet partner",
+    "Keep spaces and other non-letters unchanged",
+    "Print the encoded message"
+  ],
+  "examples": [
+    {
+      "input": "Hello World\n",
+      "output": "svool dliow\n",
+      "explanation": "H becomes s, e becomes v, and the rest of the letters follow the same backwards-alphabet rule, while the space stays in place."
+    },
+    {
+      "input": "Python\n",
+      "output": "kbgslm\n",
+      "explanation": "P becomes k, y becomes b, t becomes g, h becomes s, o becomes l, and n becomes m."
+    }
+  ],
+  "starter_code": "message = input()\n# TODO: Replace each letter with its backwards-alphabet partner and print the result in lowercase.\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "Hello World\n",
+      "expected": "svool dliow\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "Python\n",
+      "expected": "kbgslm\n"
+    },
+    {
+      "name": "single_letter_a",
+      "visibility": "hidden",
+      "input": "a\n",
+      "expected": "z\n"
+    },
+    {
+      "name": "single_uppercase_z",
+      "visibility": "hidden",
+      "input": "Z\n",
+      "expected": "a\n"
+    },
+    {
+      "name": "full_alphabet",
+      "visibility": "hidden",
+      "input": "abcdefghijklmnopqrstuvwxyz\n",
+      "expected": "zyxwvutsrqponmlkjihgfedcba\n"
+    },
+    {
+      "name": "mixed_case_sentence",
+      "visibility": "hidden",
+      "input": "Secret Message\n",
+      "expected": "hvxivg nvhhztv\n"
+    },
+    {
+      "name": "punctuation_and_numbers",
+      "visibility": "hidden",
+      "input": "Hello, World! 123\n",
+      "expected": "svool, dliow! 123\n"
+    },
+    {
+      "name": "repeated_letters",
+      "visibility": "hidden",
+      "input": "aaa ZZZ\n",
+      "expected": "zzz aaa\n"
+    },
+    {
+      "name": "empty_input",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

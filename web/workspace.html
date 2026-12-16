@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logits</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/vendor/codemirror/codemirror.min.css">
+  <link rel="stylesheet" href="/logits-fonts.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/professional.css">
+</head>
+<body data-page="workspace">
+<div id="workspaceView" class="workspace-shell hidden">
+    <header class="toolbar">
+      <button type="button" class="btn" id="backToBrowser">← Problems</button>
+      <div class="toolbar-divider"></div>
+      <div class="toolbar-title-group">
+        <span id="toolbarTitle" class="toolbar-problem-title">Loading…</span>
+        <span id="levelLabel" class="difficulty-badge diff-starter">Starter</span>
+      </div>
+      <div class="toolbar-spacer"></div>
+      <button type="button" class="btn btn-accent" id="mapButton">? What do I need first?</button>
+      <div class="toolbar-divider"></div>
+      <button type="button" class="btn" id="runExamples">Run examples</button>
+      <button type="button" class="btn btn-primary" id="checkSolution">Check solution</button>
+      <button type="button" class="icon-btn" id="resetCode" title="Reset starter code" aria-label="Reset starter code">↺</button>
+      <button type="button" class="icon-btn" id="themeToggleWorkspace" title="Toggle dark/light theme" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+    </header>
+
+    <div class="main-workspace" id="mainWorkspace">
+      <!-- Left Pane: Problem / Lesson / Results Tabs -->
+      <section class="left-pane" id="leftPane" aria-label="Problem and lesson">
+        <div class="left-tabs" role="tablist">
+          <button type="button" class="left-tab active" data-tab="problem" role="tab" aria-selected="true">Problem</button>
+          <button type="button" class="left-tab" data-tab="lesson" role="tab" aria-selected="false">Lesson &amp; playground</button>
+          <button type="button" class="left-tab" data-tab="results" role="tab" aria-selected="false">
+            Results <span id="resultsTabBadge" class="tab-badge hidden">0/0</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Problem Description -->
+        <div id="tabProblem" class="left-tab-body">
+          <h1 id="problemTitle" class="problem-title-h1">Loading problem…</h1>
+          <p id="problemSummary" class="problem-summary-p"></p>
+
+          <div class="section-label">Problem statement</div>
+          <p id="problemStatement" class="statement-p"></p>
+
+          <div class="format-grid">
+            <div class="format-box">
+              <span>Input</span>
+              <p id="inputFormat"></p>
+            </div>
+            <div class="format-box">
+              <span>Output</span>
+              <p id="outputFormat"></p>
+            </div>
+          </div>
+
+          <div class="section-label">Examples</div>
+          <div id="examplesList" class="examples-list"></div>
+        </div>
+
+        <!-- Tab 2: Guided Lesson & Interactive Playground -->
+        <div id="tabLesson" class="left-tab-body hidden">
+          <div class="lesson-intro-card">
+            <h2 id="lessonHeading">Learn the pattern</h2>
+            <p id="lessonBody"></p>
+          </div>
+
+          <div class="section-label">Step-by-step pattern</div>
+          <div id="lessonSteps" class="lesson-steps"></div>
+
+          <div class="section-label">Interactive Playground</div>
+          <div id="playground" class="playground">
+            <div class="playground-top">
+              <div>
+                <h3>Watch the number change</h3>
+              </div>
+              <label class="number-input-wrap"><span>n =</span><input id="playNumber" type="number" min="0" max="999999" value="123"></label>
+            </div>
+            <div class="playground-controls">
+              <button type="button" id="traceButton" class="btn btn-accent">Show the steps</button>
+              <button type="button" id="traceBack" class="btn">Back</button>
+              <button type="button" id="traceNext" class="btn">Next</button>
+              <button type="button" id="tracePlay" class="btn">Play</button>
+              <button type="button" id="resetTrace" class="btn">Reset</button>
+            </div>
+            <div id="traceOutput" class="trace-output" aria-live="polite">Choose a number and step through the loop.</div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Submission / Run Results -->
+        <div id="tabResults" class="left-tab-body hidden" aria-live="polite">
+          <div class="submissions-summary">
+            <div>
+              <div id="resultTitle" class="sub-status">Ready when you are</div>
+              <div id="resultHint" style="font-size:12px;color:var(--text-secondary);margin-top:4px;">Run examples or check your solution to see detailed feedback.</div>
+            </div>
+            <span id="resultCount" class="sub-metrics">No runs yet</span>
+          </div>
+          <div id="resultsCaseGrid" class="sub-case-grid"></div>
+          <div id="resultsDetailBox"></div>
+        </div>
+      </section>
+
+      <div class="resizer-v" id="resizerV" role="separator" aria-orientation="vertical" aria-label="Resize problem and editor panes" tabindex="0"></div>
+
+      <!-- Right Pane: Editor (Top) + Test Case Console (Bottom) -->
+      <section class="right-pane" id="rightPane" aria-label="Python workspace">
+        <div class="top-pane" id="topPane">
+          <div class="editor-header">
+            <div class="file-tab">
+              <span class="python-badge">Py</span>
+              <span>solution.py</span>
+              <span class="unsaved-dot" title="Saved locally in browser"></span>
+            </div>
+            <div class="editor-meta">
+              <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd> Run examples</span>
+              <span>Python 3 · WASI</span>
+            </div>
+          </div>
+          <div id="editorMount" class="editor-mount">
+            <textarea id="codeEditor" spellcheck="false" aria-label="Python code editor"></textarea>
+          </div>
+        </div>
+
+        <div class="resizer-h" id="resizerH" role="separator" aria-orientation="horizontal" aria-label="Resize editor and test case panes" tabindex="0"></div>
+
+        <div class="bottom-pane" id="bottomPane">
+          <div class="testcase-header">
+            <span class="tc-tab">Test cases</span>
+            <span id="bottomStatus" class="tc-count">Examples</span>
+          </div>
+          <div id="bottomCaseBar" class="case-list-bar"></div>
+          <div id="bottomCaseContent" class="case-content"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+<dialog id="needsDialog" class="needs-dialog">
+    <div class="dialog-head">
+      <div>
+        <div class="section-label" style="margin:0;">A friendly roadmap</div>
+        <h2>What do I need first?</h2>
+      </div>
+      <button type="button" id="closeDialog" class="icon-btn" aria-label="Close">×</button>
+    </div>
+    <p class="dialog-intro">This problem uses a few small ideas. Explore whichever one would help you feel ready.</p>
+    <div class="flow-title">
+      <span>The flow</span>
+      <button type="button" id="showHow" class="btn" aria-expanded="false" aria-controls="howPanel">Show me how it comes together ＋</button>
+    </div>
+    <div id="flowSteps" class="flow-steps"></div>
+    <div id="howPanel" class="how-panel hidden">
+      <h3>One way to solve it</h3>
+      <ol id="flowExplanation"></ol>
+    </div>
+    <div class="concept-heading">
+      <span>Ideas to explore</span>
+      <span class="optional-tag">optional</span>
+    </div>
+    <div id="conceptCards" class="concept-cards"></div>
+    <div id="digitQuiz" class="digit-quiz">
+      <div>
+        <b>Quick subproblem</b>
+        <p>How many digits are in <code>5072</code>?</p>
+      </div>
+      <div class="quiz-control">
+        <input id="digitAnswer" type="number" min="1" max="10" aria-label="Your digit count">
+        <button type="button" id="checkDigitAnswer" class="btn btn-accent">Check</button>
+      </div>
+      <p id="digitFeedback" class="quiz-feedback">Try it, or open the digit-count idea above.</p>
+    </div>
+  </dialog>
+<div id="toast" class="toast" role="status"></div>
+  <script src="/vendor/codemirror/codemirror.min.js"></script>
+  <script src="/vendor/codemirror/modes/python.min.js"></script>
+  <script src="/vendor/codemirror/addons/closebrackets.min.js"></script>
+  <script src="/vendor/codemirror/addons/matchbrackets.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
+

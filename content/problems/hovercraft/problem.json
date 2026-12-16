@@ -1,0 +1,149 @@
+{
+  "id": "hovercraft",
+  "title": "Hovercraft",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Conditionals",
+    "Math"
+  ],
+  "summary": "Decide if a hovercraft factory made a profit, a loss, or broke even from its monthly sales.",
+  "description": "You run a hovercraft factory that builds ten hovercrafts every month. Building one hovercraft costs 2,000,000, selling one earns 3,000,000, and insurance costs 1,000,000 per month. Given the number of hovercrafts sold this month, print Profit if you earned more than you spent, Loss if you earned less, or Broke Even if you earned exactly as much as you spent.",
+  "input_format": "One line containing a single integer: the number of hovercrafts sold this month, from 0 to 10.",
+  "output_format": "One line containing exactly one of: Profit, Loss, or Broke Even.",
+  "estimated_minutes": 10,
+  "hints": [
+    "Your building and insurance costs are the same every month, even if you sell nothing.",
+    "Work out how much money you earn for each hovercraft sold, then compare it with your total monthly cost.",
+    "Think about the three cases: revenue greater than cost, revenue smaller than cost, and revenue equal to cost."
+  ],
+  "method": {
+    "name": "hovercraft",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Compare money in and money out",
+    "heading": "Work out the break-even point",
+    "body": "You build ten hovercrafts every month whether you sell them or not, so your costs stay the same. Compare the money you earn from sales with that fixed monthly cost to decide the result.",
+    "steps": [
+      {
+        "label": "Read the sales",
+        "code": "sales = int(input())",
+        "detail": "Read the number of hovercrafts sold this month as an integer."
+      },
+      {
+        "label": "Find the total cost",
+        "code": "total_cost = 10 * 2000000 + 1000000",
+        "detail": "Building ten hovercrafts costs 2,000,000 each, plus 1,000,000 for insurance each month."
+      },
+      {
+        "label": "Find the money earned",
+        "code": "revenue = sales * 3000000",
+        "detail": "Each hovercraft sold brings in 3,000,000."
+      },
+      {
+        "label": "Compare the two amounts",
+        "code": "if revenue > total_cost:",
+        "detail": "Earning more than the total cost means a profit. Earning less means a loss, and earning exactly the same means you broke even."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "conditional-logic",
+      "title": "Conditional logic",
+      "summary": "Use if, elif, and else to choose different outputs for different cases."
+    },
+    {
+      "id": "basic-arithmetic",
+      "title": "Basic arithmetic",
+      "summary": "Multiply and add values to calculate costs and revenue."
+    },
+    {
+      "id": "compare-values",
+      "title": "Comparing values",
+      "summary": "Compare two numbers to decide whether one is greater, smaller, or equal."
+    }
+  ],
+  "flow": [
+    "Read the number of hovercrafts sold",
+    "Calculate the fixed monthly cost",
+    "Calculate the revenue from sales",
+    "Compare revenue with cost and print the result"
+  ],
+  "examples": [
+    {
+      "input": "5\n",
+      "output": "Loss\n",
+      "explanation": "Selling 5 earns 15,000,000, which is less than the 21,000,000 monthly cost, so the result is a loss."
+    },
+    {
+      "input": "7\n",
+      "output": "Broke Even\n",
+      "explanation": "Selling 7 earns 21,000,000, which exactly matches the 21,000,000 monthly cost."
+    },
+    {
+      "input": "10\n",
+      "output": "Profit\n",
+      "explanation": "Selling 10 earns 30,000,000, which is more than the 21,000,000 monthly cost."
+    }
+  ],
+  "starter_code": "sales = int(input())\n# TODO: Calculate the monthly cost and revenue, then print Profit, Loss, or Broke Even\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "5\n",
+      "expected": "Loss\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "7\n",
+      "expected": "Broke Even\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "10\n",
+      "expected": "Profit\n"
+    },
+    {
+      "name": "hidden_zero",
+      "visibility": "hidden",
+      "input": "0\n",
+      "expected": "Loss\n"
+    },
+    {
+      "name": "hidden_one",
+      "visibility": "hidden",
+      "input": "1\n",
+      "expected": "Loss\n"
+    },
+    {
+      "name": "hidden_six",
+      "visibility": "hidden",
+      "input": "6\n",
+      "expected": "Loss\n"
+    },
+    {
+      "name": "hidden_eight",
+      "visibility": "hidden",
+      "input": "8\n",
+      "expected": "Profit\n"
+    },
+    {
+      "name": "hidden_nine",
+      "visibility": "hidden",
+      "input": "9\n",
+      "expected": "Profit\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

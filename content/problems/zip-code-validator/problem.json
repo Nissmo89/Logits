@@ -1,0 +1,181 @@
+{
+  "id": "zip-code-validator",
+  "title": "Zip Code Validator",
+  "difficulty": "Easy",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Strings",
+    "Validation",
+    "Conditionals"
+  ],
+  "summary": "Check whether a zip code is exactly five digits long.",
+  "description": "Write a program that reads a zip code and decides whether it is valid. A valid zip code is exactly 5 characters long, contains only digits (0-9), and contains no spaces or letters. Print true if the zip code is valid, and print false if it is not. Print the words in lowercase.",
+  "input_format": "One line containing a string representing a zip code.",
+  "output_format": "One line containing true if the zip code is valid, or false if it is not.",
+  "estimated_minutes": 10,
+  "hints": [
+    "A valid zip code must pass two checks: its length and its characters.",
+    "Reading the input as text keeps leading zeros, such as in 01234.",
+    "The string method isdigit() is true only when every character is a digit.",
+    "Remember to print lowercase true or false, not Python True or False."
+  ],
+  "method": {
+    "name": "zip_code_validator",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Check length and digits",
+    "heading": "Two checks make a valid zip code",
+    "body": "A zip code is valid only when both conditions are true: it has exactly five characters and every character is a digit. Read the input as text so leading zeros are kept, then test each condition.",
+    "steps": [
+      {
+        "label": "Read as text",
+        "code": "zip_code = input()",
+        "detail": "Read the whole line as a string so a zip code such as 01234 keeps its leading zero."
+      },
+      {
+        "label": "Check the length",
+        "code": "len(zip_code) == 5",
+        "detail": "A valid zip code has exactly 5 characters, no more and no fewer."
+      },
+      {
+        "label": "Check every character",
+        "code": "zip_code.isdigit()",
+        "detail": "This is true only when every character is a digit, so letters, spaces, and signs fail."
+      },
+      {
+        "label": "Print the answer",
+        "code": "print(result)",
+        "detail": "Print lowercase true when both checks pass, and lowercase false otherwise."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-string-input",
+      "title": "Read a string",
+      "summary": "Read one line of text with input() and keep it as a string."
+    },
+    {
+      "id": "check-length",
+      "title": "Check string length",
+      "summary": "Use len() to check how many characters a string contains."
+    },
+    {
+      "id": "check-digits",
+      "title": "Check for digits",
+      "summary": "Use isdigit() to test whether every character in a string is a digit."
+    }
+  ],
+  "flow": [
+    "Read the zip code as a string",
+    "Check that it has exactly 5 characters",
+    "Check that every character is a digit",
+    "Print true if both checks pass, otherwise print false"
+  ],
+  "examples": [
+    {
+      "input": "752f78\n",
+      "output": "false\n",
+      "explanation": "The input is 6 characters long and contains letters, so it is not a valid zip code."
+    },
+    {
+      "input": "12345\n",
+      "output": "true\n",
+      "explanation": "The input is exactly 5 characters long and every character is a digit."
+    },
+    {
+      "input": "01234\n",
+      "output": "true\n",
+      "explanation": "A leading zero is still a digit, so this 5-digit zip code is valid."
+    }
+  ],
+  "starter_code": "# Read a zip code and print true if it is valid, otherwise false\nzip_code = input()\n\n# TODO: Check the length and digits, then print the result\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "752f78\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "12345\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "01234\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "valid_90210",
+      "visibility": "hidden",
+      "input": "90210\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "all_zeros",
+      "visibility": "hidden",
+      "input": "00000\n",
+      "expected": "true\n"
+    },
+    {
+      "name": "too_short",
+      "visibility": "hidden",
+      "input": "1234\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "too_long",
+      "visibility": "hidden",
+      "input": "123456\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "letters_only",
+      "visibility": "hidden",
+      "input": "abcde\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "mixed_letters",
+      "visibility": "hidden",
+      "input": "12a45\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "contains_space",
+      "visibility": "hidden",
+      "input": "12 34\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "empty_input",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "negative_sign",
+      "visibility": "hidden",
+      "input": "-1234\n",
+      "expected": "false\n"
+    },
+    {
+      "name": "decimal_point",
+      "visibility": "hidden",
+      "input": "123.4\n",
+      "expected": "false\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

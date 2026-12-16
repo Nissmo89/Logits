@@ -1,0 +1,144 @@
+{
+  "id": "logical-or-boolean-operators-3",
+  "title": "Logical or boolean operators 3",
+  "difficulty": "Starter",
+  "category": "SoloLearn Code Coach",
+  "tags": [
+    "Conditionals",
+    "Strings",
+    "Boolean"
+  ],
+  "summary": "Print exam day only when the input day is Friday.",
+  "description": "An exam is held at school every Friday. Read the day of the week from input. If the day is Friday, print exam day. Otherwise, print no exam. The day is given as a capitalized English day name, such as Friday or Monday.",
+  "input_format": "One line containing the day of the week, such as Friday.",
+  "output_format": "One line containing \"exam day\" if the day is Friday, otherwise \"no exam\".",
+  "estimated_minutes": 5,
+  "hints": [
+    "Read the day with input() and keep it as text.",
+    "Compare the day with \"Friday\" using ==.",
+    "A conditional expression can choose between \"exam day\" and \"no exam\" based on that comparison."
+  ],
+  "method": {
+    "name": "logical_or_boolean_operators_3",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Compare one day",
+    "heading": "Choose a message with a conditional expression",
+    "body": "Read the day as text, compare it with Friday, and use a conditional expression to choose between the two possible messages.",
+    "steps": [
+      {
+        "label": "Read the day",
+        "code": "day = input()",
+        "detail": "Read the day of the week as text from one line of input."
+      },
+      {
+        "label": "Check for Friday",
+        "code": "day == \"Friday\"",
+        "detail": "Use == to compare the text exactly with Friday. This check is true only for Friday."
+      },
+      {
+        "label": "Pick a message",
+        "code": "message = \"exam day\" if day == \"Friday\" else \"no exam\"",
+        "detail": "A conditional expression chooses the first message when the check is true and the second message otherwise."
+      },
+      {
+        "label": "Print the message",
+        "code": "print(message)",
+        "detail": "Print the message you chose on its own line."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "read-string-input",
+      "title": "Read string input",
+      "summary": "Use input() to read one line of text."
+    },
+    {
+      "id": "compare-strings",
+      "title": "Compare strings",
+      "summary": "Use == to check whether text matches an expected value exactly."
+    },
+    {
+      "id": "conditional-expression",
+      "title": "Conditional expression",
+      "summary": "Choose one of two values based on whether a condition is true."
+    }
+  ],
+  "flow": [
+    "Read the day of the week",
+    "Check if the day is Friday",
+    "Print exam day or no exam"
+  ],
+  "examples": [
+    {
+      "input": "Friday\n",
+      "output": "exam day\n",
+      "explanation": "The day is Friday, so it is exam day."
+    },
+    {
+      "input": "Monday\n",
+      "output": "no exam\n",
+      "explanation": "Monday is not Friday, so there is no exam."
+    }
+  ],
+  "starter_code": "# Read the day of the week\nday = input()\n\n# TODO: Print \"exam day\" if it is Friday, otherwise print \"no exam\"\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "Friday\n",
+      "expected": "exam day\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "Monday\n",
+      "expected": "no exam\n"
+    },
+    {
+      "name": "wednesday",
+      "visibility": "hidden",
+      "input": "Wednesday\n",
+      "expected": "no exam\n"
+    },
+    {
+      "name": "thursday",
+      "visibility": "hidden",
+      "input": "Thursday\n",
+      "expected": "no exam\n"
+    },
+    {
+      "name": "saturday",
+      "visibility": "hidden",
+      "input": "Saturday\n",
+      "expected": "no exam\n"
+    },
+    {
+      "name": "sunday",
+      "visibility": "hidden",
+      "input": "Sunday\n",
+      "expected": "no exam\n"
+    },
+    {
+      "name": "tuesday",
+      "visibility": "hidden",
+      "input": "Tuesday\n",
+      "expected": "no exam\n"
+    },
+    {
+      "name": "empty_line",
+      "visibility": "hidden",
+      "input": "\n",
+      "expected": "no exam\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}

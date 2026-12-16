@@ -1,0 +1,145 @@
+{
+  "id": "check-even-or-odd",
+  "title": "Check Even or Odd",
+  "difficulty": "Starter",
+  "category": "Number-Based",
+  "tags": [
+    "Numbers",
+    "Modulo",
+    "Conditionals"
+  ],
+  "summary": "Check whether a number is even or odd.",
+  "description": "Given a single integer, determine whether it is even or odd. A number is even when it divides exactly by 2 with no remainder. A number is odd when dividing it by 2 leaves a remainder of 1. Print Even for even numbers and Odd for odd numbers. Zero is even. Negative numbers follow the same rule: -4 is even and -3 is odd.",
+  "input_format": "One line containing a single integer, which may be positive, negative, or zero.",
+  "output_format": "One line containing the word Even if the number is even, or the word Odd if the number is odd.",
+  "estimated_minutes": 5,
+  "hints": [
+    "Think about what is left over when a number is divided by 2.",
+    "In Python, the % operator gives the remainder after division.",
+    "Check whether the remainder when divided by 2 is 0."
+  ],
+  "method": {
+    "name": "check_even_or_odd",
+    "language": "python",
+    "mode": "stdin"
+  },
+  "lesson": {
+    "eyebrow": "Remainders tell the story",
+    "heading": "Use the remainder after dividing by 2",
+    "body": "Even numbers split into two equal groups with nothing left over, while odd numbers have one left over. In Python, the % operator gives the remainder after division, so checking the remainder when a number is divided by 2 tells you which case you are in.",
+    "steps": [
+      {
+        "label": "Read the number",
+        "code": "number = int(input())",
+        "detail": "Read the number directly as an integer."
+      },
+      {
+        "label": "Find the remainder",
+        "code": "remainder = number % 2",
+        "detail": "The % operator gives the remainder after dividing by 2. It is 0 for even numbers and 1 for odd numbers."
+      },
+      {
+        "label": "Choose the answer",
+        "code": "if remainder == 0:",
+        "detail": "Use an if statement to check whether the remainder is 0, then print the matching word in each branch."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "modulo-remainder",
+      "title": "Remainder with modulo",
+      "summary": "Use % to find what is left over after division."
+    },
+    {
+      "id": "conditional-check",
+      "title": "Conditional check",
+      "summary": "Use if and else to choose between two possible outputs."
+    }
+  ],
+  "flow": [
+    "Read the integer",
+    "Compute the remainder when divided by 2",
+    "Print Even if the remainder is 0, otherwise print Odd"
+  ],
+  "examples": [
+    {
+      "input": "4\n",
+      "output": "Even\n",
+      "explanation": "4 divides exactly by 2 with no remainder, so it is even."
+    },
+    {
+      "input": "7\n",
+      "output": "Odd\n",
+      "explanation": "7 divided by 2 leaves a remainder of 1, so it is odd."
+    },
+    {
+      "input": "0\n",
+      "output": "Even\n",
+      "explanation": "Zero divides exactly by 2 with no remainder, so it is even."
+    }
+  ],
+  "starter_code": "number = int(input())\n\n# TODO: check the remainder and print Even or Odd\n",
+  "test_cases": [
+    {
+      "name": "example_1",
+      "visibility": "example",
+      "input": "4\n",
+      "expected": "Even\n"
+    },
+    {
+      "name": "example_2",
+      "visibility": "example",
+      "input": "7\n",
+      "expected": "Odd\n"
+    },
+    {
+      "name": "example_3",
+      "visibility": "example",
+      "input": "0\n",
+      "expected": "Even\n"
+    },
+    {
+      "name": "one_is_odd",
+      "visibility": "hidden",
+      "input": "1\n",
+      "expected": "Odd\n"
+    },
+    {
+      "name": "two_is_even",
+      "visibility": "hidden",
+      "input": "2\n",
+      "expected": "Even\n"
+    },
+    {
+      "name": "negative_even",
+      "visibility": "hidden",
+      "input": "-4\n",
+      "expected": "Even\n"
+    },
+    {
+      "name": "negative_odd",
+      "visibility": "hidden",
+      "input": "-3\n",
+      "expected": "Odd\n"
+    },
+    {
+      "name": "large_even",
+      "visibility": "hidden",
+      "input": "1000000\n",
+      "expected": "Even\n"
+    },
+    {
+      "name": "large_odd",
+      "visibility": "hidden",
+      "input": "999999\n",
+      "expected": "Odd\n"
+    }
+  ],
+  "runner": {
+    "language": "python",
+    "mode": "stdin",
+    "caller_code": null,
+    "time_limit_ms": 15000
+  }
+}
