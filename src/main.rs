@@ -52,6 +52,12 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     let paths = locate_app_paths()?;
+    if let Err(error) = runner::prepare_runtime() {
+        eprintln!("Python runtime setup is not ready: {error}");
+        eprintln!(
+            "Logits will start, but code execution will be unavailable until Wasmer can download Python once."
+        );
+    }
     let listener = TcpListener::bind(("127.0.0.1", requested_port))?;
     let address = listener.local_addr()?;
     let expected_host = address.to_string();
@@ -264,7 +270,10 @@ fn load_problem_list(content: &Path) -> Result<Vec<serde_json::Value>, String> {
         let problem_file = if path.is_dir() {
             let candidate = path.join("problem.json");
             candidate.is_file().then_some(candidate)
-        } else if path.extension().is_some_and(|extension| extension == "json") {
+        } else if path
+            .extension()
+            .is_some_and(|extension| extension == "json")
+        {
             Some(path)
         } else {
             None
@@ -310,44 +319,38 @@ fn check_solution(content: &Path, check: CheckRequest) -> serde_json::Value {
         return serde_json::json!({"error": "This problem has no test cases."});
     }
 
+    let inputs: Vec<String> = selected
+        .iter()
+        .map(|case| case["input"].as_str().unwrap_or("").to_string())
+        .collect();
+    let executions = match runner::run_python_cases(&check.code, &inputs) {
+        Ok(executions) => executions,
+        Err(error) => return serde_json::json!({"error": error}),
+    };
     let mut results = Vec::with_capacity(selected.len());
     let mut passed = 0usize;
     for (index, case) in selected.iter().enumerate() {
-        let input = case["input"].as_str().unwrap_or("");
+        let run = &executions[index];
         let expected = case["expected"].as_str().unwrap_or("");
         let visible = case["visibility"] == "example";
-        match runner::run_python(&check.code, input) {
-            Ok(run) => {
-                let correct = normalize(&run.stdout) == normalize(expected) && run.exit_code == 0;
-                if correct {
-                    passed += 1;
-                }
-                let mut item = serde_json::json!({
-                    "label": if visible { format!("Example {}", index + 1) } else { format!("Test {}", index + 1) },
-                    "passed": correct,
-                    "visible": visible,
-                    "output": run.stdout,
-                    "error": run.stderr,
-                    "exit_code": run.exit_code
-                });
-                if visible {
-                    item["input"] = serde_json::Value::String(input.to_string());
-                    item["expected"] = serde_json::Value::String(expected.to_string());
-                }
-                results.push(item);
-            }
-            Err(error) => {
-                results.push(serde_json::json!({
-                    "label": if visible { format!("Example {}", index + 1) } else { format!("Test {}", index + 1) },
-                    "passed": false,
-                    "visible": visible,
-                    "output": "",
-                    "error": error,
-                    "exit_code": -1
-                }));
-                break;
-            }
+        let correct = normalize(&run.stdout) == normalize(expected) && run.exit_code == 0;
+        if correct {
+            passed += 1;
         }
+        let mut item = serde_json::json!({
+            "label": if visible { format!("Example {}", index + 1) } else { format!("Test {}", index + 1) },
+            "passed": correct,
+            "visible": visible,
+            "output": run.stdout,
+            "error": run.stderr,
+            "exit_code": run.exit_code
+        });
+        if visible {
+            item["input"] =
+                serde_json::Value::String(case["input"].as_str().unwrap_or("").to_string());
+            item["expected"] = serde_json::Value::String(expected.to_string());
+        }
+        results.push(item);
     }
 
     let count = results.len();
@@ -413,9 +416,7 @@ fn safe_static_path(web: &Path, relative: &str) -> Option<PathBuf> {
 fn respond_json(request: Request, status: StatusCode, value: serde_json::Value) {
     let response = Response::from_string(value.to_string())
         .with_status_code(status)
-        .with_header(
-            Header::from_bytes("Content-Type", "application/json; charset=utf-8").unwrap(),
-        )
+        .with_header(Header::from_bytes("Content-Type", "application/json; charset=utf-8").unwrap())
         .with_header(
             Header::from_bytes("Cache-Control", "no-store, no-cache, must-revalidate").unwrap(),
         );

@@ -14,9 +14,11 @@ Logits is a beginner-first coding practice app. It runs as a small local console
 
 - Rust toolchain (edition 2024).
 - Wasmer CLI 7.x on `PATH`, in its standard Windows install folder, or `LOGITS_WASMER` pointing to the executable.
-- Network on the first run so Wasmer can fetch the pinned Python WASI package `python/python@=3.13.18`, unless it is already cached.
+- Network during first setup if the pinned Python WASI package `python/python@=3.13.18` is not already in Wasmer's local cache.
 
-Install Wasmer using the [official instructions](https://docs.wasmer.io/install/). To fetch the Python package before starting Logits, run:
+Install Wasmer using the [official instructions](https://docs.wasmer.io/install/). Logits prepares Python when the app starts: it first checks the local cache offline, and only downloads the package if that check misses. The package and compiled artifacts stay in the user's `.wasmer` cache for later launches.
+
+To prepare Python manually while online, run:
 
 ```powershell
 wasmer run python/python@=3.13.18 -- -c "print(1 + 1)"
@@ -30,7 +32,7 @@ cargo run
 
 The app binds to loopback on an available port, prints the local URL, and opens it in the default browser. Use `cargo run -- --no-browser` to only print the URL, or `cargo run -- --port 8765` to request a fixed port.
 
-The first code run can take longer while Wasmer fetches the Python package. Later runs use the local cache. The runner passes only a temporary working directory to the sandbox and applies time and output limits. The app server binds only to `127.0.0.1`.
+Submissions run in offline mode. Each submission starts one Wasmer/Python guest for its selected test cases, avoiding one Wasmer launch per test. Cases receive separate learner namespaces and standard streams, while the submission's temporary workspace is removed afterward. A 15-second execution budget is applied per selected case, and combined output is capped at 1 MB. The app server binds only to `127.0.0.1`.
 
 ## Layout
 
