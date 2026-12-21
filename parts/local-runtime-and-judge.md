@@ -7,9 +7,9 @@
 - The app starts from a Rust console executable.
 - It binds its HTTP server to `127.0.0.1` on an available port and serves the browser UI and a small JSON API.
 - The browser handles lessons, playground interactions, the problem map, and the code editor.
-- The Rust backend writes learner code into a temporary directory and calls Wasmer with the Python WASI package `python/python@=3.13.18`.
+- The Rust backend writes learner code into a temporary directory and calls Wasmer with `--offline` against a local `python-3.13.18.webc` downloaded once from `python/python@=3.13.18` (because Wasmer 7.x `--offline` skips the registry cache and only resolves local sources).
 - The checker compares normalized standard output against the problem's expected output for each oracle case.
-- The local development machine has Wasmer `7.5.0` and the pinned Python package cached. Runtime packaging is still a follow-up.
+- The local development machine has Wasmer `7.6.0` and can save `python-3.13.18.webc` into `%LOCALAPPDATA%\Logits\runtime\` (or supply `LOGITS_PYTHON_WEBC` / bundled `tools/wasmer/python-3.13.18.webc`). Runtime packaging is still a follow-up.
 
 ## Initial API
 

@@ -1,6 +1,7 @@
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::io::Read;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
@@ -8,9 +9,10 @@ use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 const PYTHON_PACKAGE: &str = "python/python@=3.13.18";
+const PYTHON_WEBC_FILENAME: &str = "python-3.13.18.webc";
 const MAX_OUTPUT_BYTES: usize = 1024 * 1024;
 const PER_CASE_LIMIT: Duration = Duration::from_secs(15);
-static RUNTIME_READY: std::sync::OnceLock<Result<(), String>> = std::sync::OnceLock::new();
+static RUNTIME_READY: std::sync::OnceLock<Result<PathBuf, String>> = std::sync::OnceLock::new();
 static RUN_ID: AtomicUsize = AtomicUsize::new(0);
 
 struct TempRunDir(std::path::PathBuf);
@@ -35,44 +37,211 @@ struct BatchRequest<'a> {
 }
 
 pub fn prepare_runtime() -> Result<(), String> {
+    ensure_python_webc().map(|_| ())
+}
+
+fn ensure_python_webc() -> Result<PathBuf, String> {
     RUNTIME_READY.get_or_init(prepare_runtime_once).clone()
 }
 
-fn prepare_runtime_once() -> Result<(), String> {
+fn prepare_runtime_once() -> Result<PathBuf, String> {
     let wasmer = locate_wasmer()?;
-    let mut command = Command::new(wasmer);
-    command.args(["run", "--offline", PYTHON_PACKAGE, "--", "-c", "pass"]);
-    let status = command.status();
-    if status.as_ref().is_ok_and(|status| status.success()) {
-        return Ok(());
-    }
+    let python_webc = locate_or_download_python_webc(&wasmer)?;
 
-    // A cache miss is the one allowed setup download. All learner runs are offline.
-    let wasmer = locate_wasmer()?;
-    let mut command = Command::new(wasmer);
+    // Verify the local .webc runs offline and warm Wasmer's compiled module cache.
+    let mut command = build_smoke_command(&wasmer, &python_webc);
     command
-        .args(["run", PYTHON_PACKAGE, "--", "-c", "print(1 + 1)"])
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::piped());
     let output = command.output().map_err(|error| {
         format!(
-            "Could not prepare the local Python runtime: {error}. Check Wasmer directly with `wasmer run {PYTHON_PACKAGE} -- -c \"print(1 + 1)\"`."
+            "Could not start the local Python runtime at {}: {error}.",
+            python_webc.display()
         )
     })?;
     if output.status.success() {
-        Ok(())
+        Ok(python_webc)
     } else {
         Err(format!(
-            "Python runtime setup failed ({}): {}. Check Wasmer directly with `wasmer run {PYTHON_PACKAGE} -- -c \"print(1 + 1)\"`.",
+            "Local Python runtime check failed ({}) for {}: {}. Check Wasmer directly with `wasmer run --offline \"{}\" -- -c \"print(1 + 1)\"`.",
             output.status,
-            String::from_utf8_lossy(&output.stderr).trim()
+            python_webc.display(),
+            String::from_utf8_lossy(&output.stderr).trim(),
+            python_webc.display()
         ))
     }
 }
 
+fn locate_or_download_python_webc(wasmer: &Path) -> Result<PathBuf, String> {
+    if let Some(path) = std::env::var_os("LOGITS_PYTHON_WEBC") {
+        let path = PathBuf::from(path);
+        if path.is_file() {
+            return Ok(path);
+        }
+        return Err(format!(
+            "LOGITS_PYTHON_WEBC does not point to a file: {}",
+            path.display()
+        ));
+    }
+
+    if let Ok(app) = std::env::current_exe() {
+        if let Some(dir) = app.parent() {
+            let bundled = dir.join("tools").join("wasmer").join(PYTHON_WEBC_FILENAME);
+            if bundled.is_file() {
+                return Ok(bundled);
+            }
+        }
+    }
+
+    let target = default_python_webc_path()?;
+    if target.is_file() {
+        return Ok(target);
+    }
+
+    download_python_webc(wasmer, &target)?;
+    Ok(target)
+}
+
+fn default_python_webc_path() -> Result<PathBuf, String> {
+    let base = default_data_dir()?;
+    Ok(python_webc_path_in(&base))
+}
+
+fn python_webc_path_in(base: &Path) -> PathBuf {
+    base.join("runtime").join(PYTHON_WEBC_FILENAME)
+}
+
+fn default_data_dir() -> Result<PathBuf, String> {
+    #[cfg(windows)]
+    {
+        if let Some(dir) = std::env::var_os("LOCALAPPDATA") {
+            return Ok(PathBuf::from(dir).join("Logits"));
+        }
+        if let Some(profile) = std::env::var_os("USERPROFILE") {
+            return Ok(PathBuf::from(profile)
+                .join("AppData")
+                .join("Local")
+                .join("Logits"));
+        }
+    }
+    #[cfg(target_os = "macos")]
+    {
+        if let Some(home) = std::env::var_os("HOME") {
+            return Ok(PathBuf::from(home)
+                .join("Library")
+                .join("Application Support")
+                .join("Logits"));
+        }
+    }
+    #[cfg(all(unix, not(target_os = "macos")))]
+    {
+        if let Some(dir) = std::env::var_os("XDG_DATA_HOME").filter(|value| !value.is_empty()) {
+            return Ok(PathBuf::from(dir).join("logits"));
+        }
+        if let Some(home) = std::env::var_os("HOME") {
+            return Ok(PathBuf::from(home)
+                .join(".local")
+                .join("share")
+                .join("logits"));
+        }
+    }
+    Err(
+        "Could not determine a local data directory for Python. Set LOGITS_PYTHON_WEBC to a downloaded .webc file."
+            .to_string(),
+    )
+}
+
+fn download_python_webc(wasmer: &Path, target: &Path) -> Result<(), String> {
+    let parent = target
+        .parent()
+        .ok_or_else(|| format!("Invalid local Python runtime path: {}", target.display()))?;
+    fs::create_dir_all(parent).map_err(|error| {
+        format!(
+            "Could not create local Python runtime directory {}: {error}",
+            parent.display()
+        )
+    })?;
+
+    // Download into a sibling temp file so interrupted downloads never leave a corrupt .webc.
+    let stamp = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_millis();
+    let part_path = parent.join(format!(
+        "{PYTHON_WEBC_FILENAME}.{}-{stamp}.part",
+        std::process::id()
+    ));
+
+    let mut command = Command::new(wasmer);
+    command
+        .arg("package")
+        .arg("download")
+        .arg(PYTHON_PACKAGE)
+        .arg("--validate")
+        .arg("-o")
+        .arg(&part_path)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::piped());
+
+    let output = command.output().map_err(|error| {
+        let _ = fs::remove_file(&part_path);
+        format!(
+            "Could not download the local Python runtime: {error}. Download it manually with `wasmer package download {PYTHON_PACKAGE} --validate -o \"{}\"`.",
+            target.display()
+        )
+    })?;
+
+    if !output.status.success() {
+        let _ = fs::remove_file(&part_path);
+        return Err(format!(
+            "Python runtime download failed ({}): {}. Download it manually with `wasmer package download {PYTHON_PACKAGE} --validate -o \"{}\"`.",
+            output.status,
+            String::from_utf8_lossy(&output.stderr).trim(),
+            target.display()
+        ));
+    }
+
+    if let Err(error) = fs::rename(&part_path, target) {
+        let _ = fs::remove_file(&part_path);
+        if target.is_file() {
+            return Ok(());
+        }
+        return Err(format!(
+            "Could not save downloaded Python runtime to {}: {error}",
+            target.display()
+        ));
+    }
+
+    Ok(())
+}
+
+fn build_smoke_command(wasmer: &Path, python_webc: &Path) -> Command {
+    let mut command = Command::new(wasmer);
+    command
+        .arg("run")
+        .arg("--offline")
+        .arg(python_webc)
+        .args(["--", "-c", "pass"]);
+    command
+}
+
+fn build_worker_command(wasmer: &Path, python_webc: &Path, workspace: &Path) -> Command {
+    let mut command = Command::new(wasmer);
+    command
+        .arg("run")
+        .arg("--offline")
+        .arg("--volume")
+        .arg(".:/workspace")
+        .arg(python_webc)
+        .args(["--", "/workspace/harness.py", "/workspace/request.json"])
+        .current_dir(workspace);
+    command
+}
+
 pub fn run_python_cases(code: &str, inputs: &[String]) -> Result<Vec<RunOutput>, String> {
-    prepare_runtime()?;
+    let python_webc = ensure_python_webc()?;
     if inputs.is_empty() {
         return Err("No test cases were provided.".to_string());
     }
@@ -88,24 +257,13 @@ pub fn run_python_cases(code: &str, inputs: &[String]) -> Result<Vec<RunOutput>,
     fs::write(&harness_path, PYTHON_HARNESS)
         .map_err(|error| format!("Could not save Python harness: {error}"))?;
 
-    let mut command = Command::new(wasmer);
+    let mut command = build_worker_command(&wasmer, &python_webc, workspace);
     let mut child = command
-        .args([
-            "run",
-            "--offline",
-            "--volume",
-            ".:/workspace",
-            PYTHON_PACKAGE,
-            "--",
-            "/workspace/harness.py",
-            "/workspace/request.json",
-        ])
-        .current_dir(workspace)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .map_err(|error| format!("Could not start the cached Python worker: {error}"))?;
+        .map_err(|error| format!("Could not start the local Python worker: {error}"))?;
 
     let stdout = child.stdout.take().expect("stdout was piped");
     let stderr = child.stderr.take().expect("stderr was piped");
@@ -293,3 +451,58 @@ for test_input in request["inputs"]:
     results.append({"stdout": output.getvalue(), "stderr": errors.getvalue(), "exit_code": exit_code})
 print(json.dumps(results, ensure_ascii=False))
 "#;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::ffi::OsStr;
+
+    #[test]
+    fn python_webc_path_uses_runtime_subdirectory() {
+        let base = Path::new("logits-data");
+        assert_eq!(
+            python_webc_path_in(base),
+            base.join("runtime").join(PYTHON_WEBC_FILENAME)
+        );
+    }
+
+    #[test]
+    fn runner_smoke_command_uses_offline_local_webc() {
+        let webc = Path::new("local/python-3.13.18.webc");
+        let command = build_smoke_command(Path::new("wasmer"), webc);
+        let args: Vec<&OsStr> = command.get_args().collect();
+        assert_eq!(
+            args,
+            vec![
+                OsStr::new("run"),
+                OsStr::new("--offline"),
+                webc.as_os_str(),
+                OsStr::new("--"),
+                OsStr::new("-c"),
+                OsStr::new("pass"),
+            ]
+        );
+    }
+
+    #[test]
+    fn runner_worker_command_mounts_workspace_and_uses_offline_local_webc() {
+        let webc = Path::new("local/python-3.13.18.webc");
+        let workspace = Path::new("tmp-workspace");
+        let command = build_worker_command(Path::new("wasmer"), webc, workspace);
+        let args: Vec<&OsStr> = command.get_args().collect();
+        assert_eq!(
+            args,
+            vec![
+                OsStr::new("run"),
+                OsStr::new("--offline"),
+                OsStr::new("--volume"),
+                OsStr::new(".:/workspace"),
+                webc.as_os_str(),
+                OsStr::new("--"),
+                OsStr::new("/workspace/harness.py"),
+                OsStr::new("/workspace/request.json"),
+            ]
+        );
+        assert_eq!(command.get_current_dir(), Some(workspace));
+    }
+}

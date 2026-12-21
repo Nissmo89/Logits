@@ -14,14 +14,21 @@ Logits is a beginner-first coding practice app. It runs as a small local console
 
 - Rust toolchain (edition 2024).
 - Wasmer CLI 7.x on `PATH`, in its standard Windows install folder, or `LOGITS_WASMER` pointing to the executable.
-- Network during first setup if the pinned Python WASI package `python/python@=3.13.18` is not already in Wasmer's local cache.
+- Network during first setup if `python-3.13.18.webc` is not already saved locally.
 
-Install Wasmer using the [official instructions](https://docs.wasmer.io/install/). Logits prepares Python when the app starts: it first checks Wasmer's default local cache offline, and only downloads the package if that check misses. The package and compiled artifacts stay in Wasmer's own cache for later launches.
+Install Wasmer using the [official instructions](https://docs.wasmer.io/install/). Logits keeps the pinned Python WASI package `python/python@=3.13.18` as a local `.webc` file so learner runs never query the registry after setup. On startup, Logits checks:
 
-To prepare Python manually while online, run:
+1. `LOGITS_PYTHON_WEBC`, if set.
+2. `tools/wasmer/python-3.13.18.webc` next to the executable, if bundled.
+3. The local app data folder (`%LOCALAPPDATA%\Logits\runtime\python-3.13.18.webc` on Windows, `~/Library/Application Support/Logits/runtime/python-3.13.18.webc` on macOS, or `$XDG_DATA_HOME/logits/runtime/python-3.13.18.webc` / `~/.local/share/logits/runtime/python-3.13.18.webc` on Linux).
+
+If none exists, Logits downloads it once with `wasmer package download --validate`, then verifies it with `wasmer run --offline` (which also warms Wasmer's compiled module cache).
+
+To download or test it manually while online:
 
 ```powershell
-wasmer run python/python@=3.13.18 -- -c "print(1 + 1)"
+wasmer package download python/python@=3.13.18 --validate -o "$env:LOCALAPPDATA\Logits\runtime\python-3.13.18.webc"
+wasmer run --offline "$env:LOCALAPPDATA\Logits\runtime\python-3.13.18.webc" -- -c "print(1 + 1)"
 ```
 
 ## Run
