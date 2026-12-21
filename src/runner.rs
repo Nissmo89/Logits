@@ -3,8 +3,8 @@ use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -12,7 +12,8 @@ const PYTHON_PACKAGE: &str = "python/python@=3.13.18";
 const PYTHON_WEBC_FILENAME: &str = "python-3.13.18.webc";
 const MAX_OUTPUT_BYTES: usize = 1024 * 1024;
 const PER_CASE_LIMIT: Duration = Duration::from_secs(15);
-static RUNTIME_READY: std::sync::OnceLock<Result<PathBuf, String>> = std::sync::OnceLock::new();
+const STALE_TEMP_AGE: Duration = Duration::from_secs(60 * 60);
+static RUNTIME_READY: Mutex<Option<PathBuf>> = Mutex::new(None);
 static RUN_ID: AtomicUsize = AtomicUsize::new(0);
 
 struct TempRunDir(std::path::PathBuf);
@@ -41,7 +42,18 @@ pub fn prepare_runtime() -> Result<(), String> {
 }
 
 fn ensure_python_webc() -> Result<PathBuf, String> {
-    RUNTIME_READY.get_or_init(prepare_runtime_once).clone()
+    let mut guard = RUNTIME_READY
+        .lock()
+        .map_err(|_| "Runtime initialization lock poisoned.".to_string())?;
+    if let Some(path) = guard.as_ref() {
+        if path.is_file() {
+            return Ok(path.clone());
+        }
+        *guard = None;
+    }
+    let path = prepare_runtime_once()?;
+    *guard = Some(path.clone());
+    Ok(path)
 }
 
 fn prepare_runtime_once() -> Result<PathBuf, String> {
@@ -95,12 +107,43 @@ fn locate_or_download_python_webc(wasmer: &Path) -> Result<PathBuf, String> {
     }
 
     let target = default_python_webc_path()?;
+    if let Some(parent) = target.parent() {
+        cleanup_stale_runtime_temp_files(parent, SystemTime::now());
+    }
     if target.is_file() {
         return Ok(target);
     }
 
     download_python_webc(wasmer, &target)?;
     Ok(target)
+}
+
+fn cleanup_stale_runtime_temp_files(dir: &Path, now: SystemTime) {
+    let Ok(entries) = fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if !path.is_file() {
+            continue;
+        }
+        let Some(name) = path.file_name().and_then(|value| value.to_str()) else {
+            continue;
+        };
+        let is_temp = name.starts_with(".tmp") || name.ends_with(".part");
+        if !is_temp {
+            continue;
+        }
+        let Ok(metadata) = entry.metadata() else {
+            continue;
+        };
+        let Ok(modified) = metadata.modified() else {
+            continue;
+        };
+        if now.duration_since(modified).is_ok_and(|age| age >= STALE_TEMP_AGE) {
+            let _ = fs::remove_file(&path);
+        }
+    }
 }
 
 fn default_python_webc_path() -> Result<PathBuf, String> {
@@ -112,7 +155,7 @@ fn python_webc_path_in(base: &Path) -> PathBuf {
     base.join("runtime").join(PYTHON_WEBC_FILENAME)
 }
 
-fn default_data_dir() -> Result<PathBuf, String> {
+pub(crate) fn default_data_dir() -> Result<PathBuf, String> {
     #[cfg(windows)]
     {
         if let Some(dir) = std::env::var_os("LOCALAPPDATA") {
@@ -504,5 +547,37 @@ mod tests {
             ]
         );
         assert_eq!(command.get_current_dir(), Some(workspace));
+    }
+
+    #[test]
+    fn cleanup_removes_only_stale_temp_files() {
+        let stamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_nanos();
+        let dir = std::env::temp_dir().join(format!(
+            "logits-runtime-cleanup-test-{}-{stamp}",
+            std::process::id()
+        ));
+        fs::create_dir_all(&dir).expect("create temp dir");
+        let stale_tmp = dir.join(".tmpold123");
+        let stale_part = dir.join("python.webc.part");
+        let keep_webc = dir.join(PYTHON_WEBC_FILENAME);
+        fs::write(&stale_tmp, b"old").unwrap();
+        fs::write(&stale_part, b"old").unwrap();
+        fs::write(&keep_webc, b"keep").unwrap();
+
+        let future = SystemTime::now() + STALE_TEMP_AGE + Duration::from_secs(5);
+        cleanup_stale_runtime_temp_files(&dir, future);
+        assert!(!stale_tmp.exists());
+        assert!(!stale_part.exists());
+        assert!(keep_webc.exists());
+
+        let fresh_tmp = dir.join(".tmpfresh");
+        fs::write(&fresh_tmp, b"fresh").unwrap();
+        cleanup_stale_runtime_temp_files(&dir, SystemTime::now());
+        assert!(fresh_tmp.exists());
+
+        let _ = fs::remove_dir_all(&dir);
     }
 }

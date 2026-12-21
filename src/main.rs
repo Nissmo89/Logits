@@ -1,3 +1,4 @@
+mod progress;
 mod runner;
 
 use serde::Deserialize;
@@ -10,6 +11,7 @@ use std::thread;
 use tiny_http::{Header, Method, Request, Response, Server, StatusCode};
 
 const MAX_REQUEST_BYTES: u64 = 256 * 1024;
+const DEFAULT_PORT: u16 = 8765;
 
 #[derive(Clone)]
 struct AppPaths {
@@ -24,6 +26,11 @@ struct CheckRequest {
     mode: Option<String>,
 }
 
+#[derive(Deserialize)]
+struct SaveSolutionRequest {
+    code: String,
+}
+
 fn main() {
     if let Err(error) = run() {
         eprintln!("Logits could not start: {error}");
@@ -32,18 +39,20 @@ fn main() {
 }
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
-    let mut requested_port = 0u16;
+    let mut requested_port = DEFAULT_PORT;
+    let mut port_explicit = false;
     let mut open_browser = true;
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--port" => {
                 requested_port = args.next().ok_or("--port needs a number")?.parse::<u16>()?;
+                port_explicit = true;
             }
             "--no-browser" => open_browser = false,
             "--help" | "-h" => {
                 println!(
-                    "Logits local learning app\n\nUsage: logits [--port NUMBER] [--no-browser]\n\nPort 0 (the default) selects an available local port."
+                    "Logits local learning app\n\nUsage: logits [--port NUMBER] [--no-browser]\n\nDefaults to port {DEFAULT_PORT} (falls back to an available port if busy). Port 0 selects an available local port."
                 );
                 return Ok(());
             }
@@ -52,13 +61,19 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     let paths = locate_app_paths()?;
+    let progress_store = locate_progress_store();
+    if progress_store.is_none() {
+        eprintln!(
+            "Local progress vault is unavailable (set LOGITS_USER_DATA_DIR to choose a folder)."
+        );
+    }
     if let Err(error) = runner::prepare_runtime() {
         eprintln!("Python runtime setup is not ready: {error}");
         eprintln!(
             "Logits will start, but code execution will be unavailable until Wasmer can download Python once."
         );
     }
-    let listener = TcpListener::bind(("127.0.0.1", requested_port))?;
+    let listener = bind_server(requested_port, port_explicit)?;
     let address = listener.local_addr()?;
     let expected_host = address.to_string();
     let expected_origin = format!("http://{expected_host}");
@@ -74,11 +89,43 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
 
     for request in server.incoming_requests() {
         let paths = paths.clone();
+        let progress_store = progress_store.clone();
         let expected_host = expected_host.clone();
         let expected_origin = expected_origin.clone();
-        thread::spawn(move || handle_request(request, paths, &expected_host, &expected_origin));
+        thread::spawn(move || {
+            handle_request(
+                request,
+                paths,
+                progress_store,
+                &expected_host,
+                &expected_origin,
+            )
+        });
     }
     Ok(())
+}
+
+fn bind_server(requested_port: u16, port_explicit: bool) -> std::io::Result<TcpListener> {
+    match TcpListener::bind(("127.0.0.1", requested_port)) {
+        Ok(listener) => Ok(listener),
+        Err(error)
+            if !port_explicit
+                && requested_port != 0
+                && error.kind() == std::io::ErrorKind::AddrInUse =>
+        {
+            TcpListener::bind(("127.0.0.1", 0))
+        }
+        Err(error) => Err(error),
+    }
+}
+
+fn locate_progress_store() -> Option<progress::ProgressStore> {
+    let root = if let Some(dir) = std::env::var_os("LOGITS_USER_DATA_DIR") {
+        PathBuf::from(dir)
+    } else {
+        runner::default_data_dir().ok()?
+    };
+    Some(progress::ProgressStore::new(root))
 }
 
 fn locate_app_paths() -> Result<AppPaths, Box<dyn std::error::Error>> {
@@ -133,6 +180,7 @@ fn open_url(url: &str) {
 fn handle_request(
     mut request: Request,
     paths: AppPaths,
+    progress_store: Option<progress::ProgressStore>,
     expected_host: &str,
     expected_origin: &str,
 ) {
@@ -195,23 +243,125 @@ fn handle_request(
         return;
     }
 
-    if method == Method::Post && url == "/api/check" {
-        let mut body = String::new();
-        let read_result = request
-            .as_reader()
-            .take(MAX_REQUEST_BYTES)
-            .read_to_string(&mut body);
-        if let Err(error) = read_result {
+    if url == "/api/progress" {
+        let Some(store) = progress_store.as_ref() else {
             respond_error(
                 request,
-                StatusCode(400),
-                &format!("Could not read request: {error}"),
+                StatusCode(503),
+                "Local progress vault is unavailable.",
             );
             return;
+        };
+        if method == Method::Get {
+            match store.load() {
+                Ok(data) => match serde_json::to_value(data) {
+                    Ok(value) => respond_json(request, StatusCode(200), value),
+                    Err(error) => respond_error(request, StatusCode(500), &error.to_string()),
+                },
+                Err(error) => respond_error(request, StatusCode(500), &error),
+            }
+            return;
         }
+        if method == Method::Post {
+            let body = match read_body(&mut request) {
+                Ok(body) => body,
+                Err(error) => {
+                    respond_error(request, StatusCode(400), &error);
+                    return;
+                }
+            };
+            match serde_json::from_str::<progress::ProgressPatch>(&body) {
+                Ok(patch) => match store.merge_and_save(&patch) {
+                    Ok(data) => match serde_json::to_value(data) {
+                        Ok(value) => respond_json(request, StatusCode(200), value),
+                        Err(error) => respond_error(request, StatusCode(500), &error.to_string()),
+                    },
+                    Err(error) => respond_error(request, StatusCode(500), &error),
+                },
+                Err(error) => {
+                    respond_error(request, StatusCode(400), &format!("Invalid JSON: {error}"))
+                }
+            }
+            return;
+        }
+        respond_error(request, StatusCode(405), "Method not allowed.");
+        return;
+    }
+
+    if url.starts_with("/api/solutions/") {
+        let id = url.trim_start_matches("/api/solutions/");
+        if !safe_id(id) {
+            respond_error(request, StatusCode(400), "Invalid problem id.");
+            return;
+        }
+        let Some(store) = progress_store.as_ref() else {
+            respond_error(
+                request,
+                StatusCode(503),
+                "Local progress vault is unavailable.",
+            );
+            return;
+        };
+        if method == Method::Get {
+            match store.load_solution(id) {
+                Ok(code) => respond_json(
+                    request,
+                    StatusCode(200),
+                    serde_json::json!({ "problem_id": id, "code": code }),
+                ),
+                Err(error) => respond_error(request, StatusCode(500), &error),
+            }
+            return;
+        }
+        if method == Method::Put {
+            let body = match read_body(&mut request) {
+                Ok(body) => body,
+                Err(error) => {
+                    respond_error(request, StatusCode(400), &error);
+                    return;
+                }
+            };
+            match serde_json::from_str::<SaveSolutionRequest>(&body) {
+                Ok(payload) => match store.save_solution(id, &payload.code) {
+                    Ok(()) => respond_json(
+                        request,
+                        StatusCode(200),
+                        serde_json::json!({ "ok": true, "problem_id": id }),
+                    ),
+                    Err(error) => respond_error(request, StatusCode(500), &error),
+                },
+                Err(error) => {
+                    respond_error(request, StatusCode(400), &format!("Invalid JSON: {error}"))
+                }
+            }
+            return;
+        }
+        if method == Method::Delete {
+            match store.delete_solution(id) {
+                Ok(()) => respond_json(
+                    request,
+                    StatusCode(200),
+                    serde_json::json!({ "ok": true, "problem_id": id }),
+                ),
+                Err(error) => respond_error(request, StatusCode(500), &error),
+            }
+            return;
+        }
+        respond_error(request, StatusCode(405), "Method not allowed.");
+        return;
+    }
+
+    if method == Method::Post && url == "/api/check" {
+        let body = match read_body(&mut request) {
+            Ok(body) => body,
+            Err(error) => {
+                respond_error(request, StatusCode(400), &error);
+                return;
+            }
+        };
         match serde_json::from_str::<CheckRequest>(&body) {
             Ok(check) if safe_id(&check.problem_id) && !check.code.is_empty() => {
-                let response = check_solution(&paths.content, check);
+                let response = check_solution(&paths.content, check, progress_store.as_ref());
                 let status = if response.get("error").is_some() {
                     StatusCode(400)
                 } else {
@@ -237,6 +387,16 @@ fn handle_request(
     }
 
     serve_static(request, &paths.web, &url);
+}
+
+fn read_body(request: &mut Request) -> Result<String, String> {
+    let mut body = String::new();
+    request
+        .as_reader()
+        .take(MAX_REQUEST_BYTES)
+        .read_to_string(&mut body)
+        .map_err(|error| format!("Could not read request: {error}"))?;
+    Ok(body)
 }
 
 fn safe_id(id: &str) -> bool {
@@ -300,7 +460,11 @@ fn load_problem_list(content: &Path) -> Result<Vec<serde_json::Value>, String> {
     Ok(results)
 }
 
-fn check_solution(content: &Path, check: CheckRequest) -> serde_json::Value {
+fn check_solution(
+    content: &Path,
+    check: CheckRequest,
+    progress_store: Option<&progress::ProgressStore>,
+) -> serde_json::Value {
     let problem = match load_problem(content, &check.problem_id) {
         Ok(problem) => problem,
         Err(error) => return serde_json::json!({"error": error}),
@@ -354,8 +518,19 @@ fn check_solution(content: &Path, check: CheckRequest) -> serde_json::Value {
     }
 
     let count = results.len();
+    let all_passed = passed == count && count > 0;
+    if all_passed && !examples_only {
+        if let Some(store) = progress_store {
+            if let Err(error) = store.mark_solved(&check.problem_id) {
+                eprintln!("Could not save solved progress for {}: {error}", check.problem_id);
+            }
+            if let Err(error) = store.save_solution(&check.problem_id, &check.code) {
+                eprintln!("Could not save accepted solution for {}: {error}", check.problem_id);
+            }
+        }
+    }
     serde_json::json!({
-        "passed": passed == count && count > 0,
+        "passed": all_passed,
         "passed_count": passed,
         "total_count": count,
         "results": results
@@ -425,4 +600,20 @@ fn respond_json(request: Request, status: StatusCode, value: serde_json::Value) 
 
 fn respond_error(request: Request, status: StatusCode, message: &str) {
     respond_json(request, status, serde_json::json!({"error": message}));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bind_server_falls_back_when_default_port_is_busy() {
+        let occupied = TcpListener::bind(("127.0.0.1", 0)).expect("bind occupied port");
+        let port = occupied.local_addr().unwrap().port();
+
+        let fallback = bind_server(port, false).expect("fallback to port 0");
+        assert_ne!(fallback.local_addr().unwrap().port(), port);
+
+        assert!(bind_server(port, true).is_err());
+    }
 }

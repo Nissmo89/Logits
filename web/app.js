@@ -32,12 +32,108 @@ const levelOrder = { starter: 0, easy: 1, medium: 2, hard: 3 };
 let lastRunData = null;
 let activeBottomCaseIdx = 0;
 let activeResultCaseIdx = 0;
+let draftSaveTimer = null;
+let suppressDraftSave = false;
 
 const explored = new Set(JSON.parse(localStorage.getItem('logits-explored') || '[]'));
 const solvedSet = new Set(JSON.parse(localStorage.getItem('logits-solved') || '[]'));
 if (localStorage.getItem('logits-reverse-integer-solved') === 'true') {
   solvedSet.add('reverse-integer');
   localStorage.setItem('logits-solved', JSON.stringify([...solvedSet]));
+}
+
+function cacheProgressLocally() {
+  try {
+    localStorage.setItem('logits-solved', JSON.stringify([...solvedSet]));
+    localStorage.setItem('logits-explored', JSON.stringify([...explored]));
+  } catch {}
+}
+
+async function syncProgressFromServer() {
+  const localSolved = [...solvedSet];
+  const localExplored = [...explored];
+  try {
+    const res = await fetch('/api/progress', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    const serverSolved = Array.isArray(data.solved) ? data.solved : [];
+    const serverExplored = Array.isArray(data.explored) ? data.explored : [];
+    serverSolved.forEach((id) => solvedSet.add(id));
+    serverExplored.forEach((id) => explored.add(id));
+    cacheProgressLocally();
+
+    const serverSolvedSet = new Set(serverSolved);
+    const serverExploredSet = new Set(serverExplored);
+    const missingSolved = localSolved.filter((id) => !serverSolvedSet.has(id));
+    const missingExplored = localExplored.filter((id) => !serverExploredSet.has(id));
+    if (missingSolved.length || missingExplored.length) {
+      await pushProgressPatch({ solved: missingSolved, explored: missingExplored });
+    }
+  } catch {}
+}
+
+async function pushProgressPatch(patch) {
+  try {
+    const res = await fetch('/api/progress', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(patch)
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (Array.isArray(data.solved)) data.solved.forEach((id) => solvedSet.add(id));
+    if (Array.isArray(data.explored)) data.explored.forEach((id) => explored.add(id));
+    cacheProgressLocally();
+  } catch {}
+}
+
+function setEditorValueSilently(value) {
+  if (!editor) return;
+  suppressDraftSave = true;
+  try {
+    editor.setValue(value);
+  } finally {
+    suppressDraftSave = false;
+  }
+}
+
+function cancelPendingDraftSave() {
+  if (draftSaveTimer) {
+    clearTimeout(draftSaveTimer);
+    draftSaveTimer = null;
+  }
+}
+
+async function loadSavedSolution(id) {
+  const localDraft = localStorage.getItem(`logits-code-${id}`) ?? (id === 'reverse-integer' ? localStorage.getItem('logits-code') : null);
+  try {
+    const res = await fetch(`/api/solutions/${encodeURIComponent(id)}`, { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (typeof data.code === 'string' && data.code.trim()) {
+        localStorage.setItem(`logits-code-${id}`, data.code);
+        return data.code;
+      }
+      if (localDraft && localDraft.trim()) {
+        saveSolutionToServer(id, localDraft);
+        return localDraft;
+      }
+      return null;
+    }
+  } catch {}
+  return localDraft;
+}
+
+function saveSolutionToServer(id, code) {
+  fetch(`/api/solutions/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code })
+  }).catch(() => {});
+}
+
+function deleteSolutionFromServer(id) {
+  fetch(`/api/solutions/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
 }
 
 const $ = (id) => document.getElementById(id);
@@ -69,7 +165,15 @@ function configureEditor() {
     }
   });
   editor.on('change', () => {
-    if (problem) localStorage.setItem('logits-code-' + problem.id, editor.getValue());
+    if (!problem || suppressDraftSave) return;
+    const targetId = problem.id;
+    const code = editor.getValue();
+    localStorage.setItem('logits-code-' + targetId, code);
+    cancelPendingDraftSave();
+    draftSaveTimer = setTimeout(() => {
+      draftSaveTimer = null;
+      saveSolutionToServer(targetId, code);
+    }, 450);
   });
 }
 
@@ -83,7 +187,7 @@ async function boot() {
   configureEditor();
   bindUI();
   if ($('resizerV') && $('resizerH')) initResizers();
-  await loadProblemList();
+  await Promise.all([loadProblemList(), syncProgressFromServer()]);
   if (PAGE === 'workspace') {
     const raw = location.hash.startsWith('#problem/') ? location.hash.slice('#problem/'.length) : '';
     const parts = raw.split('?');
@@ -182,7 +286,12 @@ function bindUI() {
   bind('runExamples', 'click', () => runCheck('examples'));
   bind('checkSolution', 'click', () => runCheck('all'));
   bind('resetCode', 'click', () => {
-    if (!problem || !editor) return; editor.setValue(problem.starter_code); localStorage.removeItem('logits-code-' + problem.id); showToast('Starter code restored');
+    if (!problem || !editor) return;
+    cancelPendingDraftSave();
+    setEditorValueSilently(problem.starter_code);
+    localStorage.removeItem('logits-code-' + problem.id);
+    deleteSolutionFromServer(problem.id);
+    showToast('Starter code restored');
   });
   bind('traceButton', 'click', traceNumber);
   bind('traceBack', 'click', () => stepTrace(-1));
@@ -369,8 +478,9 @@ async function openProblem(id, initialTab = 'problem') {
     renderBottomCases();
     resetResultsView();
 
-    const saved = localStorage.getItem(`logits-code-${problem.id}`) ?? (problem.id === 'reverse-integer' ? localStorage.getItem('logits-code') : null);
-    editor.setValue(saved && saved.trim() ? saved : problem.starter_code);
+    cancelPendingDraftSave();
+    const saved = await loadSavedSolution(problem.id);
+    setEditorValueSilently(saved && saved.trim() ? saved : problem.starter_code);
 
     history.replaceState(null, '', `#problem/${problem.id}`);
     showView('workspace');
@@ -564,6 +674,7 @@ async function openConcept(id) {
   if (!concept) return;
   explored.add(id);
   localStorage.setItem('logits-explored', JSON.stringify([...explored]));
+  pushProgressPatch({ explored: [id] });
   renderPath();
   $('needsDialog')?.close();
 
@@ -592,6 +703,7 @@ function checkDigitCount() {
     feedback.className = 'quiz-feedback pass';
     explored.add('digit-count');
     localStorage.setItem('logits-explored', JSON.stringify([...explored]));
+    pushProgressPatch({ explored: ['digit-count'] });
     renderPath();
   } else {
     feedback.textContent = '! Not quite. Count the places from right to left: ones, tens, hundreds…';
@@ -809,8 +921,9 @@ function renderResults(data, mode) {
   if (data.passed && mode === 'all') {
     solvedSet.add(problem.id);
     localStorage.setItem('logits-solved', JSON.stringify([...solvedSet]));
+    pushProgressPatch({ solved: [problem.id] });
     renderBrowser();
-    showToast('Accepted — progress saved on this device.');
+    showToast('Accepted — progress saved locally.');
   }
 }
 
