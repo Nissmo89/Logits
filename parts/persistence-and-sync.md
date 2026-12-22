@@ -34,21 +34,27 @@ This plan keeps **local disk as the source of truth** under the user data direct
 - Replace permanent `OnceLock` error caching in `src/runner.rs` with retryable mutex-guarded state so a transient runtime setup failure recovers on the next run without restarting the server.
 - Clean up stale `.tmp*` and `.part` files older than 1 hour inside `runtime/` while never touching active downloads or `python-3.13.18.webc`.
 
-### 4. Content Feed Sync *(planned)*
-- Publish a versioned `manifest.json` in GitHub (served via **GitHub Pages** or **GitHub Releases** to avoid raw API rate limits):
+### 4. Content Feed Sync *(implemented)*
+- Generate `content/manifest.json` from `content/problems/` with:
+  ```powershell
+  node tools/build-manifest.mjs
+  ```
+  (Use `--check` in CI to verify the manifest matches current problem files.)
+- Manifest format:
   ```json
   {
-    "version": 1,
+    "version": 4,
     "schema_version": 1,
     "problems": [
-      { "id": "check-even-or-odd", "sha256": "...", "url": "..." }
+      { "id": "check-even-or-odd", "sha256": "...", "path": "problems/check-even-or-odd/problem.json" }
     ]
   }
   ```
-- Rust backend checks the manifest via a **"Check for updates"** action (and optionally once at startup with a short timeout).
-- Downloads only new or modified `problem.json` files into `<data-dir>/content/problems/`, verifies SHA-256 and JSON validity, and swaps them in atomically.
-- Merges bundled problems with cached downloads (newer version wins) and falls back cleanly when offline.
-- Keep `schema_version` in `problem.json` so older app builds skip incompatible future formats instead of crashing.
+- Default feed URL: `https://raw.githubusercontent.com/Nissmo89/Logits/main/content/manifest.json` (overridable via `LOGITS_FEED_URL`; auto-check on startup can be disabled with `LOGITS_DISABLE_AUTO_SYNC=1`).
+- `src/feed.rs` fetches the manifest on startup (non-blocking background thread) and via the **Data & Sync** dialog (`Saved locally` pill on the problems page).
+- Downloads only new or modified `problem.json` files into `<data-dir>/content/problems/`, verifies SHA-256 + JSON validity + `schema_version`, and writes atomically.
+- Merges bundled problems with downloaded overlay (overlay wins on matching `id`) and degrades gracefully when offline.
+- API endpoints: `GET /api/content/status`, `POST /api/content/sync`.
 
 ### 5. Portable Progress Backup *(planned)*
 - Add **Export backup (.json)** and **Import backup (.json)** actions for learners who do not use GitHub.

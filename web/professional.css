@@ -108,6 +108,8 @@ body[data-page="browser"] .stats-card { gap: 8px; color: var(--text-secondary); 
 body[data-page="browser"] .progress-bar-bg { width: 70px; height: 5px; border-radius: 99px; background: var(--surface-2); }
 body[data-page="browser"] .progress-bar-fill { background: var(--lime); }
 body[data-page="browser"] .local-pill { border: 0; color: var(--text-muted); }
+body[data-page="browser"] .local-pill-btn { background: transparent; cursor: pointer; font: inherit; }
+body[data-page="browser"] .local-pill-btn:hover { background: var(--surface); color: var(--text); }
 body[data-page="browser"] .local-pill i { background: var(--lime); }
 
 body[data-page="browser"] .header .icon-btn,
@@ -432,14 +434,39 @@ body[data-page="learning"] .topic-card .btn { grid-column: 2; justify-self: star
 body[data-page="learning"] #backToProblem { margin-top: 22px; }
 
 /* Shared dialogs and menus */
-body[data-page="workspace"] dialog {
+body[data-page="workspace"] dialog,
+body[data-page="browser"] dialog {
   border: 1px solid var(--line);
   border-radius: 4px;
   background: var(--pane-bg);
   box-shadow: 0 10px 28px #00000024;
 }
 
-body[data-page="workspace"] dialog::backdrop { background: #00000066; }
+body[data-page="workspace"] dialog::backdrop,
+body[data-page="browser"] dialog::backdrop { background: #00000066; }
+body[data-page="browser"] .data-sync-dialog { width: min(520px, calc(100vw - 24px)); margin: auto; }
+body[data-page="browser"] .sync-panel { display: grid; gap: 14px; }
+body[data-page="browser"] .sync-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+  background: var(--surface);
+}
+body[data-page="browser"] .sync-meta > div { display: grid; gap: 4px; }
+body[data-page="browser"] .sync-label { font-size: 12px; color: var(--text-muted); }
+body[data-page="browser"] .sync-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+body[data-page="browser"] .sync-status { font-size: 13px; color: var(--text-secondary); }
+body[data-page="browser"] .sync-status.ok { color: var(--lime); }
+body[data-page="browser"] .sync-status.err { color: var(--rose); }
+body[data-page="browser"] .sync-source {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  word-break: break-all;
+}
 body[data-page="workspace"] .flow-step,
 body[data-page="workspace"] .concept-card,
 body[data-page="workspace"] .digit-quiz { border-color: var(--line-soft); background: var(--surface); }

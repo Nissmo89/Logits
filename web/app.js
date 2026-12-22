@@ -300,6 +300,12 @@ function bindUI() {
   bind('resetTrace', 'click', () => { stopTracePlay(); traceState = null; $('traceOutput').textContent = 'Choose a number and step through the loop.'; syncTraceControls(); });
   bind('mapButton', 'click', () => $('needsDialog')?.showModal());
   bind('closeDialog', 'click', () => $('needsDialog')?.close());
+  bind('openDataSyncBtn', 'click', () => {
+    refreshFeedStatus();
+    $('dataSyncDialog')?.showModal();
+  });
+  bind('closeDataSyncBtn', 'click', () => $('dataSyncDialog')?.close());
+  bind('checkContentUpdatesBtn', 'click', checkContentUpdates);
   bind('showHow', 'click', () => {
     const isHidden = $('howPanel').classList.toggle('hidden'); $('showHow').setAttribute('aria-expanded', String(!isHidden));
     $('showHow').textContent = isHidden ? 'Show me how it comes together' : 'Hide the explanation';
@@ -307,6 +313,79 @@ function bindUI() {
   bind('checkDigitAnswer', 'click', checkDigitCount);
   bind('digitAnswer', 'keydown', (e) => { if (e.key === 'Enter') checkDigitCount(); });
 }
+function formatCheckedTime(epochSecs) {
+  if (!epochSecs) return 'Never';
+  try {
+    return new Date(epochSecs * 1000).toLocaleString();
+  } catch {
+    return 'Unknown';
+  }
+}
+
+async function refreshFeedStatus() {
+  const versionEl = $('feedVersionText');
+  const cachedEl = $('feedCachedText');
+  const checkedEl = $('feedCheckedText');
+  const urlEl = $('feedUrlText');
+  const msgEl = $('feedStatusMsg');
+  if (!versionEl) return;
+  try {
+    const res = await fetch('/api/content/status', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    versionEl.textContent = data.local_version ? `v${data.local_version}` : 'Bundled';
+    cachedEl.textContent = String(data.cached_problem_count ?? 0);
+    checkedEl.textContent = formatCheckedTime(data.last_checked_at);
+    urlEl.textContent = data.feed_url ? `Feed: ${data.feed_url}` : '';
+    if (data.last_error) {
+      msgEl.className = 'sync-status err';
+      msgEl.textContent = data.last_error;
+    } else if (data.last_checked_at) {
+      msgEl.className = 'sync-status ok';
+      msgEl.textContent = 'Up to date';
+    } else {
+      msgEl.className = 'sync-status';
+      msgEl.textContent = '';
+    }
+  } catch {}
+}
+
+async function checkContentUpdates() {
+  const btn = $('checkContentUpdatesBtn');
+  const msgEl = $('feedStatusMsg');
+  if (!btn || !msgEl) return;
+  btn.disabled = true;
+  btn.textContent = 'Checking…';
+  msgEl.className = 'sync-status';
+  msgEl.textContent = 'Checking feed…';
+  try {
+    const res = await fetch('/api/content/sync', { method: 'POST' });
+    const data = await res.json();
+    if (data.updated_count > 0) {
+      problemCache.clear();
+      await loadProblemList();
+      renderBrowser();
+    }
+    await refreshFeedStatus();
+    if (data.ok) {
+      msgEl.className = 'sync-status ok';
+      msgEl.textContent = data.updated_count > 0
+        ? `Updated ${data.updated_count} problem(s).`
+        : 'Already up to date.';
+      showToast(data.updated_count > 0 ? `Updated ${data.updated_count} problem(s)` : 'Problems are up to date');
+    } else {
+      msgEl.className = 'sync-status err';
+      msgEl.textContent = (data.errors && data.errors.length) ? data.errors[0] : 'Update check failed.';
+    }
+  } catch (error) {
+    msgEl.className = 'sync-status err';
+    msgEl.textContent = error.message || 'Could not reach content feed.';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Check for updates';
+  }
+}
+
 function updateFilterActiveState() {
   const allDiff = Object.values(diffFilter).every(Boolean);
   const allStatus = Object.values(statusFilter).every(Boolean);

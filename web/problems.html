@@ -28,9 +28,9 @@
           <div class="progress-bar-bg"><div id="progressFill" class="progress-bar-fill"></div></div>
           <span id="statsText" class="stats-text">0 / 0 Solved</span>
         </div>
-        <span class="local-pill" title="Your code and progress are saved locally in this browser">
+        <button type="button" class="local-pill local-pill-btn" id="openDataSyncBtn" title="Saved locally — click to check for problem updates">
           <i aria-hidden="true"></i><span>Saved locally</span>
-        </span>
+        </button>
         <button type="button" class="icon-btn" id="themeToggleBrowser" title="Toggle dark/light theme" aria-label="Toggle theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
         </button>
@@ -116,6 +116,28 @@
       </div>
     </main>
   </div>
+<dialog id="dataSyncDialog" class="needs-dialog data-sync-dialog" aria-labelledby="dataSyncTitle">
+  <div class="dialog-head">
+    <div>
+      <p class="section-label">Data &amp; Sync</p>
+      <h2 id="dataSyncTitle">Problem updates</h2>
+    </div>
+    <button type="button" class="icon-btn" id="closeDataSyncBtn" aria-label="Close Data and Sync dialog">×</button>
+  </div>
+  <p class="dialog-intro">Problems and progress are saved locally on this device. Check the content feed to pull new or updated problems from GitHub.</p>
+  <div class="sync-panel">
+    <div class="sync-meta">
+      <div><span class="sync-label">Feed version</span><strong id="feedVersionText">Bundled</strong></div>
+      <div><span class="sync-label">Downloaded</span><strong id="feedCachedText">0</strong></div>
+      <div><span class="sync-label">Last checked</span><strong id="feedCheckedText">Never</strong></div>
+    </div>
+    <div class="sync-actions">
+      <button type="button" class="btn btn-primary" id="checkContentUpdatesBtn">Check for updates</button>
+      <span id="feedStatusMsg" class="sync-status" role="status"></span>
+    </div>
+    <p class="sync-source" id="feedUrlText"></p>
+  </div>
+</dialog>
 <div id="toast" class="toast" role="status"></div>
   <script src="/app.js"></script>
 </body>

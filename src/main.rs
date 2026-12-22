@@ -1,3 +1,4 @@
+mod feed;
 mod progress;
 mod runner;
 
@@ -61,11 +62,26 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     let paths = locate_app_paths()?;
-    let progress_store = locate_progress_store();
+    let user_data_dir = locate_user_data_dir();
+    let progress_store = user_data_dir.clone().map(progress::ProgressStore::new);
     if progress_store.is_none() {
         eprintln!(
             "Local progress vault is unavailable (set LOGITS_USER_DATA_DIR to choose a folder)."
         );
+    }
+    let content_feed = feed::ContentFeed::from_env(paths.content.clone(), user_data_dir);
+    if std::env::var_os("LOGITS_DISABLE_AUTO_SYNC").is_none() {
+        let feed_bg = content_feed.clone();
+        thread::spawn(move || {
+            let result = feed_bg.sync_now();
+            if result.updated_count > 0 {
+                println!(
+                    "Content feed updated {} problem(s) to v{}.",
+                    result.updated_count,
+                    result.remote_version.unwrap_or(0)
+                );
+            }
+        });
     }
     if let Err(error) = runner::prepare_runtime() {
         eprintln!("Python runtime setup is not ready: {error}");
@@ -90,6 +106,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     for request in server.incoming_requests() {
         let paths = paths.clone();
         let progress_store = progress_store.clone();
+        let content_feed = content_feed.clone();
         let expected_host = expected_host.clone();
         let expected_origin = expected_origin.clone();
         thread::spawn(move || {
@@ -97,6 +114,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
                 request,
                 paths,
                 progress_store,
+                content_feed,
                 &expected_host,
                 &expected_origin,
             )
@@ -119,13 +137,12 @@ fn bind_server(requested_port: u16, port_explicit: bool) -> std::io::Result<TcpL
     }
 }
 
-fn locate_progress_store() -> Option<progress::ProgressStore> {
-    let root = if let Some(dir) = std::env::var_os("LOGITS_USER_DATA_DIR") {
-        PathBuf::from(dir)
+fn locate_user_data_dir() -> Option<PathBuf> {
+    if let Some(dir) = std::env::var_os("LOGITS_USER_DATA_DIR") {
+        Some(PathBuf::from(dir))
     } else {
-        runner::default_data_dir().ok()?
-    };
-    Some(progress::ProgressStore::new(root))
+        runner::default_data_dir().ok()
+    }
 }
 
 fn locate_app_paths() -> Result<AppPaths, Box<dyn std::error::Error>> {
@@ -181,6 +198,7 @@ fn handle_request(
     mut request: Request,
     paths: AppPaths,
     progress_store: Option<progress::ProgressStore>,
+    content_feed: feed::ContentFeed,
     expected_host: &str,
     expected_origin: &str,
 ) {
@@ -217,8 +235,30 @@ fn handle_request(
         return;
     }
 
+    if method == Method::Get && url == "/api/content/status" {
+        match serde_json::to_value(content_feed.status()) {
+            Ok(value) => respond_json(request, StatusCode(200), value),
+            Err(error) => respond_error(request, StatusCode(500), &error.to_string()),
+        }
+        return;
+    }
+
+    if method == Method::Post && url == "/api/content/sync" {
+        let result = content_feed.sync_now();
+        let status = if result.ok {
+            StatusCode(200)
+        } else {
+            StatusCode(502)
+        };
+        match serde_json::to_value(result) {
+            Ok(value) => respond_json(request, status, value),
+            Err(error) => respond_error(request, StatusCode(500), &error.to_string()),
+        }
+        return;
+    }
+
     if method == Method::Get && url == "/api/problems" {
-        let list = load_problem_list(&paths.content);
+        let list = feed::load_problem_list_merged(&paths.content, content_feed.overlay_root());
         match list {
             Ok(problems) => respond_json(
                 request,
@@ -236,7 +276,7 @@ fn handle_request(
             respond_error(request, StatusCode(400), "Invalid problem id.");
             return;
         }
-        match load_problem(&paths.content, id) {
+        match feed::load_problem_merged(&paths.content, content_feed.overlay_root(), id) {
             Ok(problem) => respond_json(request, StatusCode(200), problem),
             Err(error) => respond_error(request, StatusCode(404), &error),
         }
@@ -361,7 +401,12 @@ fn handle_request(
         };
         match serde_json::from_str::<CheckRequest>(&body) {
             Ok(check) if safe_id(&check.problem_id) && !check.code.is_empty() => {
-                let response = check_solution(&paths.content, check, progress_store.as_ref());
+                let response = check_solution(
+                    &paths.content,
+                    content_feed.overlay_root(),
+                    check,
+                    progress_store.as_ref(),
+                );
                 let status = if response.get("error").is_some() {
                     StatusCode(400)
                 } else {
@@ -406,66 +451,13 @@ fn safe_id(id: &str) -> bool {
             .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
 }
 
-fn load_problem(content: &Path, id: &str) -> Result<serde_json::Value, String> {
-    let path = problem_path(content, id);
-    let data = fs::read_to_string(&path).map_err(|_| format!("Problem '{id}' was not found."))?;
-    serde_json::from_str(&data).map_err(|error| format!("Could not read problem '{id}': {error}"))
-}
-
-fn problem_path(content: &Path, id: &str) -> PathBuf {
-    let folder_path = content.join("problems").join(id).join("problem.json");
-    if folder_path.is_file() {
-        folder_path
-    } else {
-        content.join("problems").join(format!("{id}.json"))
-    }
-}
-
-fn load_problem_list(content: &Path) -> Result<Vec<serde_json::Value>, String> {
-    let mut results = Vec::new();
-    let entries = fs::read_dir(content.join("problems"))
-        .map_err(|error| format!("Could not read the problem folder: {error}"))?;
-    for entry in entries.flatten() {
-        let path = entry.path();
-        let problem_file = if path.is_dir() {
-            let candidate = path.join("problem.json");
-            candidate.is_file().then_some(candidate)
-        } else if path
-            .extension()
-            .is_some_and(|extension| extension == "json")
-        {
-            Some(path)
-        } else {
-            None
-        };
-
-        if let Some(problem_file) = problem_file {
-            if let Ok(data) = fs::read_to_string(problem_file) {
-                if let Ok(problem) = serde_json::from_str::<serde_json::Value>(&data) {
-                    let level = problem
-                        .get("level")
-                        .cloned()
-                        .or_else(|| problem.get("difficulty").cloned())
-                        .unwrap_or(serde_json::Value::Null);
-                    results.push(serde_json::json!({
-                        "id": problem["id"],
-                        "title": problem["title"],
-                        "level": level
-                    }));
-                }
-            }
-        }
-    }
-    results.sort_by(|a, b| a["title"].as_str().cmp(&b["title"].as_str()));
-    Ok(results)
-}
-
 fn check_solution(
     content: &Path,
+    overlay_root: Option<&Path>,
     check: CheckRequest,
     progress_store: Option<&progress::ProgressStore>,
 ) -> serde_json::Value {
-    let problem = match load_problem(content, &check.problem_id) {
+    let problem = match feed::load_problem_merged(content, overlay_root, &check.problem_id) {
         Ok(problem) => problem,
         Err(error) => return serde_json::json!({"error": error}),
     };
