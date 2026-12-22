@@ -3,8 +3,22 @@ name = "logits"
 version = "0.1.0"
 edition = "2024"
 description = "A local-first beginner coding practice platform"
+default-run = "logits-desktop"
+autobins = false
+
+[[bin]]
+name = "logits-cli"
+path = "src/main.rs"
+
+[[bin]]
+name = "logits-desktop"
+path = "src/bin/logits-desktop.rs"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tiny_http = "0.12"
+tauri = { version = "2", features = [] }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }

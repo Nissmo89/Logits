@@ -64,7 +64,13 @@ An installer is preferred over distributing a raw EXE because WebView2 and futur
 Developer commands:
 
 ```powershell
-# Run the desktop shell in development mode
+# Default command: run the desktop app in its own window
+cargo run
+
+# Run the legacy browser/server development mode explicitly
+cargo run --bin logits-cli
+
+# Run the desktop shell through the Tauri CLI with hot reload
 npx --yes @tauri-apps/cli@latest dev
 
 # Build the Windows NSIS installer
