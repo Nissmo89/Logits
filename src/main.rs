@@ -8,7 +8,8 @@ use std::io::Read;
 use std::net::TcpListener;
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::thread;
+use std::sync::Arc;
+use std::thread::{self, JoinHandle};
 use tiny_http::{Header, Method, Request, Response, Server, StatusCode};
 
 const MAX_REQUEST_BYTES: u64 = 256 * 1024;
@@ -30,6 +31,37 @@ struct CheckRequest {
 #[derive(Deserialize)]
 struct SaveSolutionRequest {
     code: String,
+}
+
+pub struct ServerHandle {
+    url: String,
+    server: Arc<Server>,
+    request_thread: Option<JoinHandle<()>>,
+}
+
+impl ServerHandle {
+    pub fn url(&self) -> &str {
+        &self.url
+    }
+
+    pub fn stop(mut self) {
+        self.server.unblock();
+        if let Some(request_thread) = self.request_thread.take() {
+            let _ = request_thread.join();
+        }
+    }
+
+    fn wait(mut self) {
+        if let Some(request_thread) = self.request_thread.take() {
+            let _ = request_thread.join();
+        }
+    }
+}
+
+impl Drop for ServerHandle {
+    fn drop(&mut self) {
+        self.server.unblock();
+    }
 }
 
 fn main() {
@@ -61,7 +93,33 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         }
     }
 
-    let paths = locate_app_paths()?;
+    let server = start_server(requested_port, port_explicit, None)?;
+    let url = server.url().to_string();
+
+    println!("Logits is running at {url}");
+    println!("Press Ctrl+C to stop it.");
+    if open_browser {
+        open_url(&url);
+    }
+    server.wait();
+    Ok(())
+}
+
+pub fn start_server(
+    requested_port: u16,
+    port_explicit: bool,
+    resource_root: Option<PathBuf>,
+) -> Result<ServerHandle, Box<dyn std::error::Error>> {
+    let paths = if let Some(root) = resource_root {
+        paths_from_root(&root).ok_or_else(|| {
+            format!(
+                "The application resources are missing web/ and content/: {}",
+                root.display()
+            )
+        })?
+    } else {
+        locate_app_paths()?
+    };
     let user_data_dir = locate_user_data_dir();
     let progress_store = user_data_dir.clone().map(progress::ProgressStore::new);
     if progress_store.is_none() {
@@ -93,34 +151,38 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let address = listener.local_addr()?;
     let expected_host = address.to_string();
     let expected_origin = format!("http://{expected_host}");
-    let server = Server::from_listener(listener, None)
-        .map_err(|error| format!("Could not start the local HTTP server: {error}"))?;
+    let server = Arc::new(
+        Server::from_listener(listener, None)
+            .map_err(|error| format!("Could not start the local HTTP server: {error}"))?,
+    );
     let url = format!("http://127.0.0.1:{}/", address.port());
 
-    println!("Logits is running at {url}");
-    println!("Press Ctrl+C to stop it.");
-    if open_browser {
-        open_url(&url);
-    }
+    let server_loop = Arc::clone(&server);
+    let request_thread = thread::spawn(move || {
+        for request in server_loop.incoming_requests() {
+            let paths = paths.clone();
+            let progress_store = progress_store.clone();
+            let content_feed = content_feed.clone();
+            let expected_host = expected_host.clone();
+            let expected_origin = expected_origin.clone();
+            thread::spawn(move || {
+                handle_request(
+                    request,
+                    paths,
+                    progress_store,
+                    content_feed,
+                    &expected_host,
+                    &expected_origin,
+                )
+            });
+        }
+    });
 
-    for request in server.incoming_requests() {
-        let paths = paths.clone();
-        let progress_store = progress_store.clone();
-        let content_feed = content_feed.clone();
-        let expected_host = expected_host.clone();
-        let expected_origin = expected_origin.clone();
-        thread::spawn(move || {
-            handle_request(
-                request,
-                paths,
-                progress_store,
-                content_feed,
-                &expected_host,
-                &expected_origin,
-            )
-        });
-    }
-    Ok(())
+    Ok(ServerHandle {
+        url,
+        server,
+        request_thread: Some(request_thread),
+    })
 }
 
 fn bind_server(requested_port: u16, port_explicit: bool) -> std::io::Result<TcpListener> {
@@ -514,10 +576,16 @@ fn check_solution(
     if all_passed && !examples_only {
         if let Some(store) = progress_store {
             if let Err(error) = store.mark_solved(&check.problem_id) {
-                eprintln!("Could not save solved progress for {}: {error}", check.problem_id);
+                eprintln!(
+                    "Could not save solved progress for {}: {error}",
+                    check.problem_id
+                );
             }
             if let Err(error) = store.save_solution(&check.problem_id, &check.code) {
-                eprintln!("Could not save accepted solution for {}: {error}", check.problem_id);
+                eprintln!(
+                    "Could not save accepted solution for {}: {error}",
+                    check.problem_id
+                );
             }
         }
     }

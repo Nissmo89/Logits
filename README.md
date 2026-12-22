@@ -44,6 +44,7 @@ Submissions run in offline mode. Each submission starts one Wasmer/Python guest 
 ## Layout
 
 See [parts/content-feed-sync.md](parts/content-feed-sync.md) for instructions on publishing new and updated problems.
+See [parts/desktop-app.md](parts/desktop-app.md) for the Tauri desktop app and Windows installer plan.
 
 The optional problem-source checkouts are Git submodules under `resource/`. Clone them with:
 
