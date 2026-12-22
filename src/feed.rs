@@ -370,6 +370,17 @@ pub fn load_problem_merged(
     if let Some(overlay) = overlay_root {
         if let Some(path) = existing_problem_file(overlay, id) {
             if let Ok(problem) = read_problem_file(&path, id) {
+                let mut problem = problem;
+                if !problem.get("category").is_some_and(is_known_category) {
+                    let bundled_path = existing_problem_file(bundled_root, id);
+                    if let Some(bundled_path) = bundled_path {
+                        if let Ok(bundled_problem) = read_problem_file(&bundled_path, id) {
+                            if bundled_problem.get("category").is_some_and(is_known_category) {
+                                problem["category"] = bundled_problem["category"].clone();
+                            }
+                        }
+                    }
+                }
                 return Ok(problem);
             }
         }
@@ -432,16 +443,51 @@ fn collect_problem_summaries(
             .cloned()
             .or_else(|| problem.get("difficulty").cloned())
             .unwrap_or(serde_json::Value::Null);
-        by_id.insert(
-            id.to_string(),
-            serde_json::json!({
-                "id": id,
-                "title": problem["title"],
-                "level": level
-            }),
-        );
+        let mut summary = serde_json::json!({
+            "id": id,
+            "title": problem["title"],
+            "level": level,
+            "category": problem["category"],
+            "tags": problem["tags"]
+        });
+        if !is_known_category(&summary["category"]) {
+            if let Some(category) = by_id
+                .get(id)
+                .and_then(|existing| existing.get("category"))
+                .filter(|category| is_known_category(category))
+            {
+                summary["category"] = category.clone();
+            }
+        }
+        if summary["tags"].is_null() {
+            if let Some(tags) = by_id
+                .get(id)
+                .and_then(|existing| existing.get("tags"))
+                .filter(|tags| !tags.is_null())
+            {
+                summary["tags"] = tags.clone();
+            }
+        }
+        by_id.insert(id.to_string(), summary);
     }
     Ok(())
+}
+
+fn is_known_category(value: &serde_json::Value) -> bool {
+    matches!(
+        value.as_str(),
+        Some(
+            "LOGIC"
+                | "MATH"
+                | "BITS"
+                | "STRINGS"
+                | "ARRAYS"
+                | "PATTERNS"
+                | "ALGORITHMS"
+                | "STRUCTURES"
+                | "GRIDS"
+        )
+    )
 }
 
 fn existing_problem_file(content_root: &Path, id: &str) -> Option<PathBuf> {
@@ -804,12 +850,12 @@ mod tests {
         fs::create_dir_all(&o_dir).unwrap();
         fs::write(
             b_dir.join("problem.json"),
-            r#"{"id":"alpha","title":"Old Title","difficulty":"Starter"}"#,
+            r#"{"id":"alpha","title":"Old Title","difficulty":"Starter","category":"MATH"}"#,
         )
         .unwrap();
         fs::write(
             o_dir.join("problem.json"),
-            r#"{"id":"alpha","title":"New Title","difficulty":"Easy"}"#,
+            r#"{"id":"alpha","title":"New Title","difficulty":"Easy","category":"SoloLearn Code Coach"}"#,
         )
         .unwrap();
 
@@ -817,9 +863,11 @@ mod tests {
         assert_eq!(list.len(), 1);
         assert_eq!(list[0]["title"], "New Title");
         assert_eq!(list[0]["level"], "Easy");
+        assert_eq!(list[0]["category"], "MATH");
 
         let single = load_problem_merged(&bundled, Some(&overlay), "alpha").unwrap();
         assert_eq!(single["title"], "New Title");
+        assert_eq!(single["category"], "MATH");
 
         let _ = fs::remove_dir_all(&bundled);
         let _ = fs::remove_dir_all(&overlay);

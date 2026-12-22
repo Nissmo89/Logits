@@ -3,119 +3,171 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Logits</title>
+  <title>Problems · Logits</title>
   <script src="/theme.js"></script>
-  <link rel="stylesheet" href="/vendor/codemirror/codemirror.min.css">
   <link rel="stylesheet" href="/logits-fonts.css">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/professional.css">
+  <link rel="stylesheet" href="/deepml-problems.css">
 </head>
 <body data-page="browser">
 <div id="browserView">
-    <header class="header">
-      <div class="brand-group">
-        <a class="brand" href="#" id="brandHome" aria-label="Logits home">
-          <span class="brand-mark">L</span>
-          <span>logits<span class="brand-dot">.</span></span>
+  <header class="dml-header">
+    <div class="dml-header-inner">
+      <div class="dml-header-left">
+        <a class="brand" href="/" id="brandHome" aria-label="Logits home">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-name">logits<span class="brand-dot">.</span></span>
         </a>
         <nav class="topnav" aria-label="Main navigation">
-          <button class="nav-item active" id="problemsNav" aria-current="page">Problems</button>
-          <button class="nav-item" id="learningNav">Learning path</button>
+          <button type="button" class="nav-item active" id="problemsNav" aria-current="page">Problems</button>
+          <button type="button" class="nav-item" id="learningNav">Learning path</button>
         </nav>
       </div>
-      <div class="controls">
+      <div class="dml-header-right controls">
         <div class="stats-card" title="Problems solved on this device">
-          <div class="progress-bar-bg"><div id="progressFill" class="progress-bar-fill"></div></div>
-          <span id="statsText" class="stats-text">0 / 0 Solved</span>
+          <svg class="streak-flame" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12.7 2.2c.6 2.5 2 4.9 4 6.5 2 1.6 3.1 3.5 3.1 5.6a7.8 7.8 0 0 1-15.6 0c0-1.2.4-2.3 1.1-3.2a2.6 2.6 0 0 0 2.6 2.6 2.6 2.6 0 0 0 2.6-2.6c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 3.2-5.9Z"/></svg>
+          <div class="level-meter">
+            <div class="level-row">
+              <span class="level-label" id="statsLevel">Lv. 1</span>
+              <span class="stats-text" id="statsText">0 / 0</span>
+            </div>
+            <div class="progress-bar-bg"><div id="progressFill" class="progress-bar-fill"></div></div>
+          </div>
         </div>
-        <button type="button" class="local-pill local-pill-btn" id="openDataSyncBtn" title="Saved locally — click to check for problem updates">
-          <i aria-hidden="true"></i><span>Saved locally</span>
-        </button>
-        <button type="button" class="icon-btn" id="themeToggleBrowser" title="Toggle dark/light theme" aria-label="Toggle theme">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <a class="nav-cta" href="/learning.html">Learning path</a>
+        <button type="button" class="theme-toggle" id="themeToggleBrowser" title="Toggle dark/light theme" aria-label="Toggle dark or light theme" aria-pressed="false">
+          <span class="theme-opt theme-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-opt theme-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
         </button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main class="browser-container">
-      <div class="browser-hero">
-        <div>
-          <h1>Problem set</h1>
-          <p>Practice problems and build your Python skills.</p>
-        </div>
+  <main class="browser-container">
+    <div class="browser-hero">
+      <h1>Problems</h1>
+      <button type="button" class="profile-chip" id="openDataSyncBtn" title="Saved locally — open Data &amp; Sync" aria-haspopup="dialog">
+        <span class="profile-avatar" aria-hidden="true">L</span>
+        <span class="profile-label">Saved locally</span>
+        <svg class="profile-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="filter-row">
+      <div class="dml-search" id="searchBox">
+        <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search by title or topic..." aria-label="Search by title or topic" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="12" height="12" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
+      <select id="topicSelect" class="dml-select" aria-label="Filter by category">
+        <option value="">All</option>
+      </select>
+      <button type="button" id="unsolvedToggle" class="unsolved-toggle" aria-pressed="false">Unsolved</button>
+    </div>
 
-      <div class="list-toolbar">
-        <div class="list-actions">
-          <div class="search-box" id="searchBox">
-            <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="searchInput" class="search-input" placeholder="Search problems..." aria-label="Search problems">
-            <span class="search-hint">/</span>
-            <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-          </div>
+    <section class="daily-challenge" id="dailyChallenge" aria-label="Daily challenge">
+      <span class="daily-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.7 2.2c.6 2.5 2 4.9 4 6.5 2 1.6 3.1 3.5 3.1 5.6a7.8 7.8 0 0 1-15.6 0c0-1.2.4-2.3 1.1-3.2a2.6 2.6 0 0 0 2.6 2.6 2.6 2.6 0 0 0 2.6-2.6c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 3.2-5.9Z"/></svg>
+      </span>
+      <div class="daily-body">
+        <div class="daily-eyebrow">Daily challenge · Python</div>
+        <div class="daily-title" id="dailyTitle">Loading today&rsquo;s challenge…</div>
+      </div>
+      <button type="button" class="daily-solve" id="dailySolveBtn">
+        Solve
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+      <button type="button" class="daily-close" id="dailyCloseBtn" aria-label="Dismiss daily challenge" title="Dismiss daily challenge">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </section>
 
-          <div class="dropdown" id="sortDropdown">
-            <button type="button" class="icon-btn" id="sortToggle" title="Sort problems" aria-label="Sort problems">
-              <span class="indicator-dot"></span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>
-            </button>
-            <div class="dropdown-menu">
-              <button type="button" role="menuitem" class="menu-item selected" data-sort="default">Default</button>
-              <button type="button" role="menuitem" class="menu-item" data-sort="diff-asc">Level (Starter → Hard)</button>
-              <button type="button" role="menuitem" class="menu-item" data-sort="diff-desc">Level (Hard → Starter)</button>
-              <button type="button" role="menuitem" class="menu-item" data-sort="title-asc">Title (A → Z)</button>
-              <button type="button" role="menuitem" class="menu-item" data-sort="title-desc">Title (Z → A)</button>
-            </div>
-          </div>
-
-          <div class="dropdown" id="filterDropdown">
-            <button type="button" class="icon-btn" id="filterToggle" title="Filter problems" aria-label="Filter problems">
-              <span class="indicator-dot"></span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></svg>
-            </button>
-            <div class="dropdown-menu">
-              <div class="menu-section">
-                <div class="menu-section-title">Level</div>
-                <label class="menu-check"><input type="checkbox" data-diff="starter" checked> Starter</label>
-                <label class="menu-check"><input type="checkbox" data-diff="easy" checked> Easy</label>
-                <label class="menu-check"><input type="checkbox" data-diff="medium" checked> Medium</label>
-                <label class="menu-check"><input type="checkbox" data-diff="hard" checked> Hard</label>
-              </div>
-              <div class="menu-section">
-                <div class="menu-section-title">Status</div>
-                <label class="menu-check"><input type="checkbox" data-status="solved" checked> Solved</label>
-                <label class="menu-check"><input type="checkbox" data-status="unsolved" checked> Unsolved</label>
-              </div>
-              <div class="menu-footer">
-                <button type="button" class="menu-btn" id="filterReset">Reset</button>
+    <div class="problem-content-grid">
+      <section class="problem-list-panel" aria-label="Problem list">
+        <div class="list-toolbar">
+          <div class="toolbar-row">
+            <div class="dropdown" id="sortDropdown">
+              <button type="button" class="sort-toggle" id="sortToggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Sort problems">
+                <span id="sortLabel">Sort by ID</span>
+                <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="dropdown-menu" role="listbox" aria-label="Sort problems">
+                <button type="button" role="option" aria-selected="true" class="menu-item selected" data-sort="default" data-label="Sort by ID">Sort by ID</button>
+                <button type="button" role="option" aria-selected="false" class="menu-item" data-sort="diff-asc" data-label="Level: Starter → Hard">Level (Starter → Hard)</button>
+                <button type="button" role="option" aria-selected="false" class="menu-item" data-sort="diff-desc" data-label="Level: Hard → Starter">Level (Hard → Starter)</button>
+                <button type="button" role="option" aria-selected="false" class="menu-item" data-sort="title-asc" data-label="Title: A → Z">Title (A → Z)</button>
+                <button type="button" role="option" aria-selected="false" class="menu-item" data-sort="title-desc" data-label="Title: Z → A">Title (Z → A)</button>
               </div>
             </div>
+            <button type="button" class="toolbar-button" id="resetFiltersBtn" title="Clear all filters" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/><path d="m4 4 16 16"/></svg>
+              Clear filters
+            </button>
+            <button type="button" class="toolbar-button" id="pickOneBtn" title="Pick a random problem" aria-label="Pick a random problem">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
+              <span>Random</span>
+            </button>
+            <span class="problems-count" id="problemsCount">0 problems</span>
+          </div>
+          <div class="difficulty-chips" role="group" aria-label="Filter by difficulty">
+            <button type="button" class="difficulty-chip" data-chip-diff="starter" aria-pressed="true"><span></span>Starter</button>
+            <button type="button" class="difficulty-chip" data-chip-diff="easy" aria-pressed="true"><span></span>Easy</button>
+            <button type="button" class="difficulty-chip" data-chip-diff="medium" aria-pressed="true"><span></span>Medium</button>
+            <button type="button" class="difficulty-chip" data-chip-diff="hard" aria-pressed="true"><span></span>Hard</button>
           </div>
         </div>
 
-        <div class="toolbar-spacer"></div>
+        <div class="problem-list" id="problemList">
+          <table class="dml-table" id="problemTable">
+            <thead id="listHeader">
+              <tr>
+                <th class="col-number" scope="col">#</th>
+                <th class="col-title" scope="col">Title</th>
+                <th class="col-difficulty" scope="col">Difficulty</th>
+                <th class="col-category" scope="col">Category</th>
+                <th class="col-status" scope="col">Status</th>
+                <th class="col-time" scope="col">Time</th>
+              </tr>
+            </thead>
+            <tbody id="problemRows"></tbody>
+          </table>
+          <div class="empty-state hidden" id="problemEmpty">
+            <div class="empty-state-title">No matching problems</div>
+            <div class="empty-state-desc">Try another search or clear your filters to see every problem.</div>
+            <button type="button" class="empty-clear-btn" id="clearAllFiltersBtn">Clear filters</button>
+          </div>
+        </div>
 
-        <div class="list-actions-right">
-          <span class="problems-count" id="problemsCount">0</span>
-          <button type="button" class="icon-btn pick-one" id="pickOneBtn" title="Pick a random problem" aria-label="Pick a random problem">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/></svg>
+        <nav class="problem-pagination" id="problemPagination" aria-label="Problem pages">
+          <button type="button" class="pagination-btn pagination-arrow" id="previousPageBtn" aria-label="Previous page">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
           </button>
-        </div>
-      </div>
+          <div id="paginationButtons" class="pagination-pages"></div>
+          <button type="button" class="pagination-btn pagination-arrow" id="nextPageBtn" aria-label="Next page">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <span id="paginationStatus" class="sr-only" aria-live="polite"></span>
+        </nav>
+      </section>
 
-      <div id="problemList" class="problem-list">
-        <div class="list-header" id="listHeader">
-          <span class="col-status"></span>
-          <span class="col-title">Problem</span>
-          <span class="col-meta">Time</span>
-          <span class="col-difficulty">Level</span>
-        </div>
-        <div id="problemRows"></div>
-      </div>
-    </main>
-  </div>
+      <aside class="practice-card" aria-label="Your practice progress">
+        <p class="practice-eyebrow">Your practice</p>
+        <h2>Keep the thread</h2>
+        <p class="practice-copy">Small, regular sessions make the patterns stick. Every problem you solve lights up your grid.</p>
+        <div class="practice-grid" id="practiceGrid" aria-hidden="true"></div>
+        <div class="practice-stat"><strong id="practiceSolved">0</strong><span>of <span id="practiceTotal">0</span> solved</span></div>
+        <button type="button" class="practice-link" id="practiceRandomBtn">Pick a problem <span aria-hidden="true">→</span></button>
+      </aside>
+    </div>
+  </main>
+</div>
+
 <dialog id="dataSyncDialog" class="needs-dialog data-sync-dialog" aria-labelledby="dataSyncTitle">
   <div class="dialog-head">
     <div>
@@ -139,7 +191,6 @@
   </div>
 </dialog>
 <div id="toast" class="toast" role="status"></div>
-  <script src="/app.js"></script>
+<script src="/app.js"></script>
 </body>
 </html>
-

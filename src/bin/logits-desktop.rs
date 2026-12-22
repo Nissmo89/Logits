@@ -36,8 +36,9 @@ fn main() {
             app.manage(BackendState(Mutex::new(Some(server))));
             WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url))
                 .title("Logits")
-                .inner_size(1280.0, 820.0)
-                .min_inner_size(960.0, 640.0)
+                .inner_size(1050.0, 700.0)
+                .min_inner_size(900.0, 600.0)
+                .maximized(false)
                 .resizable(true)
                 .build()?;
             Ok(())

@@ -2,7 +2,7 @@
   "id": "check-positive-negative-or-zero",
   "title": "Check positive, negative or zero",
   "difficulty": "Starter",
-  "category": "Number-Based",
+  "category": "LOGIC",
   "tags": [
     "Numbers",
     "Conditionals"

@@ -4,402 +4,402 @@
   "problems": [
     {
       "id": "2d-map",
-      "sha256": "4ab7c0b313bcadaa05fda8bb9a3f9b01d87c3b4c8ca957bfd94275d80b8730e3",
+      "sha256": "596c6dca0a229044787a91c053e6476cce68206d2d14a69636cb54c69cb4b8f8",
       "path": "problems/2d-map/problem.json"
     },
     {
       "id": "argentina",
-      "sha256": "c14934293a1c8c48452fd31541f0d70a7ce2bb5f0c3c416b518871e9422683fd",
+      "sha256": "94a5fc140ef577ed0375aa9ab5a5bb349d01361c8652c661cb4d491b120eed36",
       "path": "problems/argentina/problem.json"
     },
     {
       "id": "average-word-length",
-      "sha256": "fff0731b192f3fc6883662c0e70ad3699172db9cd76633b34e2a9cb9d270d977",
+      "sha256": "157e35d3a9db75aab5276c66074e97a4accc74e794cad4acbdf82170dc1b9f9e",
       "path": "problems/average-word-length/problem.json"
     },
     {
       "id": "balconies",
-      "sha256": "a64163b54392e01b73e086526bf69b1db8abb8885b30884b36c7da7f8aa221e0",
+      "sha256": "43c77681c34006f41335d6b2cb50e12434727f9340e61fd95f5736d465879bd2",
       "path": "problems/balconies/problem.json"
     },
     {
       "id": "ballpark-orders",
-      "sha256": "abb47fe690bf750c1ccbdd58ff0abd68b20d4ff60c3b96658e56bf3828472b46",
+      "sha256": "314fea42bbb5031c5706df29330d5ca773da31c2c5bb9b221c195dc12764a9cd",
       "path": "problems/ballpark-orders/problem.json"
     },
     {
       "id": "building-blocks",
-      "sha256": "2294e4e38b65c6ed44d76494e5805bd91b0431a16ef1ec2612a8bc4cda0d8436",
+      "sha256": "4e70bbf2f6e0a9f6b1b819b1d1f44e282b1705d3e1086154c59e6ba269921a2a",
       "path": "problems/building-blocks/problem.json"
     },
     {
       "id": "camel-to-snake",
-      "sha256": "01bbf15feca5bf4a9fd1ed895234276ed6e1db193f2c7f594b2aeaae6b66fffd",
+      "sha256": "1dbb39e209ed6735fbea97d69ca06afde9fcb1ee5d6f2e0068522c2f227c2e7b",
       "path": "problems/camel-to-snake/problem.json"
     },
     {
       "id": "candles",
-      "sha256": "45112d3a54a2edc865f5d56812424a859ebbec2f2310dcf34c49f3c0e89fd33d",
+      "sha256": "300484630885201716a65d371b5ebe9772d8f4d6ffe95857c5fae2e734dece9b",
       "path": "problems/candles/problem.json"
     },
     {
       "id": "carrot-cake",
-      "sha256": "7c7fe8755bf1df9d45d21078f2b8676febfbaf49ff721db3475d0d1563cf4683",
+      "sha256": "6cc105d483f613a32f3d6d08ffbcfe3659e8f47cc935bccae2d142b07792d5c0",
       "path": "problems/carrot-cake/problem.json"
     },
     {
       "id": "check-even-or-odd",
-      "sha256": "4c5d44aa40ea48fdff7f3a63f84c8e3f201d87f7fb38a026a6841951fc87a02a",
+      "sha256": "e72f2bed3be0191bea9076934faf33d20a61e30e8e3cd6b059192cb5a0604257",
       "path": "problems/check-even-or-odd/problem.json"
     },
     {
       "id": "check-leap-year",
-      "sha256": "ddef2edf4759eeebf32ac4c257377018b9748812d06e255cc1c0f127412eec84",
+      "sha256": "1554952fc0cc4074718d97d1945bddbde33d74ebe0ee061ca0dcf88ef98d8cb9",
       "path": "problems/check-leap-year/problem.json"
     },
     {
       "id": "check-positive-negative-or-zero",
-      "sha256": "7e355aa300c565d616f1e47bce77fa8c1bafbd4fd8db95213bf912c356f216b3",
+      "sha256": "7ea172fee54259ac925d15ed8bb3c6913d580ddcba5896ad47e1faf1dbad02b6",
       "path": "problems/check-positive-negative-or-zero/problem.json"
     },
     {
       "id": "cheer-creator",
-      "sha256": "3baedc5f40c9b0859dc21e895a61dbcdd9a62bc5ffca76169ee93aa9065ba18d",
+      "sha256": "3bf5fdebbca6a909227a1da0c2c985cb434f6b4f37aebe75c9c40d050b43adf6",
       "path": "problems/cheer-creator/problem.json"
     },
     {
       "id": "cmyk-to-rgb",
-      "sha256": "f21fb17960ceb3e1f1ec23e7103a61ab2eef606f05a38acc7acb4266e82e09fe",
+      "sha256": "3f90cccb870788a781bdbf557d0e49dd8ac132e27063e2f30479946deb7d232f",
       "path": "problems/cmyk-to-rgb/problem.json"
     },
     {
       "id": "convert-us-date-to-eu-date",
-      "sha256": "cc59091dc4cfa26b6e2b7b0ff10f8e094a7073f6747dca9fcc03316ba3ccd13f",
+      "sha256": "968602c5690e2fb08aa160bb5cb71c7178088261d7b81c26effc760c1a3d2521",
       "path": "problems/convert-us-date-to-eu-date/problem.json"
     },
     {
       "id": "credit-card-validator",
-      "sha256": "3ebffe964a984ef6d98f18f4599b4d3a633273f812eda6b53558281fdee4caf2",
+      "sha256": "97bdb2c4be481ce199bd8b87c425749859f80ad718d040ee1fe260a6edac7eaa",
       "path": "problems/credit-card-validator/problem.json"
     },
     {
       "id": "day-of-the-week",
-      "sha256": "3667194897543fc41beed10f195bfc9de1682b7317c5ff31d54adeacf6c397ce",
+      "sha256": "6ff2b284305562fc32497150f62121bc4019d043ed5a5e705d403aee10eb4779",
       "path": "problems/day-of-the-week/problem.json"
     },
     {
       "id": "days-between-dates",
-      "sha256": "c654e231b727f15ed7dc0bdfd856410ac010f65dc96baf054fd91d34f0de78d6",
+      "sha256": "842f135785864e0fdd34d1062e76cddd67ba18e7acd4080a8cd923dcf43e314b",
       "path": "problems/days-between-dates/problem.json"
     },
     {
       "id": "deja-vu",
-      "sha256": "ec95113206f8449faddef25c46460255cae6dbba21aac2ef289d97742524a68f",
+      "sha256": "1ec1e7ed06b7e5686e564eb5d6526ad337742d6e41a120684667cffc3091bf98",
       "path": "problems/deja-vu/problem.json"
     },
     {
       "id": "digits-of-pi",
-      "sha256": "d008276eb4c950ce7541b7936af353d5c9886eae23accaa13b16923773df2818",
+      "sha256": "a5d2ccc0dca3505f369c5c822ed2c9605dae9519bdaf20a5e820ebd4fa7833bb",
       "path": "problems/digits-of-pi/problem.json"
     },
     {
       "id": "divisible",
-      "sha256": "c246c97ff510ffd6904adda04adfd6f94b2b3e391cdd20306bf60404e2deb3fa",
+      "sha256": "25b6fd882849dfc190af1a69c0ca1e26272e3a1a6d0b58301079a7eaafa264c1",
       "path": "problems/divisible/problem.json"
     },
     {
       "id": "duct-tape",
-      "sha256": "258b30666ddfcafc508be1032607f803c3db91ee0e79fdf78542be09c4c5088c",
+      "sha256": "f5e28a0f759b620b1ca70056d148b97704aea944a50cf1c58b900de9706e95b6",
       "path": "problems/duct-tape/problem.json"
     },
     {
       "id": "duty-free",
-      "sha256": "62eced5c6b346f90f70b2214cae6f80c7ccb33ae8c2dd5d80b671789186417e5",
+      "sha256": "cbaf97bee4c012a74b89728d4bd3ea73a8765cfa743e0f3aaeda69018c6b9f2a",
       "path": "problems/duty-free/problem.json"
     },
     {
       "id": "easter-eggs",
-      "sha256": "46f4e630161979635995b2c011ebc2bf796403eb36533aa79aa703dbb6686221",
+      "sha256": "6ed08f7224bffe18aa10641d2601d7dc01ef9e859b4e90f57c34c61e3bdd8f72",
       "path": "problems/easter-eggs/problem.json"
     },
     {
       "id": "even-numbers",
-      "sha256": "196580162abe10cff72bbef02601509dab4025411ac3a22ba1fadd1e89a13e99",
+      "sha256": "2472077b0118df77de2a86aac7697467de2af737967406c20bdf368bd8918f26",
       "path": "problems/even-numbers/problem.json"
     },
     {
       "id": "extra-terrestrials",
-      "sha256": "5dda3fa8cc1a738fcb0e6b375463dbb4e43421e1532a2194d9b21d2ff7f54ff8",
+      "sha256": "4bbf66db17b82b7687e52915bd066dee8c8e79e5e0ba5b979f870f5bb0f77aa3",
       "path": "problems/extra-terrestrials/problem.json"
     },
     {
       "id": "find-largest-of-three-numbers",
-      "sha256": "49e6e24b791a0e96bab5eb0ae49bec20a12463075874b550e11a7b3fcad3579d",
+      "sha256": "e38beba74194daf923f44f36866c3e57d40ed27bb464c5ef24843c1e3f570131",
       "path": "problems/find-largest-of-three-numbers/problem.json"
     },
     {
       "id": "find-largest-of-two-numbers",
-      "sha256": "1350e57f67e145c2781d00b50f7c3422bd27a4e811f378a89398b89236e529aa",
+      "sha256": "12bbe60135cb68aa231d741033818938da47ffdf15a55c5e5a468ff2615afa0a",
       "path": "problems/find-largest-of-two-numbers/problem.json"
     },
     {
       "id": "flowing-words",
-      "sha256": "f2f84bd969230ac08758c679b859431b8e8bda851fae0406ee46e0fbe010edea",
+      "sha256": "f8aa231613f4699c49f754da54117c0aad30d6e795dc2f7cd78a3662a3e9fc2a",
       "path": "problems/flowing-words/problem.json"
     },
     {
       "id": "fruit-bowl",
-      "sha256": "ebad904bb72b4de9c96f2993eb9014cbcd261e7319bda32f74e8c82c2503fccd",
+      "sha256": "6d60b6d9b8abad77e8fa637b3431d49cb31e7225982de1f1e830c1651b3aaa79",
       "path": "problems/fruit-bowl/problem.json"
     },
     {
       "id": "gotham-city",
-      "sha256": "26917e3f697353dd505fc0e57eb4123d3eddca08daf51464de2c413361685077",
+      "sha256": "163b88ed0e89b0235f90afb6983feb5938987554d059819922022b69c3f24f1e",
       "path": "problems/gotham-city/problem.json"
     },
     {
       "id": "guard-flamingos",
-      "sha256": "e29837f625bda5ab65a139f5daf8f0c49a5b15b937cf4807a3f3a6a155f8ea00",
+      "sha256": "12b704d92627373bf0c1ee067b85887036ee158fd26458f60a535f4d84f2c583",
       "path": "problems/guard-flamingos/problem.json"
     },
     {
       "id": "halloween-candy",
-      "sha256": "27af7d4affcd4c67cfc8eb4d40c08df691f5f0c055f1eb281399b2185e00a8b4",
+      "sha256": "c41c320a5be494449fe33f50b8f9f0ed145af7f0f4245da5b90e25d31ecd7b8c",
       "path": "problems/halloween-candy/problem.json"
     },
     {
       "id": "hex-color-code-generator",
-      "sha256": "297e53118070344be9a3d01eac7b1a9de8e1968fbc20ea2791df5b4709b59ec2",
+      "sha256": "31fa523f572d70d775505faa8d4f702b34aee832239c2a4a981a8b3754169220",
       "path": "problems/hex-color-code-generator/problem.json"
     },
     {
       "id": "hofstadter-s-q-sequence",
-      "sha256": "19a4162c852206a24578e659345c08a3f3451008e8f6491738092a49f1b889d5",
+      "sha256": "aa4b8b9231a9c7fbdbdac6f0f02c0553f53bb2ae12c376b5261482bc7c16f854",
       "path": "problems/hofstadter-s-q-sequence/problem.json"
     },
     {
       "id": "hovercraft",
-      "sha256": "5ffa7d5620da3a5cb372ccb8b4c0eb7b26ffef3a789eb1267be1691bb70eadad",
+      "sha256": "e07f440514b2439e64938dfa3706ac97e2819ba9b0613c2bf757d40536fa1299",
       "path": "problems/hovercraft/problem.json"
     },
     {
       "id": "how-far",
-      "sha256": "6cfa839519cde4af9edcc932a0ad4569a653a2467a908f7b47a7a05e2a0e0c6a",
+      "sha256": "5f767c4a66628deecde018eac0f611a1e33e65d24a0cd40f0e7ebd2e4ca00752",
       "path": "problems/how-far/problem.json"
     },
     {
       "id": "initials",
-      "sha256": "f790c8ef67452125708db84f2470f9858a0f90937c4b6fc5bad9752e29199223",
+      "sha256": "d1762574ab502074a6ced8954b48495449edae88e723b28ea0e590b9e6970c16",
       "path": "problems/initials/problem.json"
     },
     {
       "id": "isogram-detector",
-      "sha256": "f025ed5d0d7e0872ede8bc2a2244f6235bf0646fe31909f8b112bf283468a29a",
+      "sha256": "904dfd7f4f0ce6010a903db0e92c5950241de98d018bb07f75f88d2918cfe113",
       "path": "problems/isogram-detector/problem.json"
     },
     {
       "id": "it-s-a-sign",
-      "sha256": "bddb6c662ea9518e55e6265dd42ba8b410fa08493d2921b5da9b75ec8c449580",
+      "sha256": "72052d6ee38e664310ac048de9d8aa06aceb43a5d58d30544fe26ca56a9f6613",
       "path": "problems/it-s-a-sign/problem.json"
     },
     {
       "id": "izzy-the-iguana",
-      "sha256": "e799af693220f56a655fcad0114c44557a241a11d82f47df8546f8b52913ffbc",
+      "sha256": "bb852deebfdb17dc7a78dfbba131f427c2eb3e4c7fdb7d44caab1ac68ec63f09",
       "path": "problems/izzy-the-iguana/problem.json"
     },
     {
       "id": "jungle-camping",
-      "sha256": "19a308881197b3112e64e482b3ccb771f66d66697c7fd390ae478a55136fc5b4",
+      "sha256": "951446cd261d0306d6e089d251a7c96ac86430f2a82e8227ba21c699813ea9f0",
       "path": "problems/jungle-camping/problem.json"
     },
     {
       "id": "kaleidoscopes",
-      "sha256": "454a8ea517742fd8b8d793d6bdf6096bd074309943cd61d2df717a145159c353",
+      "sha256": "a54c414675c1a87a93bba230125289735138604d2c240f5fa8d82b278d3780dd",
       "path": "problems/kaleidoscopes/problem.json"
     },
     {
       "id": "land-ho",
-      "sha256": "b117668cb166d4b6319525a50a248b90852ac66a8e27100386a2a9815d52b899",
+      "sha256": "58a5658248aff2eb28212b4c11cb17c9c8499525ca7ec2956cf95a9027728fd4",
       "path": "problems/land-ho/problem.json"
     },
     {
       "id": "logical-or-boolean-operators-3",
-      "sha256": "cec9d03d7387e4abe835dd1ab1574fbf9e4476fa69969050e33cc0777289ced2",
+      "sha256": "d2cfccb23f08ef806dd6b88ba1517392b9d0b20948d7f4c60cc81e9c63de2733",
       "path": "problems/logical-or-boolean-operators-3/problem.json"
     },
     {
       "id": "longest-common-substring",
-      "sha256": "356c99ac37c3f640949c25bedc4a46ffe36b7b311b85503745fd128212e8d83b",
+      "sha256": "96708ec70000c6549fb25c7622804f136acf44fee1a1628375b0b4d5a34f2685",
       "path": "problems/longest-common-substring/problem.json"
     },
     {
       "id": "mathematics",
-      "sha256": "657e78576172f9d3a7d2abd05778e03486c50b1d9862f8444161ac3914b17607",
+      "sha256": "e83b222811b3fc1e1bed9d7fbea5fcf738a2c7d592368f16a7ab8d81b94f7e76",
       "path": "problems/mathematics/problem.json"
     },
     {
       "id": "military-time",
-      "sha256": "cb74e3b56f97faeed115025dd48cf492febd2c71334845f74b376cc2e78d4610",
+      "sha256": "4b35ca7bab78b0a0096ccfada5d22d07ca8a5c2ac91e02a7163b5c59850620d2",
       "path": "problems/military-time/problem.json"
     },
     {
       "id": "missing-numbers",
-      "sha256": "f7c42a8f38d9ce2cc200ac79e74f452857c618560f3e53be394465c777affeb6",
+      "sha256": "84e354ed23b6858959ea0a88cae46c3f6d3c22ca682d56ad4db823158a46d93b",
       "path": "problems/missing-numbers/problem.json"
     },
     {
       "id": "multiples",
-      "sha256": "c32695d7aceb8b3bcf71c6eefe64ac4c7cf2d8cbc4a2a8eb7eb8e0c0e6c768f2",
+      "sha256": "52036a9c66c3d2d93518ab800e1b650fb1d69b92bf4732aae62a1fe52fa647cb",
       "path": "problems/multiples/problem.json"
     },
     {
       "id": "name-buddy",
-      "sha256": "8ea11f5bed9f1c9f7da48ccfdec22636108be8fc4b528e0a986302b89d768b70",
+      "sha256": "d49836baab2e5009f5b7a06fd948035bc634da55b51bbfc40b649f5148c1cd99",
       "path": "problems/name-buddy/problem.json"
     },
     {
       "id": "neverland",
-      "sha256": "ea0eb3b3f49a8548ac9c518910ac80ed0cc8d01f149feec3f37034ffa35f3a06",
+      "sha256": "3df455b6db42c6c4fe32b9c0515d7f06a492ff1f63e715dca818bc82986bd330",
       "path": "problems/neverland/problem.json"
     },
     {
       "id": "new-driver-s-license",
-      "sha256": "f994ffd4a9763c790a305e1868f0eb8daa3d87c52a4f782c79f310eec273d148",
+      "sha256": "14350a26cfca6d7935a0e7a478cdedc6feaa7742ed02196170f5085396873c0c",
       "path": "problems/new-driver-s-license/problem.json"
     },
     {
       "id": "no-numerals",
-      "sha256": "68882b712d0f2c7fea1518ff1f4cc219daf9f04effa785faed4cd5bf2f464633",
+      "sha256": "fc5a4c9378884b6b23634668072a82ad80e67ebba71d14e18b5c2b30db96489c",
       "path": "problems/no-numerals/problem.json"
     },
     {
       "id": "number-of-ones",
-      "sha256": "e1354d9ba59a8125cd7834ba570cf51399c681743c0ef4a3092c6256a40664e4",
+      "sha256": "e17e6f824c442d6ee591df4495c053758d613b4808809cae289cb317b47ad5fa",
       "path": "problems/number-of-ones/problem.json"
     },
     {
       "id": "paint-costs",
-      "sha256": "f5ba79fcbd3bca7741496f42243a549300be88b1ca296c639b8e69cce99d568b",
+      "sha256": "44e858fcfb34ea99b4719fc08c073ecb6b373f61bc130461dd31a3cc219b95df",
       "path": "problems/paint-costs/problem.json"
     },
     {
       "id": "password-validation",
-      "sha256": "22753c9693ff11a30eaa3c17893aa79468d846b5514e280e806ce310eaede06c",
+      "sha256": "0c62010c28e87959f74f42b92c79b1894e3c2dfe89fbd52744fea3c7af2a05f8",
       "path": "problems/password-validation/problem.json"
     },
     {
       "id": "pig-latin",
-      "sha256": "fd9acab72d064bf7a0a1766f3226ed634668b77b220f29d0efabc9fe9a8f220c",
+      "sha256": "609f4d9dc6fcf4ddec783db7d82bde92c69d2c4c31f283c9f2c3ec1b1815321e",
       "path": "problems/pig-latin/problem.json"
     },
     {
       "id": "poker-hand",
-      "sha256": "66d5a1920cb36b088b16a71bb88893d9ea4d1ff6f9574a7beb81dc923a2083e4",
+      "sha256": "4611e3964276f1282d578f6b2c9bc79cc9e2bd1f0cbe0fe0f0b3d2b66448ba74",
       "path": "problems/poker-hand/problem.json"
     },
     {
       "id": "popsicles",
-      "sha256": "0ee026835acca4bf571498113de35a98b33d58ad335c3af7236b91d3a7034cc3",
+      "sha256": "4d5b6d8e795a7c71c2a2a2e5c8e333ec173212bd7aebf8da6003d893e7b0d270",
       "path": "problems/popsicles/problem.json"
     },
     {
       "id": "primitive-operators",
-      "sha256": "c9e645e33b3af938e0743db4309d28c9ce4d99405d6478279532613a02346f92",
+      "sha256": "11ec4d2fb61e07f7d6579aa46753512c97e9b713e0c3774df2eab73268b83d5c",
       "path": "problems/primitive-operators/problem.json"
     },
     {
       "id": "reverse-integer",
-      "sha256": "12de75867d1f87875a8b7e493dc5a65d05afe34010b75331338fa79fa7b6e8f7",
+      "sha256": "162e155da3da4650bbe53575295570196beb23f6fcd06ff4743476ede9335e75",
       "path": "problems/reverse-integer/problem.json"
     },
     {
       "id": "roadrunner",
-      "sha256": "dc067be432802e864705e68924ec7016beddbfcd252be3c2c668aac71ceb7a32",
+      "sha256": "fb6b8e8e12604300bc2a6746859e57f89e1eeee3582b70b5811df0380ad7c0e9",
       "path": "problems/roadrunner/problem.json"
     },
     {
       "id": "safety-deposit-boxes",
-      "sha256": "ff5e414e983db346e04ba66baa6da9a9c281a025d1a235fff7aa93e0acdcb997",
+      "sha256": "c49b6aa96883c1dfc0dc1201f656e197408a19d32d0604c451521aa000386292",
       "path": "problems/safety-deposit-boxes/problem.json"
     },
     {
       "id": "secret-message",
-      "sha256": "55f538148560d8c11cf42cfe9280eccfdf481c4e912add893cc7628ad0ca2506",
+      "sha256": "e68afccd2d623c456f9d17a5593bdb3c1f2a158ba6c3cf3027816b32e23703b0",
       "path": "problems/secret-message/problem.json"
     },
     {
       "id": "security",
-      "sha256": "7c6aeb036a522b48639f4a26fe6096650743e0d734dee2f67a44917b842272f1",
+      "sha256": "a5ca16378b6ac7ab1d3da31568f927171969c0541918e9c88f1d33174af681ef",
       "path": "problems/security/problem.json"
     },
     {
       "id": "skee-ball",
-      "sha256": "92d75d68229986987275b07e953687341ee2912a798760dc295c7642dba37e81",
+      "sha256": "f43b85080a8df44bd1455696abec0c44553ba9ac8f2453944ccafbffecc72e69",
       "path": "problems/skee-ball/problem.json"
     },
     {
       "id": "snap-crackle-and-pop",
-      "sha256": "431663ccf4aac700c7bbaa5f27b52d8cc9b28c6dd6082e0364bcca477dc52950",
+      "sha256": "160ff1b71c6752641948e49da1acf63ce3efbbd120215f840a6ecf29eee2e4ab",
       "path": "problems/snap-crackle-and-pop/problem.json"
     },
     {
       "id": "snowballing-numbers",
-      "sha256": "0d267c6e1ba90bec6ccb49273fd599eb527a7c7de15d98dc9caed9ff1051291a",
+      "sha256": "2186c0906bb62f5c49bd9dbb62e56159d04f65acf561375234cdc891a22bc531",
       "path": "problems/snowballing-numbers/problem.json"
     },
     {
       "id": "splitting-strings",
-      "sha256": "91789c987f28d0374f9ed7b7c2de5e81082a9f60605d44b7e41af26bfd3b56f7",
+      "sha256": "16bc18b78945587952cf123e8aeca70523c8afebeee17a1c4b5b4705c741f68b",
       "path": "problems/splitting-strings/problem.json"
     },
     {
       "id": "super-sale",
-      "sha256": "1148a5ca0dc992b381f26b23188e231a6e4cc3a7233c6f2fc26d99f17fe2e22f",
+      "sha256": "08feff89b0c11823f8ed34e0739909ff1d0507598e7d674723c40a6edd988f7d",
       "path": "problems/super-sale/problem.json"
     },
     {
       "id": "symbols",
-      "sha256": "cb84300eb8deeb3027b4c4885cf27abb914b30eecdeffc46e509c10baacfc817",
+      "sha256": "4c58c5a98b241e2c330b2da83a2296cfed4c893cd6bf22d2efd11535fc8dab1b",
       "path": "problems/symbols/problem.json"
     },
     {
       "id": "tax-free",
-      "sha256": "1be43289183c382b1753768f49a7f51213801d195d599590ef82ea2c58fbdf62",
+      "sha256": "83aa9a4d4a5fbc5aa787890ed7157917b469c7cf16e866090b7463fd87115cf2",
       "path": "problems/tax-free/problem.json"
     },
     {
       "id": "text-decompressor",
-      "sha256": "fa1ccaa1e8afab03ab15c1d1045dca2047e2c84da992624c360089491c608083",
+      "sha256": "1055b5a8c3a399bd39474d2089631aa6aff7dd5ebaa781e0947fefdcbd9a8d66",
       "path": "problems/text-decompressor/problem.json"
     },
     {
       "id": "that-s-odd",
-      "sha256": "97a3cc7fb83b3db395369c541397119a8d39aff622be032f83ed935497610e36",
+      "sha256": "6c53af57ba36e664895d27778831ecc40035e74efb8748b501d100b8ff88322c",
       "path": "problems/that-s-odd/problem.json"
     },
     {
       "id": "the-spy-life",
-      "sha256": "794837297558064d86791da3c4f007ac3b3f86692e09f42bffcf5fa7ec59e004",
+      "sha256": "503d9b97d4e278d58e3d623147ac712bc3ba826976302cc1910088190b8f48f1",
       "path": "problems/the-spy-life/problem.json"
     },
     {
       "id": "vowel-counter",
-      "sha256": "d9ebd181f3813d845b1064e04f02d9cb983fae3bf561a59c6fad756baefee4d1",
+      "sha256": "efb8da983591aed4cfa49189eef49865240d0ad11bfee154cdd6a52391e2f934",
       "path": "problems/vowel-counter/problem.json"
     },
     {
       "id": "word-rank",
-      "sha256": "00143306aa102e76cf2538ba577ae54f922217fb26772a6fed3fd8206ae2b8b8",
+      "sha256": "b04e2362979022db9257b32b367d1a07ce4eb5cb9e35172b99890226effcbecb",
       "path": "problems/word-rank/problem.json"
     },
     {
       "id": "youtube-link-finder",
-      "sha256": "8f04cbc2b2350ecd5ab271e6caa36e6d3d69450af426dfdca4e99dba62c45fc2",
+      "sha256": "cad794e2b2333746f97fe1cadbaa503874f6db47a366bf17fd5656c210166557",
       "path": "problems/youtube-link-finder/problem.json"
     },
     {
       "id": "zip-code-validator",
-      "sha256": "1a3ed45f8ce5588c227860e55ceb2b23fec7e789817324dd52b6623946ae20f0",
+      "sha256": "17e91fb30a8552789a30071e185c10e60c69f5b1969f93dcbe0004edaad30649",
       "path": "problems/zip-code-validator/problem.json"
     }
   ]

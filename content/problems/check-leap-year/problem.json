@@ -2,7 +2,7 @@
   "id": "check-leap-year",
   "title": "Check leap year",
   "difficulty": "Easy",
-  "category": "Number-Based",
+  "category": "LOGIC",
   "tags": [
     "Math",
     "Modulo",

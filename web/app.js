@@ -25,9 +25,29 @@ const BG_SLIDERS = [
 
 let searchQuery = '';
 let currentSort = 'default';
+let currentProblemPage = 1;
+const PROBLEMS_PER_PAGE = 12;
 let diffFilter = { starter: true, easy: true, medium: true, hard: true };
-let statusFilter = { solved: true, unsolved: true };
+let onlyUnsolved = false;
+let selectedCategory = '';
 const levelOrder = { starter: 0, easy: 1, medium: 2, hard: 3 };
+
+const CATEGORY_META = {
+  logic: { name: 'LOGIC', icon: '/assets/brain.svg' },
+  math: { name: 'MATH', icon: '/assets/sigma.svg' },
+  bits: { name: 'BITS', icon: '/assets/binary.svg' },
+  strings: { name: 'STRINGS', icon: '/assets/case-sensitive.svg' },
+  arrays: { name: 'ARRAYS', icon: '/assets/array.svg' },
+  patterns: { name: 'PATTERNS', icon: '/assets/linear_algebra.svg' },
+  algorithms: { name: 'ALGORITHMS', icon: '/assets/diagram-flow-vertical.svg' },
+  structures: { name: 'STRUCTURES', icon: '/assets/graph-star.svg' },
+  grids: { name: 'GRIDS', icon: '/assets/grid-3x3.svg' }
+};
+
+function todayKey() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
 
 let lastRunData = null;
 let activeBottomCaseIdx = 0;
@@ -224,16 +244,36 @@ function bindUI() {
     });
   }
 
+  const themeToggleBrowser = $('themeToggleBrowser');
+  const syncThemeButton = () => {
+    if (!themeToggleBrowser) return;
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeToggleBrowser.setAttribute('aria-pressed', String(dark));
+    themeToggleBrowser.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  };
+  if (themeToggleBrowser) {
+    syncThemeButton();
+    document.addEventListener('apptheme', syncThemeButton);
+  }
+
   const searchInput = $('searchInput');
   if (searchInput) {
     const searchBox = $('searchBox');
     bind('searchInput', 'input', () => {
       searchQuery = searchInput.value.trim().toLowerCase();
       searchBox?.classList.toggle('filled', searchInput.value.length > 0);
+      currentProblemPage = 1;
+      updateFilterActiveState();
       renderBrowser();
     });
     bind('searchClear', 'click', () => {
-      searchInput.value = ''; searchQuery = ''; searchBox?.classList.remove('filled'); renderBrowser(); searchInput.focus();
+      searchInput.value = '';
+      searchQuery = '';
+      searchBox?.classList.remove('filled');
+      currentProblemPage = 1;
+      updateFilterActiveState();
+      renderBrowser();
+      searchInput.focus();
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === '/' && document.activeElement !== searchInput && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
@@ -243,44 +283,101 @@ function bindUI() {
   }
 
   const sortToggle = $('sortToggle');
-  const filterToggle = $('filterToggle');
-  if (sortToggle && filterToggle) {
+  const sortDropdown = $('sortDropdown');
+  if (sortToggle && sortDropdown) {
     bind('sortToggle', 'click', (e) => {
-      e.stopPropagation(); $('filterDropdown').classList.remove('open'); filterToggle.setAttribute('aria-expanded', 'false');
-      $('sortDropdown').classList.toggle('open'); sortToggle.setAttribute('aria-expanded', String($('sortDropdown').classList.contains('open')));
-    });
-    bind('filterToggle', 'click', (e) => {
-      e.stopPropagation(); $('sortDropdown').classList.remove('open'); sortToggle.setAttribute('aria-expanded', 'false');
-      $('filterDropdown').classList.toggle('open'); filterToggle.setAttribute('aria-expanded', String($('filterDropdown').classList.contains('open')));
+      e.stopPropagation();
+      const open = sortDropdown.classList.toggle('open');
+      sortToggle.setAttribute('aria-expanded', String(open));
     });
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.dropdown')) {
-        $('sortDropdown').classList.remove('open'); $('filterDropdown').classList.remove('open');
-        sortToggle.setAttribute('aria-expanded', 'false'); filterToggle.setAttribute('aria-expanded', 'false');
+      if (!e.target.closest('#sortDropdown')) {
+        sortDropdown.classList.remove('open');
+        sortToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        sortDropdown.classList.remove('open');
+        sortToggle.setAttribute('aria-expanded', 'false');
       }
     });
     document.querySelectorAll('#sortDropdown .menu-item').forEach((item) => {
       item.addEventListener('click', () => {
-        document.querySelectorAll('#sortDropdown .menu-item').forEach((el) => el.classList.remove('selected'));
-        item.classList.add('selected'); currentSort = item.dataset.sort; sortToggle.classList.toggle('active', currentSort !== 'default');
-        $('sortDropdown').classList.remove('open'); sortToggle.setAttribute('aria-expanded', 'false'); renderBrowser();
+        document.querySelectorAll('#sortDropdown .menu-item').forEach((el) => {
+          el.classList.remove('selected');
+          el.setAttribute('aria-selected', 'false');
+        });
+        item.classList.add('selected');
+        item.setAttribute('aria-selected', 'true');
+        currentSort = item.dataset.sort;
+        const label = $('sortLabel');
+        if (label) label.textContent = item.dataset.label || item.textContent.trim();
+        sortDropdown.classList.remove('open');
+        sortToggle.setAttribute('aria-expanded', 'false');
+        currentProblemPage = 1;
+        renderBrowser();
       });
     });
-    document.querySelectorAll('#filterDropdown input[data-diff]').forEach((cb) => cb.addEventListener('change', () => {
-      diffFilter[cb.dataset.diff] = cb.checked; updateFilterActiveState(); renderBrowser();
-    }));
-    document.querySelectorAll('#filterDropdown input[data-status]').forEach((cb) => cb.addEventListener('change', () => {
-      statusFilter[cb.dataset.status] = cb.checked; updateFilterActiveState(); renderBrowser();
-    }));
-    bind('filterReset', 'click', () => {
-      Object.keys(diffFilter).forEach((k) => { diffFilter[k] = true; }); Object.keys(statusFilter).forEach((k) => { statusFilter[k] = true; });
-      document.querySelectorAll('#filterDropdown input').forEach((cb) => { cb.checked = true; }); updateFilterActiveState(); renderBrowser();
-    });
-    bind('pickOneBtn', 'click', () => {
-      const filtered = getFilteredProblems(); const pool = filtered.length ? filtered : problems;
+  }
+
+  bind('topicSelect', 'change', () => {
+    selectedCategory = $('topicSelect').value;
+    currentProblemPage = 1;
+    updateFilterActiveState();
+    renderBrowser();
+  });
+  bind('unsolvedToggle', 'click', () => {
+    onlyUnsolved = !onlyUnsolved;
+    $('unsolvedToggle').setAttribute('aria-pressed', String(onlyUnsolved));
+    currentProblemPage = 1;
+    updateFilterActiveState();
+    renderBrowser();
+  });
+  document.querySelectorAll('[data-chip-diff]').forEach((chip) => chip.addEventListener('click', () => {
+    const key = chip.dataset.chipDiff;
+    diffFilter[key] = !diffFilter[key];
+    chip.setAttribute('aria-pressed', String(diffFilter[key]));
+    currentProblemPage = 1;
+    updateFilterActiveState();
+    renderBrowser();
+  }));
+  for (const id of ['pickOneBtn', 'practiceRandomBtn']) {
+    bind(id, 'click', () => {
+      const filtered = getFilteredProblems();
+      const pool = filtered.length ? filtered : problems;
       if (pool.length) openProblem(pool[Math.floor(Math.random() * pool.length)].id);
     });
   }
+  for (const id of ['resetFiltersBtn', 'clearAllFiltersBtn']) bind(id, 'click', resetBrowserFilters);
+  bind('previousPageBtn', 'click', () => {
+    if (currentProblemPage > 1) {
+      currentProblemPage -= 1;
+      renderBrowser(true);
+    }
+  });
+  bind('nextPageBtn', 'click', () => {
+    const pageCount = Math.max(1, Math.ceil(getFilteredProblems().length / PROBLEMS_PER_PAGE));
+    if (currentProblemPage < pageCount) {
+      currentProblemPage += 1;
+      renderBrowser(true);
+    }
+  });
+  bind('paginationButtons', 'click', (e) => {
+    const btn = e.target.closest('button[data-page]');
+    if (!btn) return;
+    currentProblemPage = Number(btn.dataset.page);
+    renderBrowser(true);
+  });
+  bind('dailySolveBtn', 'click', () => {
+    const id = $('dailyChallenge')?.dataset.dailyId;
+    if (id) openProblem(id);
+  });
+  bind('dailyCloseBtn', 'click', () => {
+    localStorage.setItem('logits-daily-dismissed', todayKey());
+    const section = $('dailyChallenge');
+    if (section) section.hidden = true;
+  });
 
   document.querySelectorAll('.left-tab').forEach((tab) => tab.addEventListener('click', () => switchLeftTab(tab.dataset.tab)));
   bind('runExamples', 'click', () => runCheck('examples'));
@@ -388,8 +485,62 @@ async function checkContentUpdates() {
 
 function updateFilterActiveState() {
   const allDiff = Object.values(diffFilter).every(Boolean);
-  const allStatus = Object.values(statusFilter).every(Boolean);
-  $('filterToggle').classList.toggle('active', !(allDiff && allStatus));
+  const active = !allDiff || onlyUnsolved || Boolean(selectedCategory) || Boolean(searchQuery);
+  const resetBtn = $('resetFiltersBtn');
+  if (resetBtn) resetBtn.hidden = !active;
+}
+
+function resetBrowserFilters() {
+  diffFilter = { starter: true, easy: true, medium: true, hard: true };
+  onlyUnsolved = false;
+  selectedCategory = '';
+  searchQuery = '';
+  currentProblemPage = 1;
+  document.querySelectorAll('[data-chip-diff]').forEach((chip) => chip.setAttribute('aria-pressed', 'true'));
+  $('unsolvedToggle')?.setAttribute('aria-pressed', 'false');
+  const topicSelect = $('topicSelect');
+  if (topicSelect) topicSelect.value = '';
+  const searchInput = $('searchInput');
+  if (searchInput) searchInput.value = '';
+  $('searchBox')?.classList.remove('filled');
+  updateFilterActiveState();
+  renderBrowser();
+}
+
+function populateTopicSelect() {
+  const select = $('topicSelect');
+  if (!select) return;
+  select.replaceChildren();
+  const allOption = document.createElement('option');
+  allOption.value = '';
+  allOption.textContent = 'All';
+  select.append(allOption);
+  Object.entries(CATEGORY_META).forEach(([id, category]) => {
+    const option = document.createElement('option');
+    option.value = id;
+    option.textContent = category.name;
+    select.append(option);
+  });
+  if (selectedCategory && CATEGORY_META[selectedCategory]) select.value = selectedCategory;
+  else {
+    selectedCategory = '';
+    select.value = '';
+  }
+}
+
+function showProblemListError(message) {
+  $('problemTable')?.setAttribute('hidden', '');
+  $('problemPagination')?.setAttribute('hidden', '');
+  $('problemRows')?.replaceChildren();
+  const empty = $('problemEmpty');
+  if (empty) {
+    empty.classList.remove('hidden');
+    const title = empty.querySelector('.empty-state-title');
+    const desc = empty.querySelector('.empty-state-desc');
+    if (title) title.textContent = 'Could not load problems';
+    if (desc) desc.textContent = message || 'Check the local server and try again.';
+  }
+  if ($('problemsCount')) $('problemsCount').textContent = '0 problems';
 }
 
 async function loadProblemList() {
@@ -398,30 +549,36 @@ async function loadProblemList() {
     if (!res.ok) throw new Error('Could not load problems');
     const data = await res.json();
     const list = data.problems || [];
-    problems = await Promise.all(list.map(async (item) => {
+    problems = await Promise.all(list.map(async (item, index) => {
       try {
         const detail = await ensureProblemLoaded(item.id);
+        const detailCategoryId = String(detail.category || '').trim().toLowerCase();
+        const listCategoryId = String(item.category || '').trim().toLowerCase();
         return {
           ...item,
+          number: index + 1,
+          level: item.level || detail.difficulty || 'Starter',
           summary: detail.summary || detail.blurb || '',
-          estimated_minutes: detail.estimated_minutes || 8
+          estimated_minutes: detail.estimated_minutes || 8,
+          category: CATEGORY_META[detailCategoryId]?.name
+            || CATEGORY_META[listCategoryId]?.name
+            || '',
+          tags: Array.isArray(detail.tags)
+            ? detail.tags
+            : (Array.isArray(item.tags) ? item.tags : [])
         };
       } catch {
-        return item;
+        return { ...item, number: index + 1 };
       }
     }));
+    populateTopicSelect();
     if ($('problemRows')) renderBrowser();
     if (problems.length) {
       await ensureProblemLoaded(problems[0].id);
       if ($('topicCards')) renderPath();
     }
   } catch (err) {
-    if ($('problemRows')) {
-      const state = document.createElement('div');
-      state.className = 'empty-state';
-      state.textContent = 'Could not load problems. Check the local server and try again.';
-      $('problemRows').replaceChildren(state);
-    }
+    showProblemListError('Could not load problems. Check the local server and try again.');
   }
 }
 
@@ -442,99 +599,279 @@ async function ensureProblemLoaded(id) {
 function getFilteredProblems() {
   return problems
     .filter((p) => {
-      const lvl = String(p.level || 'starter').toLowerCase();
+      const lvl = String(p.level || p.difficulty || 'Starter').toLowerCase();
       if (diffFilter[lvl] === false) return false;
-      const isSolved = solvedSet.has(p.id);
-      if (isSolved && !statusFilter.solved) return false;
-      if (!isSolved && !statusFilter.unsolved) return false;
+      if (onlyUnsolved && solvedSet.has(p.id)) return false;
+      if (selectedCategory && String(p.category || '').toLowerCase() !== selectedCategory) return false;
       if (searchQuery) {
-        const hay = `${p.title} ${p.summary || ''} ${p.level || ''}`.toLowerCase();
+        const hay = `${p.title} ${p.summary || ''} ${p.level || p.difficulty || ''} ${p.category || ''} ${(p.tags || []).join(' ')}`.toLowerCase();
         if (!hay.includes(searchQuery)) return false;
       }
       return true;
     })
     .sort((a, b) => {
-      if (currentSort === 'title-asc') return a.title.localeCompare(b.title);
-      if (currentSort === 'title-desc') return b.title.localeCompare(a.title);
-      if (currentSort === 'diff-asc') return (levelOrder[(a.level || '').toLowerCase()] ?? 9) - (levelOrder[(b.level || '').toLowerCase()] ?? 9);
-      if (currentSort === 'diff-desc') return (levelOrder[(b.level || '').toLowerCase()] ?? 9) - (levelOrder[(a.level || '').toLowerCase()] ?? 9);
-      return 0;
+      const byNumber = (a.number || 0) - (b.number || 0);
+      if (currentSort === 'title-asc') return a.title.localeCompare(b.title) || byNumber;
+      if (currentSort === 'title-desc') return b.title.localeCompare(a.title) || byNumber;
+      if (currentSort === 'diff-asc') {
+        return ((levelOrder[(a.level || '').toLowerCase()] ?? 9) - (levelOrder[(b.level || '').toLowerCase()] ?? 9)) || byNumber;
+      }
+      if (currentSort === 'diff-desc') {
+        return ((levelOrder[(b.level || '').toLowerCase()] ?? 9) - (levelOrder[(a.level || '').toLowerCase()] ?? 9)) || byNumber;
+      }
+      return byNumber;
     });
 }
 
-function renderBrowser() {
-  const total = problems.length;
-  const solvedCount = problems.filter((p) => solvedSet.has(p.id)).length;
-  $('statsText').textContent = `${solvedCount} / ${total} Solved`;
-  $('progressFill').style.width = total ? `${Math.round((solvedCount / total) * 100)}%` : '0%';
+function svgIcon(paths, size = 14) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', String(size));
+  svg.setAttribute('height', String(size));
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const d of paths) {
+    if (typeof d === 'string') {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', d);
+      svg.append(path);
+    } else {
+      const shape = document.createElementNS('http://www.w3.org/2000/svg', d.tag);
+      Object.entries(d.attrs).forEach(([name, value]) => shape.setAttribute(name, value));
+      svg.append(shape);
+    }
+  }
+  return svg;
+}
 
-  const filtered = getFilteredProblems();
-  $('problemsCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'problem' : 'problems'}`;
+function paginationItems(page, pageCount) {
+  if (pageCount <= 7) return Array.from({ length: pageCount }, (_, i) => i + 1);
+  const pages = new Set([1, pageCount, page - 1, page, page + 1]);
+  if (page <= 3) [2, 3, 4].forEach((p) => pages.add(p));
+  if (page >= pageCount - 2) [pageCount - 3, pageCount - 2, pageCount - 1].forEach((p) => pages.add(p));
+  const sorted = [...pages].filter((p) => p >= 1 && p <= pageCount).sort((a, b) => a - b);
+  const out = [];
+  sorted.forEach((p, i) => {
+    if (i && p - sorted[i - 1] > 1) out.push('…');
+    out.push(p);
+  });
+  return out;
+}
 
-  const rowsContainer = $('problemRows');
-  if (!filtered.length) {
-    $('listHeader').style.display = 'none';
-    rowsContainer.innerHTML = `
-      <div class="empty-state">
-        <div class="empty-state-title">No matching problems</div>
-        <div class="empty-state-desc">Try clearing your search or adjusting the level and status filters.</div>
-        <button type="button" class="btn btn-accent" id="clearAllFiltersBtn">Clear filters</button>
-      </div>`;
-    const btn = $('clearAllFiltersBtn');
-    if (btn) btn.addEventListener('click', () => {
-      $('searchClear').click();
-      $('filterReset').click();
-    });
+function renderPagination(totalItems, page, pageCount) {
+  const nav = $('problemPagination');
+  const buttons = $('paginationButtons');
+  const prev = $('previousPageBtn');
+  const next = $('nextPageBtn');
+  if (!nav || !buttons) return;
+  nav.hidden = !totalItems;
+  if (prev) prev.disabled = page <= 1;
+  if (next) next.disabled = page >= pageCount;
+  if (!totalItems) {
+    buttons.replaceChildren();
+  } else {
+    buttons.replaceChildren(...paginationItems(page, pageCount).map((item) => {
+      if (item === '…') {
+        const ellipsis = document.createElement('span');
+        ellipsis.className = 'pagination-ellipsis';
+        ellipsis.textContent = '…';
+        return ellipsis;
+      }
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `pagination-btn${item === page ? ' active' : ''}`;
+      btn.dataset.page = String(item);
+      btn.textContent = String(item);
+      btn.setAttribute('aria-label', `Page ${item}`);
+      if (item === page) btn.setAttribute('aria-current', 'page');
+      return btn;
+    }));
+  }
+  const status = $('paginationStatus');
+  if (status) {
+    if (!totalItems) {
+      status.textContent = 'No problems to show.';
+    } else {
+      const start = (page - 1) * PROBLEMS_PER_PAGE + 1;
+      const end = Math.min(page * PROBLEMS_PER_PAGE, totalItems);
+      status.textContent = `Showing ${start} to ${end} of ${totalItems}. Page ${page} of ${pageCount}.`;
+    }
+  }
+}
+
+function renderPracticeCard(solvedCount, total) {
+  if ($('practiceSolved')) $('practiceSolved').textContent = String(solvedCount);
+  if ($('practiceTotal')) $('practiceTotal').textContent = String(total);
+  const grid = $('practiceGrid');
+  if (!grid) return;
+  const TILE_COUNT = 35;
+  const tiles = Array.from({ length: TILE_COUNT }, (_, i) => {
+    const tile = document.createElement('span');
+    if (total) {
+      const start = Math.floor((i * total) / TILE_COUNT);
+      const end = Math.max(start + 1, Math.floor(((i + 1) * total) / TILE_COUNT));
+      if (problems.slice(start, end).some((p) => solvedSet.has(p.id))) tile.className = 'on';
+    }
+    return tile;
+  });
+  grid.replaceChildren(...tiles);
+}
+
+function dailyIndex(length) {
+  if (!length) return 0;
+  const key = todayKey();
+  let hash = 0;
+  for (let i = 0; i < key.length; i += 1) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+  return hash % length;
+}
+
+function updateDailyChallenge() {
+  const section = $('dailyChallenge');
+  if (!section) return;
+  const key = todayKey();
+  if (!problems.length || localStorage.getItem('logits-daily-dismissed') === key) {
+    section.hidden = true;
+    section.dataset.dailyId = '';
     return;
   }
+  const pick = problems[dailyIndex(problems.length)];
+  section.hidden = false;
+  section.dataset.dailyId = pick.id;
+  if ($('dailyTitle')) $('dailyTitle').textContent = pick.title;
+}
 
-  $('listHeader').style.display = 'flex';
-  rowsContainer.replaceChildren(...filtered.map((p) => {
-    const row = document.createElement('div');
-    row.className = 'row';
-    row.tabIndex = 0;
-    row.setAttribute('role', 'button');
-    const isSolved = solvedSet.has(p.id);
-    const lvl = String(p.level || 'Starter');
-    const lvlClass = `diff-${lvl.toLowerCase()}`;
+function createProblemRow(p) {
+  const isSolved = solvedSet.has(p.id);
+  const levelName = String(p.level || p.difficulty || 'Starter');
+  const lvl = levelName.toLowerCase();
+  const row = document.createElement('tr');
+  row.tabIndex = 0;
+  row.setAttribute('aria-label', `Open ${p.title}`);
+  row.dataset.problemId = p.id;
 
-    const colStatus = document.createElement('div');
-    colStatus.className = 'col-status';
-    colStatus.innerHTML = isSolved
-      ? '<span class="status-icon solved" title="Solved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg></span>'
-      : '<span class="status-icon unsolved" title="Unsolved"></span>';
+  const numberCell = document.createElement('td');
+  numberCell.className = 'col-number cell-number';
+  numberCell.textContent = String(p.number || 1);
 
-    const colTitle = document.createElement('div');
-    colTitle.className = 'col-title';
-    const titleSpan = document.createElement('span');
-    titleSpan.className = 'row-title-text';
-    titleSpan.textContent = p.title;
-    const summarySpan = document.createElement('span');
-    summarySpan.className = 'row-summary-text';
-    summarySpan.textContent = p.summary || '';
-    colTitle.append(titleSpan, summarySpan);
+  const titleCell = document.createElement('td');
+  titleCell.className = 'col-title';
+  const titleSpan = document.createElement('span');
+  titleSpan.className = 'cell-title-truncate';
+  titleSpan.textContent = p.title;
+  titleSpan.title = p.title;
+  titleCell.append(titleSpan);
 
-    const colMeta = document.createElement('div');
-    colMeta.className = 'col-meta';
-    colMeta.textContent = p.estimated_minutes ? `~${p.estimated_minutes} min` : '';
+  const diffCell = document.createElement('td');
+  diffCell.className = 'col-difficulty';
+  const badge = document.createElement('span');
+  badge.className = `difficulty-badge diff-${lvl}`;
+  badge.textContent = levelName;
+  diffCell.append(badge);
 
-    const colDiff = document.createElement('div');
-    colDiff.className = 'col-difficulty';
-    const badge = document.createElement('span');
-    badge.className = `difficulty-badge ${lvlClass}`;
-    badge.textContent = lvl;
-    colDiff.append(badge);
+  const categoryId = String(p.category || '').toLowerCase();
+  const categoryMeta = CATEGORY_META[categoryId];
+  const catName = categoryMeta?.name || String(p.category || '—').toUpperCase();
+  const categoryCell = document.createElement('td');
+  categoryCell.className = 'col-category';
+  const categoryWrap = document.createElement('span');
+  categoryWrap.className = 'category-cell';
+  const categoryLabel = document.createElement('span');
+  categoryLabel.textContent = catName;
+  const categoryIcon = document.createElement('img');
+  if (categoryMeta) {
+    categoryIcon.src = categoryMeta.icon;
+    categoryIcon.alt = '';
+    categoryIcon.setAttribute('aria-hidden', 'true');
+    categoryWrap.append(categoryIcon);
+  }
+  categoryWrap.append(categoryLabel);
+  categoryCell.append(categoryWrap);
 
-    row.append(colStatus, colTitle, colMeta, colDiff);
-    row.addEventListener('click', () => openProblem(p.id));
-    row.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openProblem(p.id);
-      }
-    });
-    return row;
-  }));
+  const statusCell = document.createElement('td');
+  statusCell.className = 'col-status';
+  const statusPill = document.createElement('span');
+  statusPill.className = `status-pill ${isSolved ? 'solved' : 'unsolved'}`;
+  if (isSolved) {
+    statusPill.append(
+      svgIcon([{ tag: 'circle', attrs: { cx: '12', cy: '12', r: '9' } }, 'm8.5 12.2 2.4 2.4 4.6-5']),
+      document.createTextNode('Solved')
+    );
+  } else {
+    statusPill.append(
+      svgIcon([{ tag: 'circle', attrs: { cx: '12', cy: '12', r: '9' } }]),
+      document.createTextNode('Unsolved')
+    );
+  }
+  statusCell.append(statusPill);
+
+  const timeCell = document.createElement('td');
+  timeCell.className = 'col-time';
+  const timeWrap = document.createElement('span');
+  timeWrap.className = 'time-cell';
+  timeWrap.append(
+    svgIcon([{ tag: 'circle', attrs: { cx: '12', cy: '12', r: '9' } }, 'M12 7v5l3 2'], 13),
+    document.createTextNode(p.estimated_minutes ? `~${p.estimated_minutes} min` : '—')
+  );
+  timeCell.append(timeWrap);
+
+  row.append(numberCell, titleCell, diffCell, categoryCell, statusCell, timeCell);
+  row.addEventListener('click', () => openProblem(p.id));
+  row.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openProblem(p.id);
+    }
+  });
+  return row;
+}
+
+function renderBrowser(scrollToList = false) {
+  const rowsContainer = $('problemRows');
+  if (!rowsContainer) return;
+
+  const total = problems.length;
+  const solvedCount = problems.filter((p) => solvedSet.has(p.id)).length;
+  if ($('statsLevel')) $('statsLevel').textContent = `Lv. ${1 + Math.floor(solvedCount / 10)}`;
+  if ($('statsText')) $('statsText').textContent = `${solvedCount}/${total}`;
+  if ($('progressFill')) $('progressFill').style.width = total ? `${Math.round((solvedCount / total) * 100)}%` : '0%';
+
+  const filtered = getFilteredProblems();
+  if ($('problemsCount')) $('problemsCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'problem' : 'problems'}`;
+
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PROBLEMS_PER_PAGE));
+  currentProblemPage = Math.min(Math.max(1, currentProblemPage), pageCount);
+  const pageStart = (currentProblemPage - 1) * PROBLEMS_PER_PAGE;
+  const pageItems = filtered.slice(pageStart, pageStart + PROBLEMS_PER_PAGE);
+
+  const table = $('problemTable');
+  const empty = $('problemEmpty');
+  if (!filtered.length) {
+    rowsContainer.replaceChildren();
+    if (table) table.hidden = true;
+    if (empty) {
+      empty.classList.remove('hidden');
+      const title = empty.querySelector('.empty-state-title');
+      const desc = empty.querySelector('.empty-state-desc');
+      if (title) title.textContent = 'No matching problems';
+      if (desc) desc.textContent = 'Try another search or clear your filters to see every problem.';
+    }
+  } else {
+    if (table) table.hidden = false;
+    if (empty) empty.classList.add('hidden');
+    rowsContainer.replaceChildren(...pageItems.map(createProblemRow));
+  }
+
+  renderPagination(filtered.length, currentProblemPage, pageCount);
+  renderPracticeCard(solvedCount, total);
+  updateDailyChallenge();
+
+  if (scrollToList && filtered.length) {
+    $('problemList')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 
 async function openProblem(id, initialTab = 'problem') {
